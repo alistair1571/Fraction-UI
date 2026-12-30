@@ -1,0 +1,49 @@
+.ds-sign { width: 100%; max-width: 22.5rem; color: var(--color-ink); }
+.ds-sign-view { position: relative; }
+/* Clipped only while a step passes, so that focus rings are never cut. */
+.ds-sign-view:has(> [data-leaving]) { overflow-x: clip; }
+.ds-sign-step { display: grid; gap: var(--space-block); }
+.ds-sign-view[data-way] > .ds-sign-step { --ds-side: 1; animation: ds-sign-in var(--motion-enter); }
+.ds-sign-view[data-way='back'] > .ds-sign-step { --ds-side: -1; }
+.ds-sign-view > .ds-sign-step[data-leaving] { position: absolute; inset: 0 0 auto; animation: ds-sign-out var(--motion-effect-fast) forwards; }
+/* The old one has gone before the new one can be seen. */
+@keyframes ds-sign-in { from { opacity: 0; transform: translateX(calc(var(--ds-side) * 18%)); } 25% { opacity: 0; } }
+@keyframes ds-sign-out { to { opacity: 0; transform: translateX(calc(var(--ds-side) * -18%)); } }
+@media (prefers-reduced-motion: reduce) { @keyframes ds-sign-in { from { opacity: 0; } } @keyframes ds-sign-out { to { opacity: 0; } } }
+.ds-sign-form { display: grid; gap: var(--space-inset); }
+.ds-sign-password { display: grid; gap: var(--space-related); }
+.ds-sign-accounts { display: grid; gap: var(--space-related); }
+.ds-sign-account {
+  display: flex; align-items: center; justify-content: center; gap: var(--space-related); min-height: var(--size-control-lg); padding-inline: var(--space-inset); border: var(--border-control) solid var(--color-control-line); border-radius: var(--radius-button-lg); background-color: var(--color-surface); color: var(--color-ink); cursor: pointer;
+  font: var(--text-button); letter-spacing: var(--text-button-tracking); transition: background-color var(--motion-effect-fast), border-color var(--motion-effect-fast), transform var(--motion-touch);
+}
+.ds-sign-account > .ds-icon { transition: transform var(--motion-touch); }
+@media (hover: hover) { .ds-sign-account:hover { background-color: var(--color-sunken); } .ds-sign-account:hover > .ds-icon { transform: scale(1.12); } }
+.ds-sign-account:active { transform: scale(var(--motion-press-scale)); }
+.ds-sign-account:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }
+.ds-sign-or { display: flex; align-items: center; gap: var(--space-group); color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); }
+.ds-sign-or::before, .ds-sign-or::after { content: ''; flex: 1; border-top: var(--border-divider) solid var(--color-line); }
+.ds-sign-sent { color: var(--color-ink-muted); font: var(--text-body); letter-spacing: var(--text-body-tracking); overflow-wrap: anywhere; }
+.ds-sign-change { padding: 0; border: 0; background: none; color: var(--color-ink); cursor: pointer; font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.ds-sign-change:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); border-radius: var(--radius-tag); }
+.ds-sign-code { display: grid; gap: var(--space-tight); }
+.ds-code { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-related); --ds-corner: var(--radius-control); }
+.ds-code-box { display: grid; place-items: center; min-height: calc(var(--size-control-lg) + var(--space-group)); border: var(--border-control) solid var(--color-control-line); border-radius: var(--radius-control); background-color: var(--color-surface); font: var(--text-heading); font-variant-numeric: tabular-nums; transition: border-color var(--motion-effect-fast), background-color var(--motion-effect-fast); }
+.ds-code-box > span { animation: ds-pop var(--motion-touch); }
+/* A place for the next digit, blinking as a cursor does. */
+.ds-code:focus-within:not([data-busy], [data-done]) > .ds-code-box[data-at]:not([data-full])::after { content: ''; width: var(--border-focus); height: 1lh; background-color: var(--color-ink); animation: ds-code-blink 1.1s step-end infinite; }
+@keyframes ds-code-blink { 50% { opacity: 0; } }
+.ds-code:not(:focus-within) > .ds-glide { opacity: 0; }
+.ds-code[data-wrong] > .ds-code-box { border-color: var(--color-negative); }
+.ds-code[data-done] > .ds-code-box { border-color: var(--color-positive); transition-delay: calc(var(--ds-nth, 0) * var(--motion-step)); }
+.ds-code[data-busy] > .ds-code-box { background-color: var(--color-sunken); }
+.ds-code-box:nth-of-type(3) { --ds-nth: 1; } .ds-code-box:nth-of-type(4) { --ds-nth: 2; } .ds-code-box:nth-of-type(5) { --ds-nth: 3; } .ds-code-box:nth-of-type(6) { --ds-nth: 4; } .ds-code-box:nth-of-type(7) { --ds-nth: 5; }
+.ds-code-field { position: absolute; inset: 0; z-index: 1; box-sizing: border-box; width: 100%; margin: 0; padding: 0; border: 0; outline: 0; background: none; color: transparent; caret-color: transparent; font: var(--text-body); cursor: text; }
+.ds-code-field::selection { background: none; }
+:is(.ds-sign-wrong, .ds-sign-done) { display: flex; gap: var(--space-tight); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-transform: var(--text-caption-case); animation: ds-rise var(--motion-enter-small); }
+.ds-sign-wrong { color: var(--color-negative); }
+.ds-sign-done { color: var(--color-positive); }
+.ds-sign-done > .ds-icon { stroke-dasharray: 24; animation: ds-draw var(--motion-move-fast); }
+.ds-sign-again { display: flex; align-items: center; min-height: var(--size-control-sm); }
+.ds-sign-again > .ds-button { margin-inline-start: calc(-1 * var(--space-group)); }
+@media (forced-colors: active) { .ds-code:focus-within > .ds-code-box[data-at] { outline: var(--border-focus) solid Highlight; } }

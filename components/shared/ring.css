@@ -1,0 +1,13 @@
+.ds-ring { flex: none; display: block; width: calc(var(--size-icon-md) + var(--space-pair)); height: calc(var(--size-icon-md) + var(--space-pair)); transition: color var(--motion-effect); }
+.ds-ring[data-result='done'] { color: var(--color-positive); }
+.ds-ring[data-result='failed'] { color: var(--color-negative); }
+.ds-ring-track { stroke: var(--color-line); }
+.ds-ring-arc { stroke-dasharray: 1; stroke-dashoffset: var(--ds-left, 0.7); transform-box: view-box; transform-origin: 50% 50%; transform: rotate(-90deg); transition: stroke-dashoffset var(--motion-move-fast); }
+.ds-ring[data-unknown] > .ds-ring-arc { animation: ds-ring-turn 1s linear infinite; }
+.ds-ring[data-held] > .ds-ring-arc { transition: none; }
+.ds-ring[data-result] > .ds-ring-arc { stroke-dashoffset: 0; }
+.ds-ring-sign { stroke-dasharray: 1; animation: ds-ring-sign var(--motion-move-fast) 120ms backwards; }
+@keyframes ds-ring-turn { to { transform: rotate(270deg); } }
+@keyframes ds-ring-sign { from { stroke-dashoffset: 1; } }
+/* The words beside it say that it is working. */
+@media (prefers-reduced-motion: reduce) { .ds-ring[data-unknown] > .ds-ring-arc { animation: none; } .ds-ring-sign { animation: none; } }

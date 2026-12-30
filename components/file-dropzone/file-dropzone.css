@@ -1,0 +1,61 @@
+.ds-drop { display: flex; flex-direction: column; gap: var(--space-tight); min-width: 0; color: var(--color-ink); }
+.ds-drop-label { font: var(--text-strong); letter-spacing: var(--text-strong-tracking); text-transform: var(--text-strong-case); }
+:is(.ds-drop-hint, .ds-drop-allowed, .ds-drop-error, .ds-file-detail, .ds-file-error) { font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-transform: var(--text-caption-case); }
+:is(.ds-drop-hint, .ds-drop-allowed, .ds-file-detail) { color: var(--color-ink-muted); }
+.ds-drop-area {
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-group); padding: var(--space-block) var(--space-inset); border: var(--border-control) dashed var(--color-ink-muted); border-radius: var(--radius-card); text-align: center;
+  transition: background-color var(--motion-effect-fast), border-color var(--motion-effect-fast), transform var(--motion-touch);
+}
+.ds-drop-icon { color: var(--color-ink-muted); transition: transform var(--motion-touch), color var(--motion-effect-fast); }
+.ds-drop-choose { display: flex; flex-direction: column; align-items: center; gap: var(--space-related); }
+/* A file is over the page, so the area makes itself known. */
+.ds-drop-area[data-near] { background-color: var(--color-sunken); }
+.ds-drop-area[data-near] > .ds-drop-icon { transform: translateY(calc(-1 * var(--space-pair))); }
+/* It is over the area, which leans in to take it. */
+.ds-drop-area[data-over] { border-style: solid; border-color: var(--color-ink); transform: scale(1.015); }
+.ds-drop-area[data-over] > .ds-drop-icon { color: var(--color-ink); transform: translateY(calc(-1 * var(--space-tight))) scale(1.15); }
+.ds-drop[data-invalid] .ds-drop-area { border-color: var(--color-negative); }
+.ds-drop[data-off] .ds-drop-area { background-color: var(--color-sunken); border-color: var(--color-control-line); }
+.ds-drop[data-off] :is(.ds-drop-label, .ds-drop-icon) { color: var(--color-ink-muted); }
+.ds-drop-error { display: flex; gap: var(--space-tight); color: var(--color-negative); overflow-wrap: anywhere; animation: ds-fade var(--motion-effect); }
+.ds-drop-error + .ds-drop-error { margin-top: var(--space-tight); }
+:is(.ds-drop-live, .ds-files-box):not(:has(> * > *, > p)) { margin-top: calc(-1 * var(--space-tight)); }
+.ds-files { position: relative; list-style: none; padding: 0; text-align: start; }
+.ds-files[hidden] { display: none; }
+.ds-file { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-group); padding-block: var(--space-group); }
+.ds-files-box .ds-file + .ds-file { border-top: var(--border-divider) solid var(--color-line); }
+/* A small sheet with its ending, or its own picture. */
+.ds-file-sheet { position: relative; display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; overflow: hidden; border-radius: var(--radius-control); background-color: var(--color-sunken); color: var(--color-ink-muted); font: var(--text-micro); letter-spacing: var(--text-micro-tracking); }
+.ds-file-sheet > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.3; }
+/* The true colours rise from the bottom as it is sent. */
+.ds-file-sheet > .ds-file-true { opacity: 1; clip-path: inset(calc(100% * (1 - var(--ds-done))) 0 0); transition: clip-path var(--motion-move-fast); }
+.ds-file[data-state='failed'] .ds-file-true { opacity: 0; }
+.ds-file-mark { display: grid; place-items: center; flex: none; width: var(--size-icon-md); color: var(--color-positive); }
+.ds-file[data-state='failed'] .ds-file-mark { color: var(--color-negative); }
+/* The whole row opens it. What is at the end stays its own. */
+.ds-file-open { position: absolute; inset: 0; padding: 0; border: 0; border-radius: var(--radius-control); background: none; cursor: pointer; }
+.ds-file-open:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+@media (hover: hover) { .ds-file:has(> .ds-file-open:hover) .ds-file-name { text-decoration: underline; text-underline-offset: 0.2em; } }
+.ds-file-sheet { transition: transform var(--motion-touch); }
+.ds-file:has(> .ds-file-open:active) > .ds-file-sheet { transform: scale(var(--motion-press-scale)); }
+/* It was seen going, so it is seen arriving. */
+.ds-file[data-went][data-state='done'] .ds-file-mark > .ds-icon { stroke-dasharray: 24; animation: ds-draw var(--motion-move-fast); }
+.ds-file-main { flex: 1 1 4rem; display: grid; gap: var(--space-pair); min-width: 0; }
+.ds-file-name { display: block; min-width: 0; font: var(--text-strong); letter-spacing: var(--text-strong-tracking); }
+.ds-file-detail { font-variant-numeric: tabular-nums; }
+.ds-file-error { color: var(--color-negative); }
+.ds-file-line { position: relative; height: calc(var(--space-pair) * 2); margin-top: var(--space-pair); overflow: hidden; border-radius: var(--radius-tag); background-color: var(--color-sunken); transition: height var(--motion-move), opacity var(--motion-effect), margin-top var(--motion-move); }
+.ds-file-line::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background-color: var(--color-action); transform-origin: left; transform: scaleX(var(--ds-done)); transition: transform var(--motion-move-fast); }
+.ds-file:not([data-state='going']) .ds-file-line { height: 0; margin-top: calc(-1 * var(--space-pair)); opacity: 0; transition-delay: calc(var(--motion-step) * 4); }
+.ds-file-end { position: relative; display: flex; align-items: center; flex: none; margin-inline-start: auto; gap: var(--space-tight); }
+/* One file takes the area's place. */
+.ds-drop-area[data-held] { align-items: stretch; gap: 0; padding: 0 var(--space-group) var(--space-group); border-style: solid; border-color: var(--color-line); }
+.ds-drop-area[data-held] > .ds-drop-choose { flex-direction: row; gap: var(--space-group); text-align: start; }
+/* Nothing to drag on a phone, so it is only the button and what is allowed. */
+@media (max-width: 599.98px), (hover: none) {
+  .ds-drop-area:not([data-held]) { align-items: stretch; padding: 0; border: 0; background: none; text-align: start; }
+  .ds-drop-area:not([data-held]) > .ds-drop-icon, .ds-drop-or { display: none; }
+  .ds-drop-area:not([data-held]) > .ds-drop-choose { flex-flow: row wrap; gap: var(--space-related) var(--space-group); }
+}
+@media (prefers-reduced-motion: reduce) { .ds-file[data-state] .ds-file-mark > .ds-icon { animation: none; } }
+@media (forced-colors: active) { .ds-file-line::after { background-color: Highlight; } }

@@ -1,0 +1,57 @@
+.ds-input {
+  display: flex; align-items: center; gap: var(--space-tight); min-width: 0; height: fit-content; min-height: var(--size-control-lg); padding-inline: var(--space-group); cursor: text;
+  color: var(--color-ink); background-color: var(--color-surface); border: var(--border-control) solid var(--color-control-line); border-radius: var(--radius-control); box-shadow: var(--shadow-control);
+  font: var(--text-body); letter-spacing: var(--text-body-tracking); outline: var(--border-focus) solid transparent; outline-offset: var(--border-focus);
+  transition: border-color var(--motion-effect-fast), background-color var(--motion-effect-fast), outline-color var(--motion-effect-fast), outline-offset var(--motion-move-fast);
+}
+@media (hover: hover) { .ds-input:not([data-invalid], [data-off], [data-readonly]):hover { border-color: color-mix(in srgb, var(--color-ink-muted) 50%, var(--color-control-line)); } }
+.ds-input-control { flex: 1; min-width: 0; width: 100%; padding: 0; border: 0; outline: 0; appearance: none; background: none; color: inherit; font: inherit; letter-spacing: inherit; }
+.ds-input-control::placeholder { color: var(--color-ink-muted); opacity: 1; }
+.ds-input-control::-webkit-search-cancel-button { display: none; }
+.ds-input-control[data-numeric] { font-variant-numeric: tabular-nums; }
+textarea.ds-input-control { display: block; padding-block: var(--space-related); resize: vertical; field-sizing: content; min-height: calc(var(--ds-lines) * 1lh + 2 * var(--space-related)); }
+.ds-input .ds-mention-back { padding-block: var(--space-related); }
+.ds-input-fixed { flex: none; color: var(--color-ink-muted); }
+.ds-input > .ds-icon { color: var(--color-ink-muted); }
+.ds-input > .ds-icon-button { margin-inline-end: calc(-1 * var(--space-related)); }
+/* The ring closes in on the edge. */
+.ds-input:has(.ds-input-control:focus) { outline-color: var(--color-focus); outline-offset: calc(-1 * var(--border-control)); }
+.ds-input > .ds-icon { transition: color var(--motion-effect-fast); }
+.ds-input:has(.ds-input-control:focus) > .ds-icon { color: var(--color-ink); }
+.ds-input > .ds-icon-button { animation: ds-fade var(--motion-effect); }
+.ds-input-country { display: flex; align-items: center; flex: none; gap: var(--space-pair); margin-inline-start: calc(-1 * var(--space-related)); padding: var(--space-pair) var(--space-related); border: 0; border-radius: var(--radius-button); background: none; color: inherit; cursor: pointer; font: inherit; font-variant-numeric: tabular-nums; transition: background-color var(--motion-effect-fast); }
+.ds-input-country > .ds-icon { color: var(--color-ink-muted); transition: transform var(--motion-move-fast); }
+.ds-input-country[aria-expanded='true'] > .ds-icon { transform: rotate(180deg); }
+@media (hover: hover) { .ds-input-country:not(:disabled):hover { background-color: var(--color-sunken); } }
+.ds-input-country:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+.ds-input-country:disabled { cursor: inherit; }
+.ds-input[data-invalid] { border-color: var(--color-negative); }
+.ds-input[data-readonly] { box-shadow: none; background-color: var(--color-tray); border-color: transparent; }
+.ds-input[data-off] { box-shadow: none; cursor: not-allowed; background-color: var(--color-sunken); color: var(--color-ink-muted); }
+/* The words in front of a number are its handle. */
+.ds-input:has(> .ds-input-scrub) { position: relative; }
+.ds-input-scrub { display: grid; place-items: center; flex: none; align-self: stretch; min-width: var(--size-control-md); margin-inline-start: calc(-1 * var(--space-group)); padding-inline: var(--space-related); border-start-start-radius: var(--radius-control); border-end-start-radius: var(--radius-control); color: var(--color-ink-muted); cursor: ew-resize; touch-action: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: color var(--motion-effect-fast), background-color var(--motion-effect-fast); }
+.ds-input-scrub[data-held] { color: var(--color-ink); background-color: var(--color-sunken); }
+@media (hover: hover) { .ds-input-scrub:hover { color: var(--color-ink); background-color: var(--color-sunken); } }
+/* Marks that run with the hand, so that people feel how fast it goes. */
+.ds-input-run { position: absolute; bottom: 0; inset-inline: var(--radius-control); height: var(--space-tight); opacity: 0; pointer-events: none; background: repeating-linear-gradient(90deg, var(--color-ink-muted) 0 var(--border-card), transparent var(--border-card) var(--space-related)); background-position-x: var(--ds-run, 0); transition: opacity var(--motion-effect); }
+.ds-input-scrub[data-held] + .ds-input-run { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ds-input-run { display: none; } }
+/* These modes draw a clear outline in full, so at rest there is none. */
+@media (forced-colors: active) { .ds-input:not(:has(.ds-input-control:focus)) { outline-style: none; } }
+/* A search that starts as its icon. The edge moves and the icon does not. */
+.ds-fold-search { position: relative; flex: none; width: var(--size-control-lg); max-width: 100%; transition: width var(--motion-move-fast); }
+.ds-fold-search[data-open] { flex-shrink: 1; min-width: var(--size-control-lg); width: min(16rem, 100%); transition: width var(--motion-move); }
+.ds-fold-search > .ds-input { overflow: hidden; padding-inline-start: 0; }
+.ds-fold-search:not([data-open]) > .ds-input { padding-inline: 0; border-color: transparent; background-color: transparent; box-shadow: none; }
+.ds-fold-search:not([data-open]) .ds-input-control { opacity: 0; }
+.ds-fold-search .ds-input-control { transition: opacity var(--motion-effect-fast); }
+.ds-input-fold { display: grid; place-items: center; flex: none; align-self: stretch; width: calc(var(--size-control-lg) - 2 * var(--border-control)); min-height: calc(var(--size-control-lg) - 2 * var(--border-control)); padding: 0; border: 0; border-radius: var(--radius-button); background: none; color: var(--color-ink); cursor: pointer; transition: background-color var(--motion-effect-fast), color var(--motion-effect-fast); }
+.ds-fold-search[data-open] .ds-input-fold { color: var(--color-ink-muted); cursor: text; margin-inline-end: calc(-1 * var(--space-related)); }
+@media (hover: hover) { .ds-fold-search:not([data-open]) .ds-input-fold:not(:disabled):hover { background-color: var(--color-sunken); } }
+.ds-input-fold:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+/* On a phone it lies over the title beside it. */
+.ds-fold-search[data-covers] { width: var(--size-control-lg); height: var(--size-control-lg); transition: none; }
+.ds-fold-search[data-covers] > .ds-input { position: absolute; left: var(--ds-left); top: 0; width: calc(var(--ds-room) - 5.5rem); }
+.ds-fold-search[data-covers] > .ds-button { position: absolute; left: calc(var(--ds-left) + var(--ds-room) - 5rem); top: 0; width: 5rem; min-height: var(--size-control-lg); padding-inline: 0; animation: ds-fade var(--motion-effect); }
+[data-covered] { visibility: hidden; }

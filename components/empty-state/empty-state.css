@@ -1,0 +1,12 @@
+.ds-empty { display: grid; justify-items: start; gap: var(--space-block); min-width: 0; }
+.ds-empty-words { display: grid; gap: var(--space-pair); min-width: 0; max-width: 60ch; }
+/* The lock stands before the title, on its line. */
+.ds-empty-words[data-kind='closed'] { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-related); }
+.ds-empty-words[data-kind='closed'] > :not(.ds-empty-lock) { grid-column: 2; }
+.ds-empty-lock { display: grid; align-items: center; height: 1lh; color: var(--color-ink-muted); font: var(--text-heading); }
+.ds-empty-still { animation: ds-fade var(--motion-effect); }
+.ds-empty-ref { display: flex; align-items: center; gap: var(--space-tight); margin-top: calc(-1 * var(--space-related)); color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); animation: ds-rise var(--motion-enter-small); }
+.ds-empty-code { color: var(--color-ink); user-select: all; }
+/* A Card with no padding leaves it to its content. */
+.ds-card[data-inset='none'] > .ds-card-body > .ds-empty, .ds-card[data-inset='none'] > .ds-card-body > .ds-table > .ds-empty { padding: var(--space-inset); }
+.ds-card[data-inset='none'] > .ds-card-head + .ds-card-body > .ds-empty { padding-top: var(--space-related); }

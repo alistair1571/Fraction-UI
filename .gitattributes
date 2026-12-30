@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+*.webp binary
+*.ico binary
+
+# Made by npm run build. GitHub folds these in a pull request and leaves them out of the language bar.
+docs/** linguist-generated
+dist/** linguist-generated
+catalogue.md linguist-generated
+preview.html linguist-generated
+package-lock.json linguist-generated

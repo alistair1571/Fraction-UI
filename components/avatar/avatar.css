@@ -1,0 +1,13 @@
+/* Sizes are parts of the large icon, which is in rem, so an avatar grows with the text beside it: 24, 32 and 40. */
+.ds-avatar {
+  position: relative; display: inline-grid; place-items: center; flex: none; overflow: hidden; width: var(--ds-side); height: var(--ds-side); --ds-side: calc(var(--size-icon-lg) * 4 / 3);
+  border: var(--border-card) solid var(--color-line); border-radius: 50%; background-color: var(--color-sunken); color: var(--color-ink); font: var(--text-micro); letter-spacing: var(--text-micro-tracking); user-select: none;
+}
+.ds-avatar[data-size='sm'] { --ds-side: var(--size-icon-lg); }
+.ds-avatar[data-size='lg'] { --ds-side: calc(var(--size-icon-lg) * 5 / 3); font: var(--text-strong); letter-spacing: var(--text-strong-tracking); }
+.ds-avatar[data-kind='organisation'] { border-radius: var(--radius-button); }
+.ds-avatar[data-size='sm'][data-kind='organisation'] { border-radius: var(--radius-tag); }
+.ds-avatar[data-picture] { background-color: var(--color-surface); }
+.ds-avatar-picture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--motion-effect); }
+.ds-avatar[data-kind='organisation'] > .ds-avatar-picture { object-fit: contain; }
+.ds-avatar[data-picture] > .ds-avatar-picture { opacity: 1; }

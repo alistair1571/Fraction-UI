@@ -1,0 +1,23 @@
+.ds-avatars { display: inline-flex; flex: none; --ds-side: var(--size-icon-lg); }
+.ds-avatars[data-size='md'] { --ds-side: calc(var(--size-icon-lg) * 4 / 3); }
+/* The ring is the colour of the page behind, so each face stays a whole circle. */
+.ds-avatars-one { position: relative; display: inline-flex; border-radius: calc(var(--ds-side) / 2); box-shadow: 0 0 0 var(--border-focus) var(--color-surface); }
+.ds-avatars-one + .ds-avatars-one { margin-inline-start: calc(-2 * var(--space-pair)); }
+.ds-avatars-more { align-items: center; justify-content: center; min-width: var(--ds-side); height: var(--ds-side); padding-inline: var(--space-pair); box-sizing: border-box; border: var(--border-card) solid var(--color-line); background-color: var(--color-sunken); color: var(--color-ink); font: var(--text-micro); letter-spacing: var(--text-micro-tracking); font-variant-numeric: tabular-nums; }
+/* Here now. The coloured ring takes the place of the edge, and one in the colour of the page sits around it. */
+.ds-avatars-live { display: inline-flex; flex: none; }
+.ds-avatars-open { display: inline-flex; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 2rem; }
+.ds-avatars-open:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(2 * var(--border-focus)); }
+.ds-avatars-open > .ds-avatars { position: relative; }
+.ds-avatars-one[style] { transition: transform var(--motion-move-fast), opacity var(--motion-effect-slow); }
+.ds-avatars-one[style] > .ds-avatar { border: var(--border-focus) solid var(--ds-hue); }
+.ds-avatars-one[data-away] { opacity: 0.35; }
+@media (hover: hover) { .ds-avatars-one[style]:hover { z-index: 1; transform: translateY(calc(-1.5 * var(--space-pair))); } }
+.ds-avatars-list { min-width: 15rem; padding: var(--space-tight); list-style: none; outline: 0; }
+.ds-avatars-list > li > * { display: flex; align-items: center; gap: var(--space-group); width: 100%; min-height: var(--size-control-lg); padding: var(--space-related); border: 0; background: none; color: inherit; text-align: start; font: var(--text-strong); letter-spacing: var(--text-strong-tracking); border-radius: calc(var(--radius-card) - var(--space-tight)); transition: background-color var(--motion-effect-fast); }
+.ds-avatars-list button { cursor: pointer; }
+@media (hover: hover) { .ds-avatars-list button:hover { background-color: var(--color-sunken); } }
+.ds-avatars-list button:focus-visible { background-color: var(--color-sunken); outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+.ds-avatars-who { display: grid; gap: var(--space-pair); min-width: 0; }
+.ds-avatars-who > span + span { color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); }
+@media (prefers-reduced-motion: reduce) { .ds-avatars-one[style]:hover { transform: none; } }

@@ -1,0 +1,8 @@
+.ds-field { display: flex; flex-direction: column; gap: var(--space-tight); min-width: 0; }
+.ds-field > :is(.ds-field-label, .ds-field-hint):has(+ :not(.ds-field-hint, .ds-field-live)) { margin-bottom: var(--space-pair); }
+.ds-field-label:has(+ .ds-field-hint) { margin-bottom: calc(-1 * var(--space-pair)); }
+.ds-field-label { width: fit-content; color: var(--color-ink); font: var(--text-strong); letter-spacing: var(--text-strong-tracking); text-transform: var(--text-strong-case); }
+.ds-field-optional, .ds-field-hint { color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-transform: var(--text-caption-case); }
+.ds-field-error { display: flex; gap: var(--space-tight); color: var(--color-negative); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-transform: var(--text-caption-case); }
+/* Always on the page so that errors are read out. While empty it must not add a gap. */
+.ds-field-live:empty { margin-top: calc(-1 * var(--space-tight)); }

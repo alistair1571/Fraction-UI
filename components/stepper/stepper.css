@@ -1,0 +1,50 @@
+.ds-steps { --ds-mark: calc(var(--size-icon-lg) + var(--space-pair)); position: relative; width: 100%; min-width: 0; color: var(--color-ink); }
+.ds-steps[data-direction='across'] { container-type: inline-size; }
+.ds-steps-list { display: flex; padding: 0; list-style: none; }
+.ds-step { position: relative; flex: 1 1 0; min-width: 0; }
+.ds-step-in { display: grid; justify-items: center; align-content: start; gap: var(--space-related); width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: center; }
+button.ds-step-in { cursor: pointer; }
+.ds-step-mark { position: relative; z-index: 1; display: grid; place-items: center; width: var(--ds-mark); height: var(--ds-mark); border: var(--border-control) solid var(--color-control-line); border-radius: 50%; background-color: var(--color-surface); color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); font-variant-numeric: tabular-nums; transition: background-color var(--motion-effect), border-color var(--motion-effect), color var(--motion-effect), transform var(--motion-touch); }
+.ds-step-mark > * { grid-area: 1 / 1; font-weight: inherit; transition: opacity var(--motion-effect-fast); }
+/* The tick draws itself. */
+.ds-step-mark > .ds-icon { width: var(--size-icon-sm); height: var(--size-icon-sm); stroke-width: 2; }
+.ds-step-mark > .ds-icon:nth-child(2) { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset var(--motion-move-fast) calc(var(--motion-step) * 4); }
+.ds-step[data-state='done'] .ds-step-mark > b { opacity: 0; }
+.ds-step[data-state='done'] .ds-step-mark > .ds-icon:nth-child(2) { stroke-dashoffset: 0; }
+.ds-step:is([data-state='done'], [data-state='now']) .ds-step-mark { background-color: var(--color-action); border-color: var(--color-action); color: var(--color-on-action); }
+/* The line arrives first, and then the circle fills. */
+.ds-step[data-state='now'] .ds-step-mark { transition-delay: calc(var(--motion-step) * 4); }
+.ds-step[data-problem] .ds-step-mark { background-color: var(--color-surface); border-color: var(--color-negative); color: var(--color-negative); }
+.ds-step[data-problem] .ds-step-mark > :not(:last-child) { opacity: 0; }
+.ds-step-words { display: grid; gap: var(--space-pair); min-width: 0; padding-inline: var(--space-pair); overflow-wrap: anywhere; }
+.ds-step-name { font: var(--text-strong); letter-spacing: var(--text-strong-tracking); transition: color var(--motion-effect); }
+.ds-step[data-state='todo'] .ds-step-name { color: var(--color-ink-muted); }
+.ds-step-detail { color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); font-variant-numeric: tabular-nums; }
+.ds-step[data-problem] .ds-step-detail, .ds-step-detail[data-problem] { color: var(--color-negative); }
+@media (hover: hover) { button.ds-step-in:hover .ds-step-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } button.ds-step-in:hover .ds-step-mark { transform: scale(1.08); } }
+button.ds-step-in:active .ds-step-mark { transform: scale(var(--motion-press-scale)); }
+button.ds-step-in:focus-visible { outline: 0; }
+button.ds-step-in:focus-visible .ds-step-mark, .ds-steps-bar > button:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }
+/* The line to the next step, and the part of it that is done. */
+.ds-step:not(:last-child)::before, .ds-step:not(:last-child)::after { content: ''; position: absolute; top: calc(var(--ds-mark) / 2); inset-inline-start: calc(50% + var(--ds-mark) / 2 + var(--space-tight)); width: calc(100% - var(--ds-mark) - 2 * var(--space-tight)); height: var(--border-control); background-color: var(--color-control-line); }
+.ds-step:not(:last-child)::after { background-color: var(--color-action); transform: scaleX(0); transform-origin: left; transition: transform var(--motion-move-fast); }
+.ds-step:not(:last-child):dir(rtl)::after { transform-origin: right; }
+.ds-step[data-state='done']:not(:last-child)::after { transform: none; }
+.ds-steps[data-direction='down'] > .ds-steps-list { display: grid; }
+.ds-steps[data-direction='down'] .ds-step-in { grid-template-columns: auto 1fr; gap: var(--space-group); padding-bottom: var(--space-group); text-align: start; justify-items: start; min-height: calc(var(--ds-mark) + var(--space-group) + var(--space-related)); }
+.ds-steps[data-direction='down'] .ds-step:last-child > .ds-step-in { padding-bottom: 0; min-height: 0; }
+.ds-steps[data-direction='down'] .ds-step-words { padding: calc((var(--ds-mark) - 1.25rem) / 2) 0 0; }
+.ds-steps[data-direction='down'] .ds-step::before, .ds-steps[data-direction='down'] .ds-step::after { top: calc(var(--ds-mark) + var(--space-pair)); inset-inline-start: calc(var(--ds-mark) / 2); width: var(--border-control); height: calc(100% - var(--ds-mark) - 2 * var(--space-pair)); }
+.ds-steps[data-direction='down'] .ds-step::after { transform: scaleY(0); transform-origin: top; }
+.ds-steps[data-direction='down'] .ds-step[data-state='done']::after { transform: none; }
+/* In a narrow place, one line of words and a bar in parts. The part that is done can still be pressed. */
+.ds-steps-brief { display: none; gap: var(--space-pair); }
+.ds-steps-brief > [data-moved] { animation: ds-rise var(--motion-enter-small); }
+.ds-steps-bar { display: flex; gap: var(--space-pair); margin-top: calc(var(--space-related) - var(--space-group)); }
+.ds-steps-bar > * { flex: 1; padding: var(--space-group) 0; border: 0; border-radius: var(--space-pair); background: none; }
+.ds-steps-bar > button { cursor: pointer; }
+.ds-steps-bar i { display: block; height: calc(2 * var(--space-pair)); overflow: hidden; border-radius: var(--space-pair); background-color: var(--color-control-line); }
+.ds-steps-bar i::before { content: ''; display: block; height: 100%; background-color: var(--color-action); transform: scaleX(0); transform-origin: left; transition: transform var(--motion-move-fast); }
+.ds-steps-bar i[data-on]::before { transform: none; }
+@container (max-width: 30rem) { .ds-steps[data-direction='across'] > .ds-steps-list { display: none; } .ds-steps-brief { display: grid; } }
+@media (forced-colors: active) { .ds-step[data-state='now'] .ds-step-mark { outline: var(--border-focus) solid Highlight; } }

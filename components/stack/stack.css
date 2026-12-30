@@ -1,0 +1,39 @@
+.ds-stack { display: flex; flex-direction: column; align-items: stretch; min-width: 0; }
+.ds-stack[data-gap='pair'] { gap: var(--space-pair); }
+.ds-stack[data-gap='tight'] { gap: var(--space-tight); }
+.ds-stack[data-gap='related'] { gap: var(--space-related); }
+.ds-stack[data-gap='group'] { gap: var(--space-group); }
+.ds-stack[data-gap='block'] { gap: var(--space-block); }
+.ds-stack[data-gap='section'] { gap: var(--space-section); }
+.ds-stack[data-gap='page'] { gap: var(--space-page); }
+.ds-stack[data-direction='row'] { flex-direction: row; align-items: center; }
+.ds-stack[data-wrap] { flex-wrap: wrap; }
+.ds-stack[data-inset='card'] { padding: var(--space-inset); }
+.ds-stack[data-inset='screen'] { padding-inline: var(--space-block); }
+.ds-stack[data-grow] { flex: 1 1 0; }
+.ds-stack:not([data-row-from])[data-align='start'] { align-items: flex-start; }
+.ds-stack:not([data-row-from])[data-align='center'] { align-items: center; }
+.ds-stack:not([data-row-from])[data-align='end'] { align-items: flex-end; }
+.ds-stack:not([data-row-from])[data-align='stretch'] { align-items: stretch; }
+.ds-stack:not([data-row-from])[data-align='baseline'] { align-items: baseline; }
+.ds-stack[data-justify='center'] { justify-content: center; }
+.ds-stack[data-justify='end'] { justify-content: flex-end; }
+.ds-stack[data-justify='between'] { justify-content: space-between; }
+/* A grid, because flex would give cards with padding more width than cards without.
+   Here align is for the row only: while the children are in a column they fill the width. */
+@media (min-width: 600px) {
+  .ds-stack[data-row-from='medium'] { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .ds-stack[data-row-from='medium'][data-align='start'] { align-items: start; }
+  .ds-stack[data-row-from='medium'][data-align='center'] { align-items: center; }
+  .ds-stack[data-row-from='medium'][data-align='end'] { align-items: end; }
+  .ds-stack[data-row-from='medium'][data-align='baseline'] { align-items: baseline; }
+}
+@media (min-width: 960px) {
+  .ds-stack[data-row-from='wide'] { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .ds-stack[data-row-from='wide'][data-align='start'] { align-items: start; }
+  .ds-stack[data-row-from='wide'][data-align='center'] { align-items: center; }
+  .ds-stack[data-row-from='wide'][data-align='end'] { align-items: end; }
+  .ds-stack[data-row-from='wide'][data-align='baseline'] { align-items: baseline; }
+}
+/* What has gone stays where it was while it fades. */
+.ds-stack[data-rise] { position: relative; }

@@ -1,0 +1,32 @@
+.ds-check { --ds-box: calc(var(--size-icon-md) * 9 / 8); min-width: 0; color: var(--color-ink); }
+.ds-check-line { display: flex; gap: var(--space-related); width: fit-content; max-width: 100%; cursor: pointer; }
+.ds-check-line[data-off] { cursor: not-allowed; color: var(--color-ink-muted); }
+/* As tall as the first line of the label, so the box stays level with it when the label wraps. */
+.ds-check-mark { display: grid; place-items: center; flex: none; height: 1lh; font: var(--text-body); color: var(--color-on-action); }
+.ds-check-mark > * { grid-area: 1 / 1; }
+.ds-check-mark > :not(input) { pointer-events: none; }
+.ds-check-mark > .ds-icon { stroke-width: 2.5; scale: 0.9; }
+.ds-check-box {
+  appearance: none; width: var(--ds-box); height: var(--ds-box); cursor: inherit; border: var(--border-control) solid var(--color-control-line); border-radius: var(--radius-tag); background-color: var(--color-surface);
+  transition: background-color var(--motion-effect-fast), border-color var(--motion-effect-fast), transform var(--motion-touch);
+}
+@media (hover: hover) { .ds-check-line:not([data-off]):hover > .ds-check-mark > .ds-check-box:not(:checked, :indeterminate, [aria-invalid]) { border-color: var(--color-ink); } }
+.ds-check-line:not([data-off]):active > .ds-check-mark > .ds-check-box { transform: scale(0.88); }
+.ds-check[data-moved] .ds-check-mark > .ds-icon { stroke-dasharray: 24; animation: ds-draw var(--motion-move-fast); }
+.ds-check[data-moved] .ds-check-dash { animation: ds-pop var(--motion-touch); }
+.ds-check-box:is(:checked, :indeterminate) { background-color: var(--color-action); border-color: var(--color-action); }
+.ds-check-box[aria-invalid] { border-color: var(--color-negative); }
+.ds-check-box:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }
+.ds-check-box:disabled { background-color: var(--color-sunken); border-color: var(--color-control-line); }
+.ds-check-line[data-off] > .ds-check-mark { color: var(--color-ink-muted); }
+.ds-check-dash { width: calc(var(--ds-box) / 2); height: var(--border-focus); border-radius: var(--radius-tag); background-color: currentColor; }
+.ds-check-text { display: grid; gap: var(--space-pair); min-width: 0; overflow-wrap: anywhere; }
+.ds-check-label { font: var(--text-body); letter-spacing: var(--text-body-tracking); text-transform: var(--text-body-case); }
+.ds-check-detail { color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-transform: var(--text-caption-case); }
+.ds-check-error { display: flex; gap: var(--space-tight); margin-top: var(--space-tight); padding-inline-start: calc(var(--ds-box) + var(--space-related)); color: var(--color-negative); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-transform: var(--text-caption-case); }
+@media (forced-colors: active) { .ds-check-box:is(:checked, :indeterminate) { background-color: Highlight; } .ds-check-mark { color: HighlightText; forced-color-adjust: none; } }
+/* The box alone, for a row that says what it is about. It is easier to hit than it looks. */
+.ds-tick { position: relative; display: inline-grid; flex: none; vertical-align: middle; }
+.ds-tick .ds-check-mark { height: auto; }
+.ds-tick .ds-check-box::after { content: ''; position: absolute; inset: calc(-1 * var(--space-related)); }
+@media (pointer: coarse) { .ds-tick .ds-check-box::after { inset: calc(-1 * var(--space-group)); } }

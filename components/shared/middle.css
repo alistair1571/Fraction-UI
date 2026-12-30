@@ -1,0 +1,3 @@
+.ds-middle { display: flex; min-width: 0; white-space: pre; }
+.ds-middle > span { flex: none; }
+.ds-middle > .ds-middle-start { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }

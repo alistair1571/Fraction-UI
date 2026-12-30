@@ -1,0 +1,35 @@
+.ds-head { position: relative; min-width: 0; color: var(--color-ink); }
+.ds-head > .ds-crumbs { margin-bottom: var(--space-group); }
+.ds-head-line { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-group) var(--space-block); }
+.ds-head-words { flex: 1; min-width: 0; }
+.ds-head-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-related) var(--space-group); }
+.ds-head-title > h1 { display: grid; min-width: 0; margin: 0; outline: 0; overflow-wrap: anywhere; text-wrap: balance; font: var(--text-title); letter-spacing: var(--text-title-tracking); }
+.ds-head-in { grid-area: 1 / 1; }
+.ds-head-in[data-moved] { animation: ds-fade var(--motion-effect); }
+.ds-head-in[data-leaving] { animation: ds-gone var(--motion-effect-fast) forwards; }
+.ds-head-wait { width: 12rem; height: 1em; margin-block: 0.15em; border-radius: var(--radius-tag); background-color: var(--color-sunken); animation: ds-pulse 1.6s ease-in-out infinite; }
+.ds-head-detail { max-width: 65ch; margin-top: var(--space-pair); color: var(--color-ink-muted); font: var(--text-body); letter-spacing: var(--text-body-tracking); text-wrap: pretty; font-variant-numeric: tabular-nums; }
+.ds-head-acts { display: flex; flex: none; align-items: center; gap: var(--space-related); }
+.ds-head-below { margin-top: var(--space-block); }
+/* It stays: all but its last line leaves with the page, and the slim bar is laid over that line. */
+.ds-head[data-stays] { position: sticky; z-index: 2; top: calc(var(--ds-bar, 0rem) + var(--size-row) - var(--ds-high, 100vh)); }
+.ds-head-slim { position: sticky; z-index: 1; top: var(--ds-bar, 0rem); display: flex; align-items: center; justify-content: space-between; gap: var(--space-group); height: var(--size-row); margin-bottom: calc(-1 * var(--size-row)); pointer-events: none; }
+.ds-head-slim > .ds-head-acts { position: relative; pointer-events: auto; }
+.ds-head-slim::before { content: ''; position: absolute; inset: 0 calc(-1 * var(--space-group)); background-color: var(--color-canvas); border-bottom: var(--border-divider) solid var(--color-line); opacity: 0; transition: opacity var(--motion-effect-fast); }
+.ds-head-small { position: relative; flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; opacity: 0; transform: translateY(var(--space-group)); font: var(--text-strong); letter-spacing: var(--text-strong-tracking); transition: opacity var(--motion-effect-fast), transform var(--motion-move-fast); }
+/* The words leave room for what sits in the bar. */
+.ds-head[data-stays][data-crumbs] > .ds-crumbs { display: flex; align-items: center; min-height: var(--size-row); margin-bottom: var(--space-pair); padding-inline-end: calc(var(--ds-acts, 0rem) + var(--space-group)); }
+.ds-head[data-stays]:not([data-crumbs]) > .ds-head-line { min-height: var(--size-row); padding-top: var(--space-pair); padding-inline-end: calc(var(--ds-acts, 0rem) + var(--space-group)); }
+.ds-head[data-gone] > .ds-head-slim::before { opacity: 1; }
+.ds-head[data-gone] .ds-head-small { opacity: 1; transform: none; }
+@supports (animation-timeline: scroll()) {
+  .ds-head-slim::before, .ds-head-small, .ds-head[data-stays] > .ds-head-line { animation: ds-head-in linear both; animation-timeline: scroll(nearest block); animation-range: var(--ds-from, 100vh) var(--ds-to, 200vh); }
+  .ds-head[data-stays] > .ds-head-line { animation-name: ds-head-out; }
+}
+@keyframes ds-head-in { to { opacity: 1; transform: none; } }
+@keyframes ds-head-out { 70%, to { opacity: 0; } }
+/* On a phone the main action is at the bottom, where a thumb is. */
+.ds-head-main { position: fixed; z-index: 3; inset: auto 0 var(--ds-tabbar, 0rem); padding: var(--space-group) var(--space-inset) calc(var(--space-group) + env(safe-area-inset-bottom)); background-color: var(--color-canvas); border-top: var(--border-divider) solid var(--color-line); }
+.ds-head-main > .ds-button { width: 100%; min-height: calc(var(--size-control-lg) + 2 * var(--space-pair)); }
+@media (max-width: 599.98px) { body:has(.ds-head-main) { padding-bottom: calc(var(--size-control-lg) + 2 * var(--space-group) + 3 * var(--space-pair)); } }
+@media (prefers-reduced-motion: reduce) { .ds-head-wait { animation: none; } .ds-head-small { transform: none; } }

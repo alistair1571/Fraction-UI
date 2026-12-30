@@ -1,0 +1,23 @@
+.ds-portrait { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-group) var(--space-block); min-width: min(100%, 16rem); color: var(--color-ink); }
+.ds-portrait-face { position: relative; display: grid; flex: none; }
+/* 64 across, larger than an avatar anywhere else. */
+.ds-portrait-face > .ds-avatar[data-size] { --ds-side: calc(var(--size-icon-lg) * 8 / 3); font: var(--text-heading); letter-spacing: var(--text-heading-tracking); transition: opacity var(--motion-effect-fast); }
+.ds-portrait-face[data-busy] > .ds-avatar { opacity: 0.45; }
+.ds-portrait-busy { position: absolute; inset: 0; display: grid; place-items: center; animation: ds-fade var(--motion-effect); }
+.ds-portrait-main { display: grid; gap: var(--space-tight); flex: 1 1 8rem; min-width: 0; }
+.ds-portrait-actions { display: flex; flex-wrap: wrap; gap: var(--space-related); }
+.ds-portrait-actions > .ds-button { animation: ds-fade var(--motion-effect); }
+:is(.ds-portrait-hint, .ds-portrait-error, .ds-crop-hint) { font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-transform: var(--text-caption-case); }
+:is(.ds-portrait-hint, .ds-crop-hint) { color: var(--color-ink-muted); }
+.ds-portrait-live:empty { margin-top: calc(-1 * var(--space-tight)); }
+.ds-portrait-error { display: flex; gap: var(--space-tight); color: var(--color-negative); animation: ds-fade var(--motion-effect); }
+.ds-crop { display: grid; gap: var(--space-group); }
+.ds-crop-window { position: relative; justify-self: center; width: min(100%, 16rem); aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-button); background-color: var(--color-sunken); cursor: grab; touch-action: none; user-select: none; }
+.ds-crop-window[data-held] { cursor: grabbing; }
+.ds-crop-window:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }
+.ds-crop-picture { position: absolute; max-width: none; pointer-events: none; }
+/* Everything outside the circle is veiled, and less so while it moves, so people can see what they are leaving out. */
+.ds-crop-round { position: absolute; inset: 0; border-radius: 50%; outline: var(--border-focus) solid var(--color-surface); pointer-events: none; }
+.ds-crop-round::before { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 10rem color-mix(in srgb, var(--color-surface) 72%, transparent); transition: box-shadow var(--motion-effect); }
+.ds-crop-window[data-held] > .ds-crop-round::before { box-shadow: 0 0 0 10rem color-mix(in srgb, var(--color-surface) 45%, transparent); }
+.ds-crop-hint { text-align: center; }

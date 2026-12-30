@@ -1,0 +1,10 @@
+node_modules
+.DS_Store
+demo/out
+site/out
+.wrangler
+notes
+dist/*
+!dist/vellum.css
+!dist/vellum.native.ts
+.dev.vars*

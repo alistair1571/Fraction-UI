@@ -1,0 +1,39 @@
+.ds-sheet { display: flex; flex-direction: column; width: 100%; max-height: 90dvh; min-height: 0; overflow: hidden; background-color: var(--color-surface); border: 0 solid var(--color-line); box-shadow: var(--shadow-overlay); animation: ds-sheet-in var(--motion-enter); }
+.ds-modal[data-leaving] > .ds-sheet { animation: ds-sheet-out var(--motion-leave) forwards; }
+.ds-sheet-head { display: flex; flex: none; align-items: center; justify-content: space-between; gap: var(--space-group); padding: var(--space-group) var(--space-group) var(--space-group) var(--space-inset); border-bottom: var(--border-divider) solid transparent; }
+.ds-sheet-foot { flex: none; padding: var(--space-group) var(--space-inset) calc(var(--space-group) + env(safe-area-inset-bottom)); border-top: var(--border-divider) solid transparent; }
+.ds-sheet-top { display: flex; flex: none; align-items: center; gap: var(--space-tight); }
+.ds-sheet-acts { display: flex; flex-wrap: wrap; gap: var(--space-related); }
+.ds-sheet-ask > p { margin: 0; }
+.ds-sheet-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-group); color: var(--color-ink); font: var(--text-strong); letter-spacing: var(--text-strong-tracking); }
+/* The same as in Dialog. */
+.ds-sheet-error { display: flex; align-items: flex-start; gap: var(--space-related); padding-bottom: var(--space-group); color: var(--color-negative); font: var(--text-small); letter-spacing: var(--text-small-tracking); text-transform: var(--text-small-case); overflow-wrap: anywhere; }
+.ds-sheet-error > .ds-icon { height: 1lh; }
+/* A hairline only where something is hidden. */
+.ds-sheet-head[data-line], .ds-sheet-foot[data-line] { border-color: var(--color-line); }
+.ds-sheet-title { min-width: 0; outline: 0; overflow-wrap: anywhere; }
+.ds-sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.ds-sheet-inner { display: flex; flex-direction: column; gap: var(--space-block); padding: var(--space-pair) var(--space-inset) var(--space-block); }
+/* Rows bring their own padding, so they reach the edges and line up with the title. */
+.ds-sheet-inner > .ds-list { margin-inline: calc(-1 * var(--space-inset)); }
+@media (min-width: 600px) {
+  .ds-sheet { width: 30rem; max-width: 100vw; max-height: none; border-left-width: var(--border-card); --ds-away: 100%, 0; }
+  /* Set back behind another: smaller, dimmed, and its edge still showing. */
+  .ds-sheet { transition: transform var(--motion-enter), filter var(--motion-effect-slow); }
+  .ds-sheet[data-back] { transform: translateX(calc(-1 * var(--space-block))) scale(0.95); transform-origin: 0 50%; }
+}
+@media (max-width: 599.98px) {
+  .ds-sheet { transform: translateY(var(--ds-pull, 0)); transition: transform var(--motion-move-fast), filter var(--motion-effect-slow); border-top-width: var(--border-card); border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; --ds-away: 0, 100%; }
+  .ds-sheet[data-pulled] { transition: none; }
+  /* Its top edge shows above the one in front, however tall that is. */
+  .ds-sheet[data-back] { transform: translateY(calc(var(--ds-back, 1) * (-1 * var(--ds-lift, 0rem) - var(--space-group)))) scale(calc(1 - 0.06 * var(--ds-back, 1))); transform-origin: 50% 0; }
+  .ds-sheet-head { touch-action: none; }
+  .ds-sheet-acts { flex-wrap: nowrap; width: 100%; }
+  .ds-sheet-acts > .ds-button { flex: 1; }
+  .ds-sheet-foot > .ds-button, .ds-sheet-acts > .ds-button { width: 100%; min-height: calc(var(--size-control-lg) + 2 * var(--space-pair)); }
+}
+@keyframes ds-sheet-in { from { transform: translate(var(--ds-away)); } }
+@keyframes ds-sheet-out { to { transform: translate(var(--ds-away)); } }
+@media (prefers-reduced-motion: reduce) { @keyframes ds-sheet-in { from { opacity: 0; } } @keyframes ds-sheet-out { to { opacity: 0; } } }
+.ds-sheet[data-back] { filter: brightness(calc(1 - 0.12 * var(--ds-back, 1))); }
+@media (prefers-reduced-motion: reduce) { .ds-sheet { transition: filter var(--motion-effect-slow); } .ds-sheet[data-back] { transform: none; } }

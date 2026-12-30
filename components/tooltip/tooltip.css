@@ -1,0 +1,8 @@
+.ds-tooltip-around { display: contents; }
+.ds-tooltip { position: fixed; inset: auto; left: var(--ds-x); top: var(--ds-y); width: max-content; max-width: 100vw; height: auto; padding: var(--space-tight); border: 0; background: none; overflow: visible; }
+.ds-tooltip-words { display: flex; align-items: center; gap: var(--space-related); padding: var(--space-tight) var(--space-related); color: var(--color-canvas); background-color: var(--color-ink); border-radius: var(--radius-button); font: var(--text-micro); letter-spacing: var(--text-micro-tracking); text-transform: var(--text-micro-case); }
+.ds-tooltip-keys { opacity: 0.75; }
+.ds-tooltip > .ds-tooltip-words { --ds-cut: 100% -3rem 0; animation: ds-open var(--motion-enter-small); }
+.ds-tooltip[data-side='bottom'] > .ds-tooltip-words { --ds-cut: 0 -3rem 100%; }
+.ds-tooltip[data-leaving] > .ds-tooltip-words { animation: ds-close var(--motion-leave-small) forwards; }
+@media (forced-colors: active) { .ds-tooltip-words { border: var(--border-control) solid CanvasText; } }

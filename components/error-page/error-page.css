@@ -1,0 +1,12 @@
+.ds-oops { display: grid; justify-items: start; gap: var(--space-block); padding-block: var(--space-section); color: var(--color-ink); }
+.ds-oops-words { display: grid; gap: var(--space-related); max-width: 50ch; overflow-wrap: anywhere; }
+.ds-oops-words > h1 { margin: 0; outline: 0; font: var(--text-title); letter-spacing: var(--text-title-tracking); text-wrap: balance; }
+.ds-oops-words > h1 > span { display: block; }
+.ds-oops-words > h1 > [data-back] { animation: ds-rise var(--motion-enter-small); }
+.ds-oops-words > p { margin: 0; color: var(--color-ink-muted); font: var(--text-lead); letter-spacing: var(--text-lead-tracking); text-wrap: pretty; }
+.ds-oops-ways { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-group) var(--space-block); }
+/* Its line is always there, so nothing below moves when it speaks. */
+.ds-oops-again { min-height: 1lh; margin-top: calc(var(--space-related) - var(--space-block)); color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); font-variant-numeric: tabular-nums; }
+.ds-oops-again > span { display: block; animation: ds-rise var(--motion-enter-small); }
+.ds-oops-reference { display: flex; align-items: center; gap: var(--space-pair); color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); font-variant-numeric: tabular-nums; }
+@media (max-width: 599.98px) { .ds-oops-ways { width: 100%; } .ds-oops-ways > .ds-button { width: 100%; min-height: calc(var(--size-control-lg) + 2 * var(--space-pair)); } }

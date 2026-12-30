@@ -1,0 +1,53 @@
+.ds-card {
+  position: relative; display: flex; flex-direction: column; min-width: 0; color: var(--color-ink); background-color: var(--color-surface);
+  border: var(--border-card) solid var(--color-line); border-radius: var(--radius-card); box-shadow: var(--shadow-card);
+  transition: border-color var(--motion-effect-fast), box-shadow var(--motion-effect), transform var(--motion-move-fast), opacity var(--motion-effect-fast);
+}
+.ds-card[data-tone='sunken'] { background-color: var(--color-canvas); border-color: var(--color-line-soft); border-radius: var(--radius-tag); box-shadow: none; }
+.ds-card[data-inset='card'] { gap: var(--space-group); padding: var(--space-inset); }
+/* Cut off, but not a place that scrolls, so what is sticky inside follows the page. */
+.ds-card[data-inset='none'] { overflow: clip; }
+.ds-card[data-inset='none'] > .ds-card-head { padding: var(--space-inset) var(--space-inset) var(--space-related); }
+.ds-card[data-inset='none'] > .ds-card-body { gap: 0; }
+/* A row at the very end follows the card's corners, so its focus ring is not cut off. */
+.ds-card[data-inset='none'] > .ds-card-body > .ds-list:last-child > .ds-list-item:last-child > .ds-row { border-end-start-radius: calc(var(--radius-card) - var(--border-card)); border-end-end-radius: calc(var(--radius-card) - var(--border-card)); }
+.ds-card[data-inset='none'] > .ds-card-body:first-child > .ds-list:first-child > .ds-list-item:first-child > .ds-row { border-start-start-radius: calc(var(--radius-card) - var(--border-card)); border-start-end-radius: calc(var(--radius-card) - var(--border-card)); }
+.ds-card[data-inset='none'] > .ds-card-body > .ds-scroll:last-child > .ds-scroll-area { border-end-start-radius: calc(var(--radius-card) - var(--border-card)); border-end-end-radius: calc(var(--radius-card) - var(--border-card)); }
+.ds-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-related) var(--space-group); }
+/* An action may be taller than the title. It must not push the title down. */
+.ds-card-title + * { margin-block: calc(-1 * var(--space-tight)); }
+.ds-card-title { font: var(--text-heading); letter-spacing: var(--text-heading-tracking); text-transform: var(--text-heading-case); }
+.ds-card-body { display: flex; flex-direction: column; gap: var(--space-group); min-width: 0; }
+/* The title is the real link or button. Its hit area covers the card. */
+.ds-card-press { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: start; text-decoration: none; cursor: pointer; outline: 0; }
+.ds-card-press::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-card); }
+.ds-card-press:focus-visible::after { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(var(--border-focus) + var(--border-card)); }
+.ds-card[data-pressable][data-inset='none'] { overflow: visible; }
+@media (hover: hover) { .ds-card[data-pressable]:hover { box-shadow: var(--shadow-lift); transform: translateY(calc(-1 * var(--space-pair))); } }
+.ds-card[data-pressable]:has(.ds-card-press:active) { transform: scale(var(--motion-press-scale)); opacity: 0.85; }
+
+/* One that opens. The title and the arrow are one button. */
+.ds-card-title:has(> .ds-card-more) { flex: 1; min-width: 0; }
+.ds-card-more { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-group); width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: start; cursor: pointer; border-radius: var(--radius-tag); }
+.ds-card-more::after { content: ''; position: absolute; inset: calc(-1 * var(--space-group)); }
+.ds-card-more > .ds-icon { color: var(--color-ink-muted); transition: transform var(--motion-move-fast), color var(--motion-effect-fast); }
+.ds-card-more[aria-expanded='true'] > .ds-icon { transform: rotate(180deg); }
+@media (hover: hover) { .ds-card-more:hover > .ds-icon { color: var(--color-ink); } }
+.ds-card-more:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--space-pair); }
+/* The gap belongs to what is hidden, so a closed card is no taller for it. */
+.ds-card[data-inset='card'] > .ds-unfold { margin-top: calc(-1 * var(--space-group)); }
+.ds-card-rest { display: flex; flex-direction: column; gap: var(--space-group); margin-top: var(--space-group); padding-top: var(--space-group); border-top: var(--border-divider) solid var(--color-line); }
+.ds-card[data-inset='none'] > .ds-unfold .ds-card-rest { margin: 0; padding: var(--space-group) var(--space-inset) var(--space-inset); }
+/* In a row of cards it takes the whole row. First in it, so nothing is left with a hole beside it. */
+.ds-card[data-grows='over'][data-open] { z-index: 1; grid-column: 1 / -1; order: -1; flex-basis: 100%; }
+
+/* Something people own. A band of slate and gold lies behind the words, and slides as the card leans. Muted words would be too faint on it, so they take the full ink. */
+.ds-card[data-shine]:is(*, :hover) { --color-ink-muted: var(--color-ink); isolation: isolate; touch-action: pan-y; transform: perspective(56rem) rotateY(var(--ds-across, 0deg)) rotateX(var(--ds-down, 0deg)); }
+.ds-card[data-shine][data-follows] { transition: border-color var(--motion-effect-fast), transform var(--motion-move-fast); }
+.ds-card[data-shine]::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0.55; background: radial-gradient(60% 80% at var(--ds-x, 50%) var(--ds-y, 50%), color-mix(in srgb, var(--color-surface) 70%, transparent), transparent 70%), linear-gradient(112deg, transparent 22%, color-mix(in srgb, var(--color-data2) 34%, transparent) 38%, color-mix(in srgb, var(--color-data1) 44%, transparent) 50%, color-mix(in srgb, var(--color-data2) 26%, transparent) 60%, transparent 76%) var(--ds-x, 50%) 0 / 240% 100%; transition: opacity var(--motion-effect); }
+.ds-card[data-shine][data-follows]::before { opacity: 1; }
+
+.ds-tray { display: flex; flex-direction: column; min-width: 0; padding: var(--space-related) var(--space-related) var(--space-block); background-color: var(--color-tray); border-radius: var(--radius-tray); }
+.ds-tray > .ds-card { flex: 1; }
+.ds-tray-title { margin: var(--space-block) var(--space-group) 0; color: var(--color-ink); font: var(--text-heading); letter-spacing: var(--text-heading-tracking); text-transform: var(--text-heading-case); }
+.ds-tray-detail { margin: var(--space-tight) var(--space-group) 0; max-width: 52ch; color: var(--color-ink-muted); font: var(--text-small); letter-spacing: var(--text-small-tracking); text-transform: var(--text-small-case); }

@@ -1,0 +1,7 @@
+.ds-split { display: inline-flex; flex: none; max-width: 100%; }
+.ds-split > .ds-button:is(:first-child, [data-size]) { border-start-end-radius: 0; border-end-end-radius: 0; }
+.ds-split > .ds-button.ds-split-more[data-size] { height: auto; padding-inline: var(--space-related); border-radius: 0 var(--radius-button) var(--radius-button) 0; border-inline-start: var(--border-divider) solid color-mix(in srgb, var(--color-soft) 90%, var(--color-ink)); }
+.ds-split > .ds-button.ds-split-more[data-size='lg'] { padding-inline: var(--space-group); border-radius: 0 var(--radius-button-lg) var(--radius-button-lg) 0; }
+.ds-split[data-variant='primary'] > .ds-split-more:not([data-off]) { border-color: color-mix(in srgb, var(--color-action) 72%, var(--color-on-action)); }
+.ds-split > .ds-button:active { transform: none; }
+.ds-split > .ds-button:focus-visible { z-index: 1; }

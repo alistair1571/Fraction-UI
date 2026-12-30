@@ -1,0 +1,40 @@
+/* The box comes from Input, so it is as tall as one. */
+.ds-number { width: fit-content; max-width: 100%; gap: 0; padding: 0; align-items: stretch; user-select: none; }
+.ds-number[data-size='sm'] { min-height: var(--size-control-sm); }
+.ds-number-step { display: grid; place-items: center; flex: none; width: var(--size-control-lg); padding: 0; border: 0; background: none; color: var(--color-ink); cursor: pointer; touch-action: manipulation; border-radius: calc(var(--radius-control) - var(--border-control)); transition: background-color var(--motion-effect-fast), color var(--motion-effect-fast); }
+.ds-number[data-size='sm'] > .ds-number-step { width: var(--size-control-sm); }
+.ds-number-step > .ds-icon { transition: transform var(--motion-touch); }
+@media (hover: hover) { .ds-number-step:not(:disabled):hover { background-color: var(--color-sunken); } }
+.ds-number-step:not(:disabled):active > .ds-icon { transform: scale(0.75); }
+.ds-number-step:disabled { cursor: not-allowed; color: var(--color-ink-muted); opacity: 0.5; }
+.ds-number-middle { display: flex; align-items: center; justify-content: center; gap: var(--space-tight); padding-inline: var(--space-tight); }
+.ds-number-face { position: relative; display: grid; place-items: center; overflow: hidden; }
+.ds-number-face > * { grid-area: 1 / 1; }
+.ds-number-face > .ds-input-control { width: calc(var(--ds-digits) * 1ch + var(--space-related)); height: 100%; text-align: center; font-variant-numeric: tabular-nums; }
+.ds-number-face > .ds-roll { pointer-events: none; }
+.ds-number-middle:not([data-typing]) .ds-input-control { color: transparent; caret-color: var(--color-ink); }
+.ds-number-middle:not([data-typing]) .ds-input-control::selection { color: transparent; background-color: color-mix(in srgb, var(--color-ink) 14%, transparent); }
+.ds-number-unit { padding-inline-end: var(--space-tight); color: var(--color-ink-muted); white-space: nowrap; }
+.ds-number[data-size='sm'] .ds-number-middle { font: var(--text-strong); letter-spacing: var(--text-strong-tracking); }
+@media (pointer: coarse) { .ds-number-step { min-width: calc(var(--size-control-lg) + 2 * var(--space-pair)); } }
+.ds-number-step:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+/* It is still open while it is being saved. The line only says that it is not kept yet. */
+.ds-number { position: relative; }
+.ds-number::after { content: ''; position: absolute; inset: auto var(--space-group) 0; height: var(--border-focus); border-radius: var(--radius-tag); background-color: var(--color-ink-muted); opacity: 0; transition: opacity var(--motion-effect); }
+.ds-number[data-saving]::after { opacity: 1; animation: ds-pulse 1s ease-in-out infinite; }
+/* An Add button that opens into the amount. Both have one place and one width. */
+.ds-add { width: calc(3 * var(--size-control-lg) + var(--space-related)); max-width: 100%; }
+.ds-add[data-size='sm'] { width: calc(3 * var(--size-control-sm) + var(--space-related)); }
+.ds-add-box { position: relative; display: grid; }
+.ds-add-box > * { grid-area: 1 / 1; }
+.ds-add-first { min-height: var(--size-control-lg); padding: 0 var(--space-group); border: 0; border-radius: var(--radius-control); background-color: var(--color-action); color: var(--color-on-action); font: var(--text-button); letter-spacing: var(--text-button-tracking); cursor: pointer; transition: transform var(--motion-touch), opacity var(--motion-effect-fast); }
+.ds-add[data-size='sm'] .ds-add-first { min-height: var(--size-control-sm); }
+.ds-add-first:active { transform: scale(var(--motion-press-scale)); }
+.ds-add-first:disabled { cursor: not-allowed; opacity: 0.5; }
+.ds-add-first:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }
+.ds-add[data-some] .ds-add-first { opacity: 0; }
+.ds-add .ds-number { width: 100%; justify-content: space-between; opacity: 0; clip-path: inset(0 0 0 60% round var(--radius-control)); transition: clip-path var(--motion-move-fast), opacity var(--motion-effect-fast), border-color var(--motion-effect-fast), background-color var(--motion-effect-fast), outline-color var(--motion-effect-fast), outline-offset var(--motion-move-fast); }
+.ds-add[data-some] .ds-number { opacity: 1; clip-path: inset(-0.5rem round var(--radius-control)); }
+.ds-add .ds-number-middle { flex: 1; min-width: 0; padding-inline: 0; }
+.ds-add-sign { display: grid; animation: ds-pop var(--motion-touch); }
+.ds-add-note { display: block; padding-top: var(--space-pair); color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-align: center; }

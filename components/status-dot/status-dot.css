@@ -1,0 +1,8 @@
+.ds-status { display: inline-flex; flex: none; align-items: center; gap: var(--space-tight); width: fit-content; white-space: nowrap; color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-transform: var(--text-caption-case); font-variant-numeric: tabular-nums; }
+/* A ring when it is off, so it differs by shape as well as colour. */
+.ds-status::before { content: ''; flex: none; width: 0.5rem; height: 0.5rem; box-sizing: border-box; border: var(--border-focus) solid var(--color-ink-muted); border-radius: 50%; }
+.ds-status[data-tone='positive']::before { border-color: var(--color-positive); background-color: var(--color-positive); }
+.ds-status[data-tone='caution']::before { border-color: var(--color-caution); background-color: var(--color-caution); }
+.ds-status[data-tone='negative']::before { border-color: var(--color-negative); background-color: var(--color-negative); }
+.ds-status[data-live] { animation: ds-fade var(--motion-effect); }
+.ds-status[data-live] > .ds-roll { color: var(--color-ink); font: var(--text-micro); font-variant-numeric: tabular-nums; margin-inline-end: calc(var(--space-pair) - var(--space-tight)); }

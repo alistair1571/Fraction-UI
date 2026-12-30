@@ -1,0 +1,13 @@
+/* The box comes from Input, so the two line up in a form. */
+.ds-suggest { min-width: 0; }
+.ds-suggest-end { display: grid; place-items: center; flex: none; align-self: center; margin-inline-start: auto; width: var(--size-icon-md); color: var(--color-ink-muted); transition: transform var(--motion-move-fast); }
+.ds-suggest-end[data-open] { transform: rotate(180deg); }
+.ds-suggest-end > * { animation: ds-fade var(--motion-effect); }
+.ds-suggest-end > .ds-spinner { animation: ds-spin 0.8s linear infinite; }
+.ds-suggest-top { display: flex; align-items: center; flex: none; gap: var(--space-related); min-height: calc(var(--size-row) + var(--space-related)); padding-inline: var(--space-group); border-bottom: var(--border-divider) solid var(--color-line); font: var(--text-body); }
+.ds-suggest-top > .ds-icon { color: var(--color-ink-muted); }
+.ds-suggest-done { padding: var(--space-related); border: 0; background: none; color: var(--color-ink); cursor: pointer; font: var(--text-strong); letter-spacing: var(--text-strong-tracking); }
+.ds-suggest-done:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: 0; border-radius: var(--radius-tag); }
+/* The keyboard is about to come up, so the panel keeps its height whatever it holds. */
+@media (max-width: 599.98px) { .ds-popup-panel.ds-suggest-panel { height: 100%; } }
+@media (prefers-reduced-motion: reduce) { .ds-suggest-end > .ds-spinner { animation: ds-pulse 1.6s ease-in-out infinite; } }

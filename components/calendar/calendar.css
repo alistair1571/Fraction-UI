@@ -1,0 +1,2 @@
+.ds-calendar { width: 100%; max-width: 25rem; color: var(--color-ink); }
+.ds-calendar-none { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-related) var(--space-group); padding: var(--space-related) 0 0 var(--space-related); color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-transform: var(--text-caption-case); animation: ds-rise var(--motion-enter-small); }

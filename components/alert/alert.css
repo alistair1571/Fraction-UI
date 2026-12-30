@@ -1,0 +1,15 @@
+/* The note, and under it at the end the button that answers it. */
+.ds-alert-around { display: grid; gap: var(--space-related); min-width: 0; }
+/* The one place where a button has the brand colour. */
+.ds-alert-answer { --color-action: var(--color-accent-fill); --color-on-action: var(--color-on-accent); display: flex; justify-content: flex-end; }
+/* The same edge and fill as Card. The icon and the words carry the meaning, not a coloured box. */
+.ds-alert { display: flex; align-items: flex-start; gap: var(--space-group); min-width: 0; padding: var(--space-inset); color: var(--color-ink); background-color: var(--color-surface); border: var(--border-card) solid var(--color-line); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+/* As tall as the first line of the title, so the icon and the close button sit level with it. */
+.ds-alert-icon, .ds-alert-close { display: flex; flex: none; align-items: center; height: 1lh; font: var(--text-section); }
+.ds-alert-close { margin-inline-end: calc(-1 * var(--space-related)); }
+.ds-alert-icon[data-tone='muted'] { color: var(--color-accent); }
+.ds-alert-icon[data-tone='positive'] { color: var(--color-positive); }
+.ds-alert-icon[data-tone='caution'] { color: var(--color-caution); }
+.ds-alert-icon[data-tone='negative'] { color: var(--color-negative); }
+.ds-alert-main { display: grid; flex: 1; justify-items: start; gap: var(--space-group); min-width: 0; }
+.ds-alert-words { display: grid; gap: var(--space-pair); min-width: 0; }

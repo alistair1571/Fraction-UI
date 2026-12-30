@@ -1,0 +1,24 @@
+/* The box comes from Input, so the two line up in a form. */
+.ds-select { min-width: 0; }
+.ds-select-box { padding-inline: 0; cursor: pointer; }
+.ds-select-box > .ds-select-control { display: flex; align-items: center; justify-content: space-between; gap: var(--space-related); align-self: stretch; padding-inline: var(--space-group); cursor: inherit; text-align: start; }
+/* The box shows the focus ring. */
+.ds-select-box > .ds-select-control:focus-visible { outline: 0; }
+.ds-select-control > .ds-icon { color: var(--color-ink-muted); transition: transform var(--motion-move-fast); }
+.ds-select-control[aria-expanded='true'] > .ds-icon { transform: rotate(180deg); }
+.ds-select-value { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ds-select-value[data-empty] { color: var(--color-ink-muted); }
+.ds-select-search { display: flex; align-items: center; flex: none; gap: var(--space-related); min-height: var(--size-row); padding-inline: var(--space-group); border-bottom: var(--border-divider) solid var(--color-line); font: var(--text-body); }
+.ds-select-search > .ds-icon { color: var(--color-ink-muted); }
+.ds-select-box[data-open] { outline-color: transparent !important; }
+.ds-select-head { display: none; }
+@media (min-width: 600px) {
+  .ds-select-head { display: flex; flex: none; align-items: center; justify-content: space-between; gap: var(--space-related); height: calc(var(--ds-tall) - var(--border-card)); padding-inline: var(--space-group); cursor: pointer; font: var(--text-body); letter-spacing: var(--text-body-tracking); }
+  .ds-select-head > .ds-icon { flex: none; color: var(--color-ink-muted); transform: rotate(180deg); animation: ds-select-turn var(--motion-move-fast); }
+  .ds-popup[data-side='bottom'] .ds-select-head { border-bottom: var(--border-divider) solid var(--color-line); }
+  /* With no room below it grows up, and the field stays at the foot. */
+  .ds-popup[data-side='top'] .ds-select-head { order: 1; border-top: var(--border-divider) solid var(--color-line); }
+  /* As far as eight answers, and then it scrolls. */
+  .ds-popup[data-over] > .ds-popup-panel:has(.ds-select-head):not(:has(.ds-select-search)) { max-height: min(21.25rem, var(--ds-room)); }
+}
+@keyframes ds-select-turn { from { transform: none; } }

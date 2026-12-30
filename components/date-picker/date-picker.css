@@ -1,0 +1,18 @@
+/* The box comes from Input, so the two line up in a form. */
+.ds-date { min-width: 0; }
+.ds-date-panel { min-width: 0; padding: var(--space-group); }
+@media (max-width: 599.98px) { .ds-date-panel { padding-block: var(--space-inset); } }
+/* Three reels, and a band across them that says which line is the date. */
+.ds-reels { display: grid; gap: var(--space-group); padding: var(--space-inset); }
+.ds-reels-row { --ds-reel-line: var(--size-control-md); position: relative; display: grid; grid-template-columns: 1fr 1.7fr 1.1fr; gap: calc(2 * var(--space-pair)); }
+.ds-reels-row[data-order='mdy'] { grid-template-columns: 1.7fr 1fr 1.1fr; }
+.ds-reels-row[data-order='ymd'] { grid-template-columns: 1.1fr 1.7fr 1fr; }
+.ds-reels-row::before { content: ''; position: absolute; inset-inline: 0; top: calc(2 * var(--ds-reel-line)); height: var(--ds-reel-line); border-radius: var(--radius-button); background-color: var(--color-sunken); }
+.ds-reel { position: relative; height: calc(5 * var(--ds-reel-line)); overflow-y: scroll; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; border-radius: var(--radius-button); cursor: grab; user-select: none; -webkit-tap-highlight-color: transparent; }
+.ds-reel::-webkit-scrollbar { display: none; }
+/* Under a mouse it must not pull back to a line while it is being turned. */
+.ds-reel[data-held] { scroll-snap-type: none; cursor: grabbing; }
+.ds-reel:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+.ds-reel > ul { margin: 0; padding: calc(2 * var(--ds-reel-line)) 0; list-style: none; }
+.ds-reel li { display: grid; place-items: center; height: var(--ds-reel-line); scroll-snap-align: center; color: var(--color-ink); font: var(--text-body); letter-spacing: var(--text-body-tracking); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ds-reels > .ds-button { min-height: calc(var(--size-control-lg) + 2 * var(--space-pair)); }

@@ -1,0 +1,32 @@
+.ds-metric { overflow: clip; position: relative; display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; background-color: var(--color-surface); color: var(--color-ink); border: var(--border-card) solid var(--color-line); border-radius: var(--radius-card); box-shadow: var(--shadow-card); transition: transform var(--motion-touch), border-color var(--motion-effect-fast); }
+.ds-metric-press { outline: 0; }
+.ds-metric-press::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-card); }
+.ds-metric-press:focus-visible::after { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(var(--border-focus) + var(--border-card)); }
+@media (hover: hover) { .ds-metric[data-pressable]:hover { border-color: color-mix(in srgb, var(--color-ink-muted) 50%, var(--color-line)); transform: translateY(calc(-1 * var(--space-pair))); } }
+.ds-metric[data-pressable]:has(.ds-metric-press:active) { transform: scale(var(--motion-press-scale)); }
+.ds-metric-in { container-type: inline-size; display: grid; gap: var(--space-pair); padding: var(--space-inset); }
+.ds-metric-label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-inset); color: var(--color-ink-muted); font: var(--text-small); letter-spacing: var(--text-small-tracking); text-transform: var(--text-small-case); }
+.ds-metric-live { display: inline-flex; align-items: center; gap: var(--space-tight); font: var(--text-caption); font-variant-numeric: tabular-nums; }
+.ds-metric-live > i { width: calc(var(--space-pair) * 3.5); aspect-ratio: 1; border-radius: 50%; background-color: var(--color-data-rest); transition: background-color var(--motion-effect); }
+.ds-metric-live[data-state='live'] > i { background-color: var(--color-positive); }
+.ds-metric-figure[data-old] { color: var(--color-ink-muted); }
+/* Over the link that covers the card. */
+.ds-metric-pause { position: relative; z-index: 1; align-self: flex-start; margin: 0 var(--space-inset) var(--space-inset); }
+.ds-metric-figure { display: flex; align-items: center; min-height: 1lh; white-space: nowrap; font: var(--text-figure); letter-spacing: var(--text-figure-tracking); text-transform: var(--text-figure-case); font-variant-numeric: tabular-nums; }
+/* A long one gets smaller before it breaks. A digit is about six tenths as wide as it is high. */
+.ds-metric-figure > span { font-size: min(1em, calc(100cqi / (var(--ds-letters) * 0.62))); }
+.ds-metric-wait { width: 8rem; max-width: 100%; height: 0.7em; border-radius: var(--radius-tag); background-color: var(--color-sunken); animation: ds-fade var(--motion-effect) 300ms both; }
+.ds-metric-change { display: flex; align-items: center; gap: var(--space-tight); min-height: 1lh; color: var(--color-ink-muted); font: var(--text-small); letter-spacing: var(--text-small-tracking); text-transform: var(--text-small-case); font-variant-numeric: tabular-nums; }
+.ds-metric-change[data-tone='positive'] { color: var(--color-positive); }
+.ds-metric-change[data-tone='negative'] { color: var(--color-negative); }
+.ds-metric-way { flex: none; display: grid; }
+.ds-metric-way[data-way='down'] { transform: rotate(180deg); }
+.ds-metric-trend { position: relative; height: calc(var(--size-row) * 1.2); margin: 0 var(--space-inset) var(--space-inset); border-radius: var(--radius-tag); touch-action: pan-y; cursor: crosshair; }
+.ds-metric[data-pressable] > .ds-metric-trend { cursor: pointer; }
+.ds-metric-trend:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--space-tight); }
+.ds-metric-trend > svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--color-data1); stroke-width: 1.75; stroke-linejoin: round; stroke-linecap: round; }
+:dir(rtl) > .ds-metric-trend > svg { transform: scaleX(-1); }
+.ds-metric-dot { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: transform var(--motion-move-fast), opacity var(--motion-effect-fast); }
+.ds-metric-dot::after { content: ''; position: absolute; left: 0; top: 0; width: calc(var(--space-pair) * 5); aspect-ratio: 1; border: var(--border-focus) solid var(--color-surface); border-radius: 50%; background-color: var(--color-data1); translate: -50% -50%; }
+.ds-metric-dot[data-on] { opacity: 1; }
+@media (forced-colors: active) { .ds-metric-wait { background-color: GrayText; } .ds-metric-trend > svg { stroke: CanvasText; } .ds-metric-dot::after { background-color: Highlight; forced-color-adjust: none; } }

@@ -1,0 +1,93 @@
+.ds-table { --ds-side: var(--space-inset); position: relative; min-width: 0; color: var(--color-ink); font: var(--text-small); letter-spacing: var(--text-small-tracking); text-transform: var(--text-small-case); }
+.ds-table-scroll { position: relative; min-width: 0; overflow-x: clip; }
+/* Wider than its place: it scrolls here, and never the page. */
+.ds-table[data-wide] > .ds-table-scroll { max-height: 80vh; overflow: auto; overscroll-behavior-x: contain; }
+.ds-table-scroll:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+.ds-table-grid { position: relative; z-index: 1; width: 100%; border-collapse: separate; border-spacing: 0; text-align: start; }
+.ds-table-grid :is(th, td) { height: var(--size-row); padding: 0 var(--space-group); font: var(--text-small); letter-spacing: var(--text-small-tracking); text-align: start; vertical-align: middle; }
+.ds-table[data-size='sm'] .ds-table-grid :is(th, td) { height: var(--size-control-md); }
+.ds-table-grid tr > :first-child { padding-inline-start: var(--ds-side); }
+.ds-table-grid tr > :last-child { padding-inline-end: var(--ds-side); }
+.ds-table-grid :is(th, td)[data-kind='number'] { text-align: end; }
+.ds-table-grid :is(th, td):is([data-kind='number'], [data-kind='date']) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ds-table-grid :is(th, td)[data-width='narrow'] { width: 1%; white-space: nowrap; }
+.ds-table-grid thead th[data-width='wide'] { width: 40%; min-width: 14rem; }
+/* The names of the columns stay at the top. */
+.ds-table-grid thead th { position: sticky; top: 0; z-index: 3; background-color: var(--color-surface); color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-transform: var(--text-caption-case); white-space: nowrap; box-shadow: inset 0 calc(-1 * var(--border-divider)) 0 var(--color-line); }
+.ds-table-grid tbody > tr + tr > :is(th, td) { border-top: var(--border-divider) solid var(--color-line); }
+.ds-table-grid tbody th { font: var(--text-strong); letter-spacing: var(--text-strong-tracking); overflow-wrap: anywhere; min-width: 8rem; }
+.ds-table-grid tbody > tr[data-level] > th { font: var(--text-small); letter-spacing: var(--text-small-tracking); }
+.ds-table-grid tbody > tr[data-level] { animation: ds-fade var(--motion-effect); }
+.ds-table-grid tfoot :is(th, td) { position: sticky; bottom: 0; z-index: 2; background-color: var(--color-surface); font: var(--text-strong); letter-spacing: var(--text-strong-tracking); box-shadow: inset 0 var(--border-divider) 0 var(--color-line); }
+/* What is behind the rows shows through them, so one tile can travel from row to row. */
+.ds-table-mark { position: absolute; z-index: 0; top: 0; inset-inline: 0; background-color: color-mix(in srgb, var(--color-sunken) 70%, transparent); opacity: 0; pointer-events: none; transition: transform var(--motion-move-fast), height var(--motion-move-fast), opacity var(--motion-effect-fast); }
+.ds-table-mark[data-here] { opacity: 1; }
+.ds-table-grid tbody > tr { position: relative; transition: background-color var(--motion-effect-fast); }
+.ds-table-grid tbody > tr[data-on], .ds-table-line[data-on] { background-color: var(--color-sunken); }
+.ds-table-grid tbody > tr[data-press]:active { background-color: var(--color-sunken); }
+/* The first column stays while the rest slide under it. */
+.ds-table[data-wide] .ds-table-grid tr > :is(th:first-child, .ds-table-pick + th) { position: sticky; inset-inline-start: 0; z-index: 2; background-color: var(--color-surface); }
+.ds-table[data-wide] .ds-table-grid thead tr > :is(th:first-child, .ds-table-pick + th) { z-index: 4; }
+.ds-table[data-wide] .ds-table-grid tbody > tr:is([data-on], [data-near]:hover) > th { background-color: var(--color-sunken); }
+.ds-table[data-wide] .ds-table-mark { display: none; }
+.ds-table[data-wide] .ds-table-grid tbody > tr[data-near]:hover { background-color: var(--color-sunken); }
+.ds-table-cell { position: relative; display: inline-flex; vertical-align: middle; align-items: center; max-width: 100%; border-radius: var(--radius-tag); }
+.ds-table-grid [data-kind='number'] > .ds-table-cell { justify-content: end; }
+.ds-table-none { color: var(--color-ink-muted); }
+/* The name is what is pressed. It reaches over the whole row. */
+.ds-table-open { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: start; text-decoration: none; cursor: pointer; }
+.ds-table-open:focus-visible { outline: none; }
+.ds-table-grid tr:has(> th .ds-table-open) > th > .ds-table-cell { position: static; }
+.ds-table-open::after { content: ''; position: absolute; inset: 0; }
+.ds-table-open:focus-visible::after { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+.ds-table[data-wide] .ds-table-open::after { inset-inline-end: auto; width: 100%; }
+/* Sorting. */
+.ds-table-sort { display: inline-flex; align-items: center; gap: var(--space-pair); min-height: var(--size-icon-lg); padding: 0; border: 0; border-radius: var(--radius-tag); background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; transition: color var(--motion-effect-fast); }
+[data-kind='number'] > .ds-table-sort { flex-direction: row-reverse; }
+.ds-table-sort > .ds-icon { opacity: 0; transform: translateY(var(--space-pair)); transition: transform var(--motion-move-fast), opacity var(--motion-effect-fast); }
+@media (pointer: coarse) { .ds-table-sort { min-width: 2.75rem; min-height: 2.75rem; } .ds-table .ds-table-grid thead .ds-table-pick { z-index: 5; } }
+.ds-table-sort[data-on] { color: var(--color-ink); }
+.ds-table-sort[data-on] > .ds-icon { opacity: 1; transform: none; }
+.ds-table-sort[data-down] > .ds-icon { transform: rotate(180deg); }
+@media (hover: hover) { .ds-table-sort:hover { color: var(--color-ink); } .ds-table-sort:not([data-on]):hover > .ds-icon { opacity: 0.5; transform: none; } }
+.ds-table :is(.ds-table-sort, .ds-table-turn):focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--space-pair); }
+.ds-table-grid tbody[data-waiting], .ds-table > [data-waiting] { opacity: 0.5; transition: opacity var(--motion-effect); }
+/* Choosing. The tick is above what covers the row. */
+.ds-table-grid .ds-table-pick { position: relative; z-index: 1; width: 1%; padding-inline-end: 0; }
+.ds-table-grid thead .ds-table-pick { position: sticky; z-index: 3; }
+.ds-table-picked { position: sticky; z-index: 5; bottom: 0; }
+.ds-table-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-related); padding: var(--space-related) var(--ds-side); border-top: var(--border-divider) solid var(--color-line); background-color: var(--color-surface); box-shadow: var(--shadow-overlay); }
+/* Changing a cell. */
+.ds-table-grid [data-edit] { cursor: text; transition: box-shadow var(--motion-effect-fast); }
+@media (hover: hover) { .ds-table-grid [data-edit]:hover:not(:focus-within) { box-shadow: inset 0 0 0 var(--border-control) var(--color-control-line); } }
+.ds-table-grid :is(td, th):focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+.ds-table-grid [data-edit] > .ds-table-cell:has(> .ds-table-field) { position: static; }
+.ds-table-grid [data-edit]:has(.ds-table-field) { position: relative; }
+.ds-table-under { visibility: hidden; }
+.ds-table-field { position: absolute; inset: 0; width: 100%; padding: 0; padding-inline: inherit; border: 0; border-radius: var(--radius-tag); outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); background-color: var(--color-surface); color: var(--color-ink); font: inherit; letter-spacing: inherit; text-align: inherit; font-variant-numeric: inherit; }
+.ds-table-grid [data-edit] > .ds-table-cell > .ds-table-field { padding-inline: var(--space-group); }
+.ds-table-grid [data-edit]:first-child > .ds-table-cell > .ds-table-field { padding-inline-start: var(--ds-side); }
+.ds-table-grid [data-edit]:last-child > .ds-table-cell > .ds-table-field { padding-inline-end: var(--ds-side); }
+.ds-table-grid [data-saving] { color: var(--color-ink-muted); }
+.ds-table-problem { display: block; padding-bottom: var(--space-tight); color: var(--color-negative); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); white-space: normal; animation: ds-fade var(--motion-effect); }
+/* Rows inside rows. */
+.ds-table-step { display: inline-flex; flex: none; align-items: center; width: calc(var(--size-icon-sm) + var(--space-related) + var(--ds-level, 0) * var(--space-block)); padding-inline-start: calc(var(--ds-level, 0) * var(--space-block)); }
+.ds-table-turn { position: relative; z-index: 1; display: grid; padding: 0; border: 0; border-radius: var(--radius-tag); background: none; color: var(--color-ink-muted); cursor: pointer; }
+.ds-table-turn::after { content: ''; position: absolute; inset: calc(-1 * var(--space-related)); }
+.ds-table-turn > .ds-icon { transition: transform var(--motion-move-fast); }
+.ds-table-turn[aria-expanded='true'] > .ds-icon { transform: rotate(90deg); }
+.ds-table-grid td.ds-table-gap { height: 0; padding: 0; border: 0; }
+.ds-table-wait { display: block; width: var(--ds-width); height: 0.7em; border-radius: var(--radius-tag); background-color: var(--color-sunken); animation: ds-fade var(--motion-effect) 300ms both; }
+[data-kind='number'] > .ds-table-wait { margin-inline-start: auto; }
+/* A phone. */
+.ds-table-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-related); padding: var(--space-related) var(--ds-side); border-bottom: var(--border-divider) solid var(--color-line); }
+.ds-table-line { display: flex; align-items: center; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: start; cursor: pointer; transition: background-color var(--motion-effect-fast); }
+.ds-table-line > .ds-row { flex: 1; min-width: 0; }
+.ds-table-line > .ds-tick { margin-inline-start: var(--ds-side); }
+.ds-table-line > .ds-icon { flex: none; margin-inline: 0 var(--ds-side); color: var(--color-ink-muted); transition: transform var(--motion-move-fast); }
+.ds-table-line[aria-expanded='true'] > .ds-icon { transform: rotate(180deg); }
+.ds-table-line:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+.ds-table-facts { padding: var(--space-tight) var(--ds-side) var(--space-group); }
+.ds-table-kids { margin-inline-start: var(--space-inset); border-top: var(--border-divider) solid var(--color-line); }
+.ds-table-totals { padding: var(--space-group) var(--ds-side); border-top: var(--border-divider) solid var(--color-line); }
+@media (forced-colors: active) { .ds-table-grid tbody > tr[data-on] { outline: var(--border-control) solid Highlight; } .ds-table-wait { background-color: GrayText; } }

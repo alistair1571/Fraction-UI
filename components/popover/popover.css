@@ -1,0 +1,14 @@
+.ds-popover { display: inline-flex; flex: none; max-width: 100%; }
+.ds-popover > .ds-icon-button[data-open] { background-color: var(--color-sunken); }
+/* As CountBadge draws it, over the corner of the icon. */
+.ds-popover > .ds-icon-button { position: relative; }
+.ds-popover .ds-count { position: absolute; bottom: 50%; inset-inline-start: 50%; min-width: 1rem; padding: 0 calc(2 * var(--space-pair)); pointer-events: none; box-shadow: 0 0 0 var(--border-focus) var(--color-surface); }
+.ds-popover-panel { outline: 0; }
+.ds-popover-in { display: grid; gap: var(--space-group); padding: var(--space-inset); overflow-wrap: anywhere; }
+.ds-popover-words { display: grid; gap: var(--space-pair); }
+.ds-popover-end { display: flex; justify-content: flex-end; gap: var(--space-related); margin-top: var(--space-tight); }
+/* As in Dialog, danger is the answer to the question here, so it is filled. */
+.ds-popover-end > .ds-button[data-variant='danger'] { background-color: var(--color-negative); color: var(--color-canvas); }
+@media (hover: hover) { .ds-popover-end > .ds-button[data-variant='danger']:hover { background-color: color-mix(in srgb, var(--color-negative) 86%, var(--color-surface)); } }
+@media (min-width: 600px) { .ds-popover-panel { width: max-content; min-width: 15rem; max-width: 20rem; } }
+@media (max-width: 599.98px) { .ds-popover-end > .ds-button { flex: 1; min-height: calc(var(--size-control-lg) + 2 * var(--space-pair)); } }

@@ -1,0 +1,38 @@
+/* A box of its own, split by hairlines. Inside something that is already a box it is only the lines. */
+.ds-accordion { min-width: 0; color: var(--color-ink); background-color: var(--color-surface); border: var(--border-card) solid var(--color-line); border-radius: var(--radius-card); overflow: clip; --ds-side: var(--space-inset); --ds-ring: var(--space-pair); }
+:is(.ds-card, .ds-dialog, .ds-sheet, .ds-popover) .ds-accordion { background: none; border: 0; border-radius: 0; overflow: visible; --ds-side: 0rem; --ds-ring: calc(-1 * var(--space-tight)); }
+/* A Card with no padding leaves it to its content. */
+.ds-card[data-inset='none'] > .ds-card-body > .ds-accordion { --ds-side: var(--space-inset); --ds-ring: var(--space-pair); }
+.ds-fold + .ds-fold { border-top: var(--border-divider) solid var(--color-line); }
+.ds-fold-title { font: inherit; }
+.ds-fold-press {
+  position: relative; display: flex; align-items: center; gap: var(--space-group); width: 100%; min-height: var(--size-row); padding: var(--space-related) var(--ds-side); border: 0; background: none; color: inherit; cursor: pointer; text-align: start;
+  font: var(--text-strong); letter-spacing: var(--text-strong-tracking); text-transform: var(--text-strong-case);
+}
+.ds-fold-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ds-fold-value { flex: none; max-width: 50%; text-align: end; font-variant-numeric: tabular-nums; }
+.ds-fold-press > .ds-icon { color: var(--color-accent); transition: transform var(--motion-move-fast), color var(--motion-effect-fast); }
+.ds-fold[data-open] > .ds-fold-title .ds-icon { transform: rotate(180deg); }
+@media (hover: hover) { .ds-fold-press:hover > .ds-icon { color: var(--color-ink); } }
+.ds-fold-press:focus-visible { outline: 0; }
+/* The ring stands clear of the words. */
+.ds-fold-press:focus-visible::before { content: ''; position: absolute; inset: var(--space-pair) var(--ds-ring); outline: var(--border-focus) solid var(--color-focus); border-radius: var(--radius-button); }
+.ds-fold-body:not([hidden]) { display: grid; }
+.ds-fold-content { min-width: 0; min-height: 0; }
+/* Clear of the chevron, so text does not run under it. */
+.ds-fold-inner { color: var(--color-ink-muted); padding: 0 calc(var(--ds-side) + var(--size-icon-md) + var(--space-group)) var(--space-group) var(--ds-side); }
+.ds-fold-body[data-moved]:not([hidden]) { animation: ds-fold-open var(--motion-move); }
+.ds-fold-body[data-moved]:not([hidden]) > .ds-fold-content { animation: ds-clip var(--motion-move); }
+@keyframes ds-fold-open { from { grid-template-rows: 0fr; opacity: 0; } to { grid-template-rows: 1fr; } }
+/* The same as a section of a website: what it is called beside it, and a way to look for one. */
+.ds-questions { container-type: inline-size; width: 100%; }
+.ds-questions-in { display: grid; gap: calc(var(--space-block) + var(--space-group)); }
+.ds-questions-in > * { min-width: 0; }
+.ds-questions .ds-say { align-content: start; }
+.ds-questions-main { display: grid; align-content: start; gap: var(--space-group); }
+:is(.ds-questions-more, .ds-questions-none > p) { color: var(--color-ink-muted); font: var(--text-body); letter-spacing: var(--text-body-tracking); }
+.ds-questions-none > p { margin: 0; padding-block: var(--space-group); font: var(--text-small); }
+.ds-accordion[data-find]:not(:has(> .ds-unfold[data-open])) { border-color: transparent; }
+.ds-accordion[data-find] > .ds-unfold[data-open] ~ .ds-unfold > div > .ds-fold { border-top: var(--border-divider) solid var(--color-line); }
+::highlight(ds-find) { background-color: color-mix(in srgb, var(--color-data1) 28%, transparent); color: inherit; }
+@container (min-width: 56rem) { .ds-questions-in[data-title] { grid-template-columns: 1fr 1.5fr; gap: calc(var(--space-section) + var(--space-inset)); } }

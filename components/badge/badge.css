@@ -1,0 +1,7 @@
+.ds-badge {
+  display: inline-block; flex: none; width: fit-content; padding: var(--space-pair) var(--space-tight); white-space: nowrap; border-radius: var(--radius-tag); background-color: var(--color-soft); color: var(--color-ink);
+  font: var(--text-micro); letter-spacing: var(--text-micro-tracking); text-transform: var(--text-micro-case); font-variant-numeric: tabular-nums;
+}
+.ds-badge[data-tone='positive'] { background-color: var(--color-positive-soft); color: var(--color-positive); }
+.ds-badge[data-tone='caution'] { color: var(--color-caution); }
+.ds-badge[data-tone='negative'] { background-color: var(--color-negative-soft); color: var(--color-negative); }

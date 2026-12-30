@@ -1,0 +1,29 @@
+.ds-tree { position: relative; --ds-corner: var(--radius-button); --ds-step: calc(var(--space-inset) - var(--space-tight) / 2); min-width: 0; color: var(--color-ink-muted); border-radius: var(--radius-button); }
+.ds-tree-all, .ds-tree-in { list-style: none; margin: 0; padding: 0; }
+.ds-tree-in { position: relative; padding-inline-start: var(--ds-step); }
+/* Joins what is in one folder, from under its arrow. */
+.ds-tree-in::before { content: ''; position: absolute; top: 0; bottom: var(--space-tight); inset-inline-start: calc(var(--space-related) + var(--size-icon-md) / 2 - var(--border-divider) / 2); border-inline-start: var(--border-divider) solid var(--color-line); }
+.ds-tree-line { position: relative; display: flex; align-items: center; gap: var(--space-tight); min-height: var(--size-control-sm); padding-inline: var(--space-related); border-radius: var(--radius-button); outline: 0; cursor: pointer; user-select: none; transition: color var(--motion-effect-fast), background-color var(--motion-effect-fast), opacity var(--motion-effect-fast); }
+.ds-tree-line[aria-current], .ds-tree-line[data-over] { color: var(--color-ink); }
+.ds-tree-line[data-over], .ds-tree[data-over] { background-color: var(--color-sunken); }
+.ds-tree-line[data-away] { opacity: 0.4; }
+@media (hover: hover) { .ds-tree:not([data-held]) .ds-tree-line:hover { color: var(--color-ink); } }
+.ds-tree-line:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+.ds-tree-line > .ds-icon { flex: none; }
+.ds-tree-turn { flex: none; display: grid; place-items: center; width: var(--size-icon-md); height: var(--size-icon-md); }
+.ds-tree-turn > .ds-icon { transition: transform var(--motion-move-fast); }
+.ds-tree-turn[data-open] > .ds-icon { transform: rotate(90deg); }
+.ds-tree-turn:dir(rtl):not([data-open]) > .ds-icon { transform: rotate(180deg); }
+/* Not for something that is there in a moment. */
+.ds-tree-wait { display: grid; animation: ds-fade var(--motion-effect) 300ms both; }
+.ds-tree-wait > .ds-icon { width: var(--size-icon-md); height: var(--size-icon-md); }
+.ds-tree-words { display: flex; flex: 1; align-items: baseline; gap: var(--space-related); min-width: 0; font: var(--text-button); letter-spacing: var(--text-button-tracking); text-transform: var(--text-button-case); }
+.ds-tree-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-tree-count { margin-inline-start: auto; color: var(--color-ink-muted); font: var(--text-caption); font-variant-numeric: tabular-nums; }
+.ds-tree-more { flex: none; margin-inline-end: calc(-1 * var(--space-related)); }
+.ds-tree-none { margin: 0; padding-block: var(--space-tight); padding-inline-start: calc(var(--space-inset) + var(--size-icon-md) + var(--space-tight)); font: var(--text-small); letter-spacing: var(--text-small-tracking); color: var(--color-ink-muted); }
+.ds-tree-held { position: fixed; z-index: 4; margin: 0; pointer-events: none; color: var(--color-ink); background-color: var(--color-surface); border: var(--border-card) solid var(--color-line); box-shadow: var(--shadow-overlay); }
+.ds-tree-held > .ds-tree-more { display: none; }
+.ds-tree[data-held] * { cursor: grabbing; }
+@media (max-width: 599.98px), (pointer: coarse) { .ds-tree { --ds-step: var(--space-group); } .ds-tree-line { min-height: var(--size-row); } }
+@media (forced-colors: active) { .ds-tree-line[aria-current] { color: Highlight; } }

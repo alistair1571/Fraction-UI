@@ -1,0 +1,40 @@
+/* The shape around the text sticks out, so the text itself lines up with everything else and never moves. */
+.ds-edit { min-width: 0; color: var(--color-ink); --ds-out: calc(var(--space-related) + var(--border-control)); }
+.ds-edit-tag { font: inherit; }
+.ds-edit[data-kind='title'] .ds-edit-box { font: var(--text-title); letter-spacing: var(--text-title-tracking); text-transform: var(--text-title-case); }
+.ds-edit[data-kind='heading'] .ds-edit-box { font: var(--text-heading); letter-spacing: var(--text-heading-tracking); text-transform: var(--text-heading-case); }
+.ds-edit[data-kind='body'] .ds-edit-box { font: var(--text-body); letter-spacing: var(--text-body-tracking); text-transform: var(--text-body-case); }
+.ds-edit-box {
+  position: relative; display: block; box-sizing: border-box; max-width: calc(100% + 2 * var(--ds-out)); margin: calc(-1 * var(--space-tight)) calc(-1 * var(--ds-out)); padding: calc(var(--space-tight) - var(--border-control)) var(--space-related); border: var(--border-control) solid transparent; border-radius: var(--radius-control); background-color: transparent; color: inherit;
+  text-align: start; white-space: pre-wrap; overflow-wrap: anywhere; outline: var(--border-focus) solid transparent; outline-offset: var(--border-focus);
+  transition: background-color var(--motion-effect-fast), border-color var(--motion-effect-fast), outline-color var(--motion-effect-fast), outline-offset var(--motion-move-fast), color var(--motion-effect-fast);
+}
+span.ds-edit-box { display: block; }
+button.ds-edit-box { cursor: text; }
+.ds-edit-box[data-empty], .ds-edit-box[data-saving] { color: var(--color-ink-muted); }
+.ds-edit-mark { white-space: nowrap; margin-inline-start: var(--space-related); color: var(--color-ink-muted); }
+.ds-edit-mark > .ds-icon { display: inline-block; vertical-align: -0.05em; width: var(--size-icon-sm); height: var(--size-icon-sm); transition: transform var(--motion-touch), color var(--motion-effect-fast); }
+@media (hover: hover) {
+  button.ds-edit-box:hover { background-color: var(--color-sunken); }
+  button.ds-edit-box:hover > .ds-edit-mark > .ds-icon:not(.ds-spinner) { color: var(--color-ink); transform: rotate(-10deg) scale(1.12); }
+}
+button.ds-edit-box:focus-visible { outline-color: var(--color-focus); outline-offset: 0; }
+.ds-edit-box[data-field] { display: grid; width: calc(100% + 2 * var(--ds-out)); background-color: var(--color-surface); border-color: var(--color-control-line); outline-color: var(--color-focus); outline-offset: calc(-1 * var(--border-control)); animation: ds-edit-in var(--motion-move-fast); }
+@keyframes ds-edit-in { from { background-color: var(--color-sunken); outline-color: transparent; outline-offset: var(--border-focus); } }
+.ds-edit-box[data-field]:not(:focus-within) { outline-color: transparent; }
+.ds-edit-box[data-invalid] { border-color: var(--color-negative); }
+.ds-edit-box[data-field]::after { content: attr(data-text); visibility: hidden; grid-area: 1 / 1; white-space: pre-wrap; }
+.ds-edit-field { grid-area: 1 / 1; box-sizing: border-box; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; outline: 0; resize: none; overflow: hidden; appearance: none; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; overflow-wrap: anywhere; }
+.ds-edit-field::placeholder { color: var(--color-ink-muted); opacity: 1; }
+.ds-edit-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-related); padding-top: var(--space-group); animation: ds-fade var(--motion-effect); }
+.ds-edit-buttons { display: flex; gap: var(--space-related); margin-inline-start: auto; }
+.ds-edit-error { display: flex; gap: var(--space-tight); color: var(--color-negative); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-transform: var(--text-caption-case); }
+/* An answer that is chosen. Its mark is an arrow or a calendar, and a tick for a moment once it is saved. */
+.ds-edit[data-takes] button.ds-edit-box { cursor: pointer; }
+.ds-edit[data-takes] .ds-edit-text { display: inline-block; }
+.ds-edit[data-takes] .ds-edit-box[aria-expanded='true'] { background-color: var(--color-sunken); }
+.ds-edit[data-takes='choice'] .ds-edit-box[aria-expanded='true'] > .ds-edit-mark > .ds-icon { transform: rotate(180deg); }
+@media (hover: hover) { .ds-edit[data-takes] button.ds-edit-box:hover > .ds-edit-mark > .ds-icon:not(.ds-spinner) { transform: none; } .ds-edit[data-takes='choice'] .ds-edit-box[aria-expanded='true']:hover > .ds-edit-mark > .ds-icon { transform: rotate(180deg); } }
+.ds-edit-saved { display: inline-block; color: var(--color-positive); animation: ds-pop var(--motion-touch); }
+.ds-edit-saved > .ds-icon { display: inline-block; vertical-align: -0.05em; width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.ds-edit[data-takes] .ds-edit-error { padding-top: var(--space-tight); }

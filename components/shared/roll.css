@@ -1,0 +1,4 @@
+.ds-roll { display: inline-block; white-space: pre; font-variant-numeric: tabular-nums; }
+.ds-roll-one { display: inline-block; white-space: pre; }
+.ds-roll[data-way='up'] > .ds-roll-one { animation: ds-roll-up var(--motion-move-fast); }
+.ds-roll[data-way='down'] > .ds-roll-one { animation: ds-roll-down var(--motion-move-fast); }

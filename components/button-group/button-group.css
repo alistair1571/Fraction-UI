@@ -1,0 +1,11 @@
+/* The hairline is the group showing through the gaps. It is mixed from the fill, because in dark the line colour is the same as the fill. */
+.ds-button-group { display: inline-flex; flex: none; gap: var(--border-divider); width: fit-content; max-width: 100%; background-color: color-mix(in srgb, var(--color-soft) 90%, var(--color-ink)); border-radius: var(--radius-button); --ds-corner: var(--radius-button); }
+.ds-button-group[data-size='lg'] { border-radius: var(--radius-button-lg); --ds-corner: var(--radius-button-lg); }
+.ds-button-group :is(.ds-button, .ds-icon-button)[data-size] { position: relative; border-radius: 0; }
+.ds-button-group > :first-child:is([data-size], *) { border-start-start-radius: var(--ds-corner); border-end-start-radius: var(--ds-corner); }
+.ds-button-group > :last-child:is([data-size], *) { border-start-end-radius: var(--ds-corner); border-end-end-radius: var(--ds-corner); }
+.ds-button-group :is(.ds-button, .ds-icon-button):active { transform: none; }
+/* The ring sits above the parts on either side. */
+.ds-button-group :is(.ds-button, .ds-icon-button):focus-visible { z-index: 1; }
+.ds-button-group .ds-icon-button[data-off] { opacity: 1; }
+@media (max-width: 599.98px) { .ds-button-group :is(.ds-button, .ds-icon-button)[data-size] { min-width: calc(var(--size-control-lg) + 2 * var(--space-pair)); min-height: calc(var(--size-control-lg) + 2 * var(--space-pair)); } }

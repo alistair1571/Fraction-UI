@@ -1,0 +1,87 @@
+.ds-article { container-type: inline-size; width: 100%; color: var(--color-ink); --ds-room: 1; }
+.ds-article-in { display: grid; grid-template-columns: minmax(0, 40rem); gap: calc(2 * var(--space-inset)) var(--space-section); max-width: 56rem; margin-inline: auto; counter-reset: ds-note; }
+.ds-article-top { display: grid; gap: var(--space-inset); min-width: 0; }
+.ds-article-top > h1 { max-width: 16ch; margin: 0; font: var(--text-display); letter-spacing: var(--text-display-tracking); text-wrap: balance; overflow-wrap: break-word; }
+.ds-article-intro { color: var(--color-ink-muted); font: var(--text-lead); letter-spacing: var(--text-lead-tracking); }
+.ds-article-top > .ds-article-intro { margin: 0; }
+.ds-article-by { display: flex; align-items: center; gap: var(--space-group); }
+.ds-article-by > p { display: grid; margin: 0; }
+.ds-article-by b { font: var(--text-strong); letter-spacing: var(--text-strong-tracking); }
+.ds-article-by small { color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); }
+/* The writing. Plain elements are styled by where they are. A component of this system inside keeps its own look. */
+.ds-article-words { min-width: 0; font: var(--text-lead); letter-spacing: var(--text-lead-tracking); overflow-wrap: break-word; }
+.ds-article-words > :where(* + *) { margin-top: var(--space-inset); }
+.ds-article-words :where(p, ul, ol, table, pre, blockquote, figure, h2, h3, h4):not([class^='ds-']) { margin-bottom: 0; margin-inline: 0; }
+.ds-article-words > :where(:first-child) { margin-top: 0; }
+.ds-article-words :where(p:not([class^='ds-'])) { text-wrap: pretty; }
+.ds-article-words :where(h2) { font: var(--text-subtitle); letter-spacing: var(--text-subtitle-tracking); text-wrap: balance; }
+.ds-article-words :where(h3, h4) { font: var(--text-heading); letter-spacing: var(--text-heading-tracking); }
+.ds-article-words > :where(h2, .ds-article-head:has(> h2)):not(:first-child) { margin-top: var(--space-section); }
+.ds-article-words > :where(h3, h4, .ds-article-head:has(> h3)):not(:first-child) { margin-top: calc(var(--space-inset) + var(--space-group)); }
+.ds-article-words > :where(h2, h3, h4, .ds-article-head) + :where(*) { margin-top: var(--space-group); }
+.ds-article-head { position: relative; width: fit-content; max-width: 100%; }
+.ds-article-head > :is(h2, h3) { margin: 0; }
+.ds-article-head > button { position: absolute; inset-inline-start: 100%; top: 0; display: grid; place-items: center; width: var(--size-control-sm); height: 1lh; min-height: var(--size-icon-lg); margin-inline-start: var(--space-pair); padding: 0; border: 0; border-radius: var(--radius-tag); background: none; color: var(--color-ink-muted); cursor: pointer; opacity: 0; transition: opacity var(--motion-effect-fast), color var(--motion-effect-fast); }
+.ds-article-head > button:is(:focus-visible, [data-state]) { opacity: 1; }
+@media (hover: hover) { .ds-article-head:hover > button { opacity: 1; } .ds-article-head > button:hover { color: var(--color-ink); } }
+@media (hover: none) { .ds-article-head > button { display: none; } }
+.ds-article-head > button[data-state='copied'] > .ds-icon { stroke-dasharray: 24; animation: ds-draw var(--motion-move-fast); }
+.ds-article-words :where(a:not([class^='ds-'])) { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; border-radius: var(--radius-tag); }
+@media (hover: hover) { .ds-article-words :where(a:not([class^='ds-'])):hover { text-decoration-thickness: 2px; } }
+.ds-article :is(a, button, pre, .ds-article-scroll):focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }
+.ds-article-words :where(ul, ol):not([class^='ds-']) { display: grid; gap: var(--space-tight); padding-inline-start: var(--space-inset); }
+.ds-article-words :where(ul):not([class^='ds-']) { list-style: '–  '; }
+.ds-article-words :where(li)::marker { color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
+.ds-article-words :where(strong, b):not([class^='ds-']) { font-weight: var(--weight-strong); }
+.ds-article-words > :where(blockquote) { padding-block: var(--space-group); font: var(--text-subtitle); letter-spacing: var(--text-subtitle-tracking); text-wrap: pretty; }
+.ds-article-words :where(blockquote > p) { margin: 0; font: inherit; }
+.ds-article-words :where(cite) { display: block; margin-top: var(--space-group); color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); }
+.ds-article-words :where(hr) { height: 0; margin-block: calc(2 * var(--space-inset)); border: 0; border-top: var(--border-divider) solid var(--color-line); }
+/* Tables and code scroll in their own place. */
+.ds-article-words > :where(table) { display: block; width: fit-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; font: var(--text-small); letter-spacing: var(--text-small-tracking); }
+.ds-article-words :where(table:not([class^='ds-'])) :where(th, td) { min-width: 6rem; padding: var(--space-group) var(--space-inset) var(--space-group) 0; border-bottom: var(--border-divider) solid var(--color-line); text-align: start; vertical-align: top; font-variant-numeric: tabular-nums; }
+.ds-article-words :where(table:not([class^='ds-'])) :where(th) { font: var(--text-strong); letter-spacing: var(--text-strong-tracking); }
+.ds-article-words :where(pre:not([class^='ds-'])) { padding: var(--space-inset); overflow-x: auto; border-radius: var(--radius-card); background-color: var(--color-sunken); font: var(--text-small); }
+.ds-article-words :where(code, pre code) { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.875em; }
+.ds-article-words :where(img:not([class^='ds-'])) { max-width: 100%; height: auto; border-radius: var(--radius-card); }
+/* A number in the line, and its note. */
+.ds-article-note { counter-increment: ds-note; }
+.ds-article-note > button { min-width: var(--size-icon-lg); height: var(--size-icon-lg); margin: calc(-1 * var(--space-related)) calc(-1 * var(--space-pair)); padding: 0; border: 0; border-radius: var(--radius-tag); background: none; color: var(--color-ink); cursor: pointer; font: var(--text-micro); vertical-align: 0.25em; transition: background-color var(--motion-effect-fast); }
+.ds-article-note > button::before { content: counter(ds-note); }
+.ds-article-aside { box-sizing: border-box; padding: var(--space-related); border-radius: var(--radius-tag); color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-align: start; transition: background-color var(--motion-effect-fast), color var(--motion-effect-fast); }
+.ds-article-aside::before { content: counter(ds-note) '  '; white-space: pre; color: var(--color-ink); font: var(--text-micro); }
+.ds-article-note[data-lit] > :is(button, .ds-article-aside) { background-color: color-mix(in srgb, var(--color-data1) 24%, transparent); color: var(--color-ink); }
+/* Floated into the margin, so two close together never lie on one another. */
+.ds-article-note > .ds-article-aside { float: inline-end; clear: inline-end; display: block; width: 13rem; margin: calc(-1 * var(--space-tight)) -16rem var(--space-group) 0; }
+@container (max-width: 55.99rem) {
+  .ds-article-in { --ds-room: 0; }
+  .ds-article-note > .ds-article-aside { display: none; float: inline-start; clear: both; width: 100%; margin: var(--space-tight) 0; background-color: var(--color-sunken); }
+  .ds-article-note[data-open] > .ds-article-aside { display: block; animation: ds-rise var(--motion-enter-small); }
+}
+/* Pictures have one shape, so their place is kept before they load. */
+.ds-article-words > .ds-article-picture { margin-block: calc(var(--space-inset) + var(--space-group)); }
+.ds-article-picture > button { display: block; width: 100%; padding: 0; overflow: clip; border: 0; border-radius: var(--radius-card); background-color: var(--color-sunken); cursor: zoom-in; }
+.ds-article-picture > button > img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.ds-article-picture > figcaption { margin-top: var(--space-group); color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); }
+@container (min-width: 56rem) { .ds-article-picture[data-wide] { clear: both; width: 56rem; } }
+@media (max-width: 599.98px) { .ds-article-picture[data-wide] { margin-inline: calc(-1 * var(--space-block)); } .ds-article-picture[data-wide] > button { border-radius: 0; } .ds-article-picture[data-wide] > figcaption { padding-inline: var(--space-block); } }
+.ds-article-full { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; overflow: hidden; border: 0; background-color: color-mix(in srgb, var(--color-canvas) 96%, transparent); cursor: zoom-out; animation: ds-veil-in var(--motion-effect); }
+.ds-article-full[data-leaving] { animation: ds-veil-out var(--motion-effect) forwards; }
+.ds-article-full::backdrop { display: none; }
+.ds-article-full > button { position: absolute; padding: 0; overflow: clip; border: 0; border-radius: var(--radius-card); background: none; cursor: inherit; }
+.ds-article-full > button > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+html:has(.ds-article-full[open]) { overflow: hidden; scrollbar-gutter: stable; }
+/* The contents beside the writing, and above it where there is no room. */
+.ds-article[data-contents] .ds-article-contents { min-width: 0; }
+@container (min-width: 56rem) {
+  .ds-article[data-contents] > .ds-article-in { grid-template-columns: 11rem minmax(0, 40rem); max-width: 54rem; }
+  .ds-article[data-contents] .ds-article-top { grid-column: 2; }
+  .ds-article[data-contents] .ds-article-contents { grid-column: 1; }
+}
+@container (min-width: 70rem) { .ds-article[data-contents] > .ds-article-in { max-width: 70rem; margin-inline: 0; } }
+@container (min-width: 56rem) and (max-width: 69.99rem) {
+  .ds-article[data-contents] .ds-article-note > .ds-article-aside { display: none; }
+  .ds-article[data-contents] .ds-article-picture[data-wide] { width: 100%; }
+  .ds-article[data-contents] > .ds-article-in { --ds-room: 0; }
+  .ds-article[data-contents] .ds-article-note[data-open] > .ds-article-aside { display: block; float: inline-start; clear: both; width: 100%; margin: var(--space-tight) 0; background-color: var(--color-sunken); }
+}

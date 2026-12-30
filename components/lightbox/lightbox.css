@@ -1,0 +1,37 @@
+.ds-lightbox { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; padding: 0; border: 0; overflow: clip; outline: 0; background: none; color: var(--color-ink); font: var(--text-small); letter-spacing: var(--text-small-tracking); }
+.ds-lightbox::backdrop { display: none; }
+html:has(dialog.ds-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }
+/* Nearly black in light and dark, because pictures look truer on it. */
+.ds-lightbox-veil { position: absolute; inset: 0; background-color: var(--color-canvas); }
+.ds-lightbox-stage { position: absolute; inset: 0; touch-action: none; user-select: none; cursor: zoom-in; }
+.ds-lightbox[data-near] .ds-lightbox-stage { cursor: grab; }
+.ds-lightbox[data-near] .ds-lightbox-stage:active { cursor: grabbing; }
+.ds-lightbox-strip { position: absolute; inset: 0; }
+/* The picture sits in the middle of what the controls leave free, and may grow over them. */
+.ds-lightbox-slide { --ds-wide: calc(100vw - 4 * var(--size-control-lg) - 2 * var(--space-inset)); --ds-high: calc(100dvh - 12rem); position: absolute; top: 0; width: 100%; height: 100%; display: grid; place-items: center; padding: 3.5rem 0 8.5rem; }
+.ds-lightbox-picture { position: relative; overflow: hidden; width: min(var(--ds-wide), calc(var(--ds-high) * var(--ds-shape))); aspect-ratio: var(--ds-shape); }
+.ds-lightbox-picture[data-glide] { transition: transform var(--motion-move-fast); }
+.ds-lightbox-picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ds-lightbox-picture > .ds-lightbox-soft { filter: blur(0.5rem); scale: 1.03; }
+.ds-lightbox-picture[data-state='loading'] > .ds-lightbox-soft + img { opacity: 0; }
+.ds-lightbox-picture[data-state='here'] > img { transition: opacity var(--motion-effect); }
+.ds-lightbox-failed { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--space-group); padding: var(--space-inset); background-color: var(--color-sunken); text-align: center; }
+.ds-lightbox-top, .ds-lightbox-side, .ds-lightbox-foot { position: absolute; transition: opacity var(--motion-effect-slow); }
+.ds-lightbox:is([data-idle], [data-leaving]) :is(.ds-lightbox-top, .ds-lightbox-side, .ds-lightbox-foot) { opacity: 0; }
+.ds-lightbox-top { inset: 0 0 auto; display: flex; align-items: center; gap: var(--space-pair); padding: calc(var(--space-group) + env(safe-area-inset-top)) var(--space-group) var(--space-group) var(--space-inset); }
+.ds-lightbox-top > span { flex: 1; color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); font-variant-numeric: tabular-nums; }
+.ds-lightbox-side { top: calc(50% - var(--size-control-lg)); }
+.ds-lightbox-side[data-side='before'] { left: var(--space-inset); }
+.ds-lightbox-side[data-side='after'] { right: var(--space-inset); }
+.ds-lightbox-foot { inset: auto 0 0; display: grid; justify-items: center; gap: var(--space-group); padding: 0 var(--space-inset) calc(var(--space-inset) + env(safe-area-inset-bottom)); pointer-events: none; }
+.ds-lightbox-foot > * { pointer-events: auto; }
+.ds-lightbox-foot > p { max-width: 60ch; text-align: center; text-wrap: balance; }
+.ds-lightbox-thumbs { position: relative; display: flex; gap: var(--space-tight); max-width: 100%; padding: var(--space-pair); overflow-x: auto; scrollbar-width: none; }
+.ds-lightbox-thumbs > button { flex: none; width: 3.25rem; height: var(--size-control-lg); padding: 0; overflow: hidden; border: 0; border-radius: var(--radius-tag); background-color: var(--color-sunken); cursor: pointer; opacity: 0.5; outline: var(--border-focus) solid transparent; transition: opacity var(--motion-effect-fast), outline-color var(--motion-effect-fast), transform var(--motion-touch); }
+.ds-lightbox-thumbs > button > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ds-lightbox-thumbs > button:active { transform: scale(var(--motion-press-scale)); }
+.ds-lightbox-thumbs > [aria-current] { opacity: 1; outline-color: var(--color-ink); }
+.ds-lightbox-thumbs > button:focus-visible { opacity: 1; outline-color: var(--color-focus); outline-offset: var(--border-focus); }
+@media (hover: hover) { .ds-lightbox-thumbs > button:not([aria-current]):hover { opacity: 0.8; } }
+/* People swipe on a phone. */
+@media (max-width: 599.98px) { .ds-lightbox-side, .ds-lightbox-thumbs { display: none; } .ds-lightbox-slide { --ds-wide: 100vw; --ds-high: calc(100dvh - 9rem); padding: 4rem 0 5rem; } }

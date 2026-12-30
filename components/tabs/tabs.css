@@ -1,0 +1,27 @@
+.ds-tabs { display: grid; gap: var(--space-block); min-width: 0; color: var(--color-ink); }
+.ds-tabs > * { min-width: 0; }
+/* Reaches a little past the words on both sides, so the focus ring is not cut off. The hairline is part of its background, so it stays put while the tabs scroll. */
+.ds-tabs-list {
+  position: relative; display: flex; gap: var(--space-block); margin-inline: calc(-1 * var(--space-tight)); padding-inline: var(--space-tight); overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+  background: linear-gradient(var(--color-line), var(--color-line)) center bottom / calc(100% - 2 * var(--space-tight)) var(--border-divider) no-repeat;
+}
+.ds-tabs-list::-webkit-scrollbar { display: none; }
+.ds-tab {
+  position: relative; flex: none; min-height: var(--size-control-lg); padding: 0; border: 0; background: none; color: var(--color-ink-muted); cursor: pointer; white-space: nowrap;
+  font: var(--text-button); letter-spacing: var(--text-button-tracking); text-transform: var(--text-button-case); transition: color var(--motion-effect-fast);
+}
+.ds-tab[aria-selected='true'] { color: var(--color-ink); }
+.ds-tab-count { margin-inline-start: var(--space-pair); color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
+.ds-tabs-line, .ds-tabs-list:not([data-ready]) > .ds-tab[aria-selected='true']::after { position: absolute; bottom: 0; left: 0; height: var(--border-focus); background-color: var(--color-ink); }
+.ds-tabs-list:not([data-ready]) > .ds-tab[aria-selected='true']::after { content: ''; width: 100%; }
+.ds-tabs-line { width: var(--ds-width); transform: translateX(var(--ds-x)); transition: transform var(--motion-move-fast), width var(--motion-move-fast); }
+@media (hover: hover) { .ds-tab:hover { color: var(--color-ink); } }
+.ds-tab:focus-visible { outline: 0; }
+.ds-tab:focus-visible::before { content: ''; position: absolute; inset: var(--space-tight) calc(-1 * var(--space-tight) + var(--border-focus)); outline: var(--border-focus) solid var(--color-focus); border-radius: var(--radius-tag); }
+/* Rows line up with the words of the tabs. Rows that can be pressed keep some space inside their fill. */
+.ds-tabs-panel > .ds-list > .ds-list-item > .ds-row { padding-inline: 0; }
+.ds-tabs-panel > .ds-list > .ds-list-item > :is(a, button).ds-row { width: calc(100% + 2 * var(--space-related)); margin-inline: calc(-1 * var(--space-related)); padding-inline: var(--space-related); }
+.ds-tabs-panel:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--space-tight); border-radius: var(--radius-tag); }
+/* A finger needs 44. */
+@media (pointer: coarse) { .ds-tab { min-height: calc(var(--size-control-lg) + 2 * var(--space-pair)); } }
+@media (forced-colors: active) { .ds-tabs-line { background-color: Highlight; } }

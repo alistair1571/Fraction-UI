@@ -1,0 +1,19 @@
+.ds-countdown { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-related); width: 100%; color: var(--color-ink); }
+.ds-countdown-label { margin-bottom: var(--space-group); font: var(--text-strong); letter-spacing: var(--text-strong-tracking); }
+.ds-countdown-parts { display: flex; direction: ltr; }
+/* A part that is not needed has no width, so the others slide along as it opens or closes. */
+.ds-countdown-part { display: grid; grid-template-columns: 0fr; opacity: 0; transition: grid-template-columns var(--motion-move), opacity var(--motion-effect); }
+.ds-countdown-part[data-on] { grid-template-columns: 1fr; opacity: 1; }
+.ds-countdown-part > span { display: grid; min-width: 0; overflow: hidden; }
+.ds-countdown-part > span > * { padding-inline-end: var(--space-inset); }
+.ds-countdown-part b { font: var(--text-figure); letter-spacing: var(--text-figure-tracking); font-variant-numeric: tabular-nums; transition: color var(--motion-effect); }
+.ds-countdown-part small { color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); }
+.ds-countdown-part + .ds-countdown-part > span { padding-inline-start: 0; }
+@container (min-width: 30rem) { .ds-countdown-part b { font: var(--text-figure-lg); letter-spacing: var(--text-figure-lg-tracking); } }
+.ds-countdown[data-near] b, .ds-countdown-line[data-near] > span > strong { color: var(--color-caution); }
+.ds-countdown-date { padding-top: var(--space-related); border-top: var(--border-divider) solid var(--color-line); color: var(--color-ink-muted); font: var(--text-small); letter-spacing: var(--text-small-tracking); }
+.ds-countdown-over { font: var(--text-figure); letter-spacing: var(--text-figure-tracking); text-wrap: balance; }
+.ds-countdown-more { display: inline-block; padding-top: var(--space-pair); }
+.ds-countdown-line { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-group); color: var(--color-ink); font: var(--text-small); letter-spacing: var(--text-small-tracking); }
+.ds-countdown-line > span > strong { font: var(--text-strong); letter-spacing: var(--text-strong-tracking); font-variant-numeric: tabular-nums; transition: color var(--motion-effect); }
+.ds-countdown-line > .ds-countdown-over { font: var(--text-strong); letter-spacing: var(--text-strong-tracking); }

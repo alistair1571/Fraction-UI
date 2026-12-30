@@ -1,0 +1,28 @@
+.ds-story { container-type: inline-size; width: 100%; min-width: 0; color: var(--color-ink); }
+.ds-story-in { position: relative; display: grid; align-content: start; gap: calc(var(--space-group) + var(--space-pair)); transition: transform var(--motion-touch); }
+.ds-story-in:has(a:active) { transform: scale(var(--motion-press-scale)); }
+.ds-story-picture { display: block; overflow: clip; aspect-ratio: 3 / 2; border-radius: var(--radius-card); background-color: var(--color-sunken); }
+.ds-story-picture > img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--motion-move); }
+.ds-story-words { display: flex; flex-direction: column; gap: var(--space-pair); min-width: 0; }
+/* It is read after the title, and seen above it. */
+.ds-story-facts { order: -1; color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); }
+.ds-story-title { margin: 0; font: var(--text-heading); letter-spacing: var(--text-heading-tracking); text-wrap: balance; overflow-wrap: break-word; }
+.ds-story-in[data-read] .ds-story-title { color: var(--color-ink-muted); }
+.ds-story-title > a { color: inherit; text-decoration: none; outline: 0; }
+/* The whole card is the link. */
+.ds-story-title > a::after { content: ''; position: absolute; z-index: 1; inset: 0; border-radius: var(--radius-card); }
+.ds-story-title > a:focus-visible::after { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }
+.ds-story-title > a > span:first-child { background: linear-gradient(currentColor, currentColor) 0 100% / 0 var(--border-divider) no-repeat; transition: background-size var(--motion-move-fast); }
+.ds-story-title > a:focus-visible > span:first-child { background-size: 100% var(--border-divider); }
+@media (hover: hover) {
+  .ds-story-in:hover .ds-story-title > a > span:first-child { background-size: 100% var(--border-divider); }
+  .ds-story-in:hover > .ds-story-picture > img { transform: scale(1.04); transition: transform var(--motion-move-slow); }
+}
+@media (prefers-reduced-motion: reduce) { .ds-story-in:hover > .ds-story-picture > img { transform: none; } }
+.ds-story-intro { margin-top: var(--space-related); color: var(--color-ink-muted); font: var(--text-body); letter-spacing: var(--text-body-tracking); text-wrap: pretty; }
+.ds-story-in[data-look='first'] .ds-story-title { font: var(--text-title); letter-spacing: var(--text-title-tracking); }
+.ds-story-in[data-look='line'] { padding-block: var(--space-group); }
+.ds-story-in[data-look='line'][data-picture] { grid-template-columns: minmax(0, 1fr) 6rem; align-items: center; gap: var(--space-inset); }
+.ds-story-in[data-look='line'] > .ds-story-picture { order: 2; border-radius: var(--radius-button); }
+.ds-story:has(> [data-look='line']) + .ds-story:has(> [data-look='line']) { border-top: var(--border-divider) solid var(--color-line); }
+@container (min-width: 45rem) { .ds-story-in[data-look='first'][data-picture] { grid-template-columns: 1.4fr 1fr; align-items: center; gap: calc(2 * var(--space-inset)); } }

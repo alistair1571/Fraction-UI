@@ -1,0 +1,8 @@
+.ds-hover-around { display: contents; }
+.ds-hover-card { position: fixed; inset: auto; left: var(--ds-x); top: var(--ds-y); width: max-content; max-width: min(20rem, 100vw); height: auto; padding: var(--space-tight) 0; border: 0; background: none; color: var(--color-ink); overflow: visible; }
+.ds-hover-card-panel { min-width: 13rem; padding: var(--space-group) var(--space-inset); background-color: var(--color-surface); border: var(--border-card) solid var(--color-line); border-radius: var(--radius-card); box-shadow: var(--shadow-overlay); }
+/* A row in here is the whole content, so the card's own padding is enough. */
+.ds-hover-card-panel .ds-row { min-height: 0; padding: 0; }
+.ds-hover-card > .ds-hover-card-panel { animation: ds-open var(--motion-enter-small); }
+.ds-hover-card[data-side='top'] > .ds-hover-card-panel { --ds-cut: 100% -3rem 0; }
+.ds-hover-card[data-leaving] > .ds-hover-card-panel { animation: ds-close var(--motion-leave-small) forwards; }

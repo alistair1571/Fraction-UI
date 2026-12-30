@@ -1,0 +1,28 @@
+.ds-toast-place { --ds-step: var(--space-related); position: fixed; inset: auto 0 calc(var(--ds-offset, 0rem) + var(--ds-keyboard, 0rem) + env(safe-area-inset-bottom)); display: grid; width: fit-content; max-width: min(27.5rem, 100%); height: auto; margin-inline: auto; padding: var(--space-inset); border: 0; outline: 0; overflow: visible; background: none; }
+/* All of them stand in one cell, so they are as wide as the widest. --ds-up is worked out for each. */
+/* The one filled panel. It stands off the page in both modes. */
+.ds-toast { grid-area: 1 / 1; align-self: end; position: relative; z-index: calc(9 - var(--ds-n)); transform-origin: top center; transform: translate(var(--ds-by, 0rem), calc(-1 * var(--ds-up, 0rem))) scale(calc(1 - var(--ds-n) * 0.05)); transition: transform var(--motion-move-fast), opacity var(--motion-effect-fast); animation: ds-open var(--motion-enter), ds-toast var(--motion-enter); --ds-cut: 100% -3rem 0; touch-action: pan-y; display: flex; align-items: center; gap: var(--space-block); padding: var(--space-group) var(--space-inset); color: var(--color-canvas); background-color: var(--color-ink); border-radius: var(--radius-control); box-shadow: var(--shadow-overlay); font: var(--text-strong); letter-spacing: var(--text-strong-tracking); text-transform: var(--text-strong-case); }
+.ds-toast-words { min-width: 0; overflow-wrap: anywhere; }
+.ds-toast-action { flex: none; margin: calc(-1 * var(--space-group)) calc(-1 * var(--space-group)); padding: var(--space-group); border: 0; background: none; color: inherit; cursor: pointer; font: var(--text-section); letter-spacing: var(--text-section-tracking); border-radius: var(--radius-control); }
+@media (hover: hover) { .ds-toast-action:hover { text-decoration: underline; text-underline-offset: 0.25em; } }
+.ds-toast-action:active { opacity: 0.85; }
+/* The focus colour is made for the page. On this fill the ring takes the colour of the words. */
+.ds-toast-action:focus-visible { outline: var(--border-focus) solid currentColor; outline-offset: calc(-2 * var(--border-focus)); }
+.ds-toast-place:focus-visible > .ds-toast[data-n='0'] { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }
+/* It opens upwards from the bottom of the screen. */
+@keyframes ds-toast { from { translate: 0 var(--space-block); } }
+.ds-toast[data-leaving] { animation: ds-close var(--motion-leave) forwards; }
+/* One behind the first shows only its edge. */
+.ds-toast[data-behind] { cursor: pointer; pointer-events: none; }
+.ds-toast[data-behind] > * { opacity: 0; }
+.ds-toast > * { transition: opacity var(--motion-effect-fast); }
+.ds-toast:not([data-n='0']), .ds-toast:has(+ .ds-toast) { box-shadow: 0 0 0 var(--border-control) var(--color-canvas), var(--shadow-overlay); }
+/* They spread one after another, and fold back in half the time. What lies between them keeps the pointer. */
+.ds-toast-place[data-open] > .ds-toast { transform: translate(var(--ds-by, 0rem), calc(-1 * var(--ds-up, 0rem))); transition: transform var(--motion-move) calc(var(--ds-n) * var(--motion-step)); }
+.ds-toast-place[data-open]::before { content: ''; position: absolute; inset: auto 0 var(--space-inset); height: var(--ds-high); }
+.ds-toast[data-dragged] { transition: none; }
+.ds-toast[data-pushed] { --ds-by: 100vw; opacity: 0; }
+.ds-toast[data-pushed='left'] { --ds-by: -100vw; }
+.ds-toast-words[data-moved] { animation: ds-fade var(--motion-effect); }
+@media (prefers-reduced-motion: reduce) { @keyframes ds-toast { from { translate: none; } } .ds-toast { transition: opacity var(--motion-effect-fast); } }
+@media (forced-colors: active) { .ds-toast { border: var(--border-control) solid CanvasText; } }

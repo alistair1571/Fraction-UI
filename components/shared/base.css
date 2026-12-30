@@ -1,0 +1,47 @@
+/* Page defaults, applied to the element with data-theme. */
+[data-theme] {
+  margin: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
+}
+[data-theme] > body { margin: 0; }
+/* Never on the root itself: every rem on the page is measured from its size. */
+:root[data-theme] > body, [data-theme]:not(:root) { font: var(--text-body); }
+[class^='ds-'], [class*=' ds-'] { box-sizing: border-box; margin: 0; }
+.ds-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ds-spinner { display: block; animation: ds-spin 0.8s linear infinite; }
+/* Shared ways of moving. A component gives the time and curve, as one motion token. */
+@keyframes ds-fade { from { opacity: 0; } }
+@keyframes ds-gone { to { opacity: 0; } }
+@keyframes ds-rise { from { opacity: 0; transform: translateY(var(--space-related)); } }
+@keyframes ds-pop { from { opacity: 0; transform: scale(0.6); } }
+@keyframes ds-grow { from { opacity: 0; transform: scale(0.95); } }
+@keyframes ds-shrink { to { opacity: 0; transform: scale(0.97); } }
+/* Unrolls away from what it opened from, and rolls back. --ds-cut is what is hidden at the start: from the bottom, unless it is set to open upwards. The rest leaves room for its shadow. */
+@keyframes ds-open { from { opacity: 0; clip-path: inset(var(--ds-cut, 0 -3rem 100%)); } 30% { opacity: 1; } to { clip-path: inset(-3rem); } }
+@keyframes ds-close { from { clip-path: inset(-3rem); } to { opacity: 0; clip-path: inset(var(--ds-cut, 0 -3rem 100%)); } }
+/* The edge of a button moves out to become the edge of what it opened into, and draws back to it. --ds-from is how far the button is from each side. */
+@keyframes ds-unfold { from { clip-path: inset(var(--ds-from, 0) round var(--radius-button)); } to { clip-path: inset(0 round var(--ds-round, var(--radius-button))); } }
+@keyframes ds-refold { from { clip-path: inset(0 round var(--ds-round, var(--radius-button))); } to { clip-path: inset(var(--ds-from, 0) round var(--radius-button)); } }
+@keyframes ds-veil-in { from { background-color: transparent; } }
+@keyframes ds-veil-out { to { background-color: transparent; } }
+/* Nothing hangs over the edge while a height changes. */
+@keyframes ds-clip { from, to { overflow: hidden; } }
+@keyframes ds-draw { from { stroke-dashoffset: -24; } to { stroke-dashoffset: 0; } }
+@keyframes ds-roll-up { from { opacity: 0; transform: translateY(70%); } }
+@keyframes ds-roll-down { from { opacity: 0; transform: translateY(-70%); } }
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+@keyframes ds-pulse { 50% { opacity: 0.35; } }
+/* With reduced motion the same things only fade. */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes ds-rise { from { opacity: 0; } }
+  @keyframes ds-grow { from { opacity: 0; } }
+  @keyframes ds-shrink { to { opacity: 0; } }
+  @keyframes ds-open { from { opacity: 0; } }
+  @keyframes ds-close { to { opacity: 0; } }
+  @keyframes ds-unfold { from { opacity: 0; } }
+  @keyframes ds-refold { to { opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { .ds-spinner { animation: ds-pulse 1.6s ease-in-out infinite; } }

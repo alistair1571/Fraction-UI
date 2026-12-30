@@ -1,0 +1,29 @@
+name: Ask for a component
+description: Something people need to do that nothing here does.
+labels: [component request]
+body:
+  - type: textarea
+    id: job
+    attributes:
+      label: What is someone trying to do?
+      description: Describe the job, not the component.
+      placeholder: Choose which of forty suppliers an order goes to, without knowing their exact names.
+    validations: { required: true }
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you try from the catalogue?
+      description: Say which came closest, and where it fell short.
+    validations: { required: true }
+  - type: textarea
+    id: seen
+    attributes:
+      label: Have you seen it done well?
+      description: Links or pictures.
+  - type: checkboxes
+    id: platform
+    attributes:
+      label: Where do you need it?
+      options:
+        - label: Web
+        - label: React Native

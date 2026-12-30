@@ -1,0 +1,2 @@
+/* Code. Every letter is as wide as the next. */
+.ds-mono { font: var(--text-small); font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: normal; }

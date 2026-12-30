@@ -1,0 +1,17 @@
+.ds-splitbar-around { direction: ltr; border-radius: var(--radius-tag); }
+.ds-splitbar-around:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--space-tight); }
+.ds-splitbar { display: flex; height: calc(2 * var(--space-pair)); }
+.ds-splitbar[data-tall] { height: calc(var(--space-related) * 3.5); overflow: clip; border-radius: var(--radius-tag); }
+/* The parts grow and shrink side by side, so the line between two of them slides. */
+.ds-splitbar-part { container-type: inline-size; display: flex; align-items: center; flex: 1 1 0; min-width: 0; margin-inline-start: calc(2 * var(--space-pair)); border-radius: var(--space-pair); background-color: var(--ds-hue); transition: flex-grow var(--motion-move), opacity var(--motion-effect-fast); }
+.ds-splitbar-part:first-child, .ds-splitbar-part[data-none] { margin-inline-start: 0; }
+.ds-splitbar-part[data-dim] { opacity: 0.3; }
+.ds-splitbar-part[data-dim] > .ds-splitbar-share { opacity: 0; }
+.ds-splitbar-part[data-left] { background-color: var(--color-sunken); }
+.ds-splitbar-share { padding-inline: var(--space-related); white-space: nowrap; font: var(--text-micro); letter-spacing: var(--text-micro-tracking); text-transform: var(--text-micro-case); font-variant-numeric: tabular-nums; }
+.ds-splitbar-part[data-hue='1'] { color: var(--color-on-data1); }
+.ds-splitbar-part[data-hue='2'] { color: var(--color-on-data2); }
+.ds-splitbar-part[data-hue='3'] { color: var(--color-on-data3); }
+.ds-splitbar-part[data-hue='4'] { color: var(--color-on-data4); }
+.ds-splitbar-part[data-hue='5'] { color: var(--color-on-data5); }
+@container (max-width: 2.6rem) { .ds-splitbar-share { display: none; } }

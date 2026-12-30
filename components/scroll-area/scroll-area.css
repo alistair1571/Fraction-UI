@@ -1,0 +1,13 @@
+.ds-scroll { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.ds-scroll-area { min-height: 0; overflow: hidden auto; overscroll-behavior: contain; }
+.ds-scroll[data-direction='horizontal'] > .ds-scroll-area { overflow: auto hidden; }
+.ds-scroll[data-direction='horizontal'] > .ds-scroll-area > .ds-scroll-in { width: max-content; min-width: 100%; }
+.ds-scroll[data-height='third'] { max-height: 33vh; }
+.ds-scroll[data-height='half'] { max-height: 50vh; }
+.ds-scroll[data-height='fill'] { flex: 1; height: 100%; }
+.ds-scroll-area:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+.ds-scroll::before, .ds-scroll::after { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: var(--border-divider); background-color: var(--color-line); pointer-events: none; opacity: 0; transition: opacity var(--motion-effect-fast); }
+.ds-scroll::after { inset: auto 0 0; }
+.ds-scroll[data-direction='horizontal']::before { inset: 0 auto 0 0; width: var(--border-divider); height: auto; }
+.ds-scroll[data-direction='horizontal']::after { inset: 0 0 0 auto; width: var(--border-divider); height: auto; }
+.ds-scroll[data-before]::before, .ds-scroll[data-after]::after { opacity: 1; }

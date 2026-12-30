@@ -1,0 +1,31 @@
+.ds-toc { position: sticky; top: calc(var(--ds-top, 0rem) + var(--space-block)); align-self: start; min-width: 0; color: var(--color-ink); font: var(--text-small); letter-spacing: var(--text-small-tracking); }
+.ds-toc-title { margin-bottom: var(--space-group); font: var(--text-strong); letter-spacing: var(--text-strong-tracking); }
+.ds-toc-list, .ds-toc-under { position: relative; padding: 0; list-style: none; }
+.ds-toc-list > li { position: relative; }
+/* The hairline. What has been read stays lightly filled. */
+.ds-toc-list > li:not(.ds-toc-line)::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: var(--border-divider); background-color: var(--color-line); transition: background-color var(--motion-effect); }
+.ds-toc-list > li[data-read]::before { background-color: color-mix(in srgb, var(--color-ink-muted) 70%, var(--color-line)); }
+.ds-toc-list > .ds-toc-line { position: absolute; z-index: 1; inset-block: 0; inset-inline-start: 0; }
+.ds-toc-mark { position: absolute; top: 0; inset-inline-start: 0; width: calc(var(--border-divider) * 2); background-color: var(--color-ink); transition: transform var(--motion-move-fast), height var(--motion-move); }
+.ds-toc-link { position: relative; display: block; padding: var(--space-tight) var(--space-group); color: var(--color-ink-muted); text-decoration: none; overflow-wrap: anywhere; border-radius: var(--radius-tag); transition: color var(--motion-effect-fast); }
+.ds-toc-under .ds-toc-link { padding-inline-start: calc(2 * var(--space-group)); }
+.ds-toc-link[aria-current] { color: var(--color-ink); }
+@media (hover: hover) { .ds-toc-link:hover { color: var(--color-ink); } }
+.ds-toc-link:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+.ds-toc-bar { display: none; }
+/* In a narrow window it is one line at the top, which opens the list under it. */
+@media (max-width: 899.98px) {
+  .ds-toc { z-index: 2; top: var(--ds-top, 0rem); align-self: stretch; }
+  .ds-toc-bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-group); width: 100%; min-height: var(--size-row); padding: 0 var(--space-group); border: 0; border-bottom: var(--border-divider) solid var(--color-line); background-color: var(--color-surface); color: var(--color-ink); cursor: pointer; text-align: start; font: var(--text-strong); letter-spacing: var(--text-strong-tracking); }
+  .ds-toc-now { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .ds-toc-now > :last-child { display: inline-block; animation: ds-rise var(--motion-enter-small); }
+  .ds-toc-bar > .ds-icon { flex: none; color: var(--color-ink-muted); transition: transform var(--motion-move-fast); }
+  .ds-toc[data-open] .ds-toc-bar > .ds-icon { transform: rotate(180deg); }
+  .ds-toc-fill { position: absolute; inset: auto 0 calc(-1 * var(--border-divider)); height: var(--border-focus); background-color: var(--color-ink); transform: scaleX(0); transform-origin: left; }
+  .ds-toc-bar:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+  .ds-toc-title { display: none; }
+  .ds-toc-room { position: absolute; inset: 100% 0 auto; max-height: 60vh; padding: var(--space-related) var(--space-group); overflow-y: auto; visibility: hidden; opacity: 0; transform: translateY(calc(-1 * var(--space-related))); background-color: var(--color-surface); border-bottom: var(--border-divider) solid var(--color-line); box-shadow: var(--shadow-overlay); transition: opacity var(--motion-effect-fast), transform var(--motion-move-fast), visibility var(--motion-effect-fast); }
+  .ds-toc[data-open] > .ds-toc-room { visibility: visible; opacity: 1; transform: none; }
+  .ds-toc-link { padding-block: var(--space-group); }
+}
+@media (forced-colors: active) { .ds-toc-mark, .ds-toc-fill { background-color: Highlight; } }

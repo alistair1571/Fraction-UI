@@ -1,0 +1,14 @@
+:root:has(.ds-tabbar) { --ds-tabbar: calc(var(--size-row) + 2 * var(--space-tight) + var(--border-divider) + env(safe-area-inset-bottom)); }
+.ds-tabbar { position: sticky; z-index: 3; bottom: 0; width: 100%; margin-top: auto; padding-bottom: env(safe-area-inset-bottom); background-color: var(--color-surface); border-top: var(--border-divider) solid var(--color-line); transition: transform var(--motion-move-fast), visibility var(--motion-move); }
+.ds-tabbar[data-away] { transform: translateY(100%); visibility: hidden; }
+.ds-tabbar-list { position: relative; --ds-corner: var(--radius-control); display: flex; max-width: 37.5rem; margin-inline: auto; padding: var(--space-tight); list-style: none; }
+.ds-tabbar-list > li:not(.ds-glide) { flex: 1 1 0; min-width: 0; }
+.ds-tabbar-item { display: grid; justify-items: center; gap: var(--space-pair); width: 100%; min-height: var(--size-row); padding: 0; border: 0; border-radius: var(--radius-control); background: none; color: var(--color-ink-muted); cursor: pointer; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: color var(--motion-effect-fast); }
+.ds-tabbar-item[aria-current] { color: var(--color-ink); }
+.ds-tabbar-spot { position: relative; display: grid; place-items: center; width: calc(var(--size-icon-lg) * 2 + var(--space-tight)); height: calc(var(--size-icon-lg) + 2 * var(--space-pair) + var(--space-pair)); transition: transform var(--motion-touch); }
+.ds-tabbar-item:active > .ds-tabbar-spot { transform: scale(0.88); }
+.ds-tabbar-word { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: var(--text-micro); letter-spacing: var(--text-micro-tracking); }
+.ds-tabbar-spot > .ds-count { position: absolute; bottom: 52%; inset-inline-start: 54%; min-width: 1rem; padding: 0 calc(2 * var(--space-pair)); box-shadow: 0 0 0 var(--border-focus) var(--color-surface); }
+@media (hover: hover) { .ds-tabbar-item:hover { color: var(--color-ink); } }
+.ds-tabbar-item:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+@media (forced-colors: active) { .ds-tabbar-item[aria-current] > .ds-tabbar-spot { outline: var(--border-focus) solid Highlight; } }

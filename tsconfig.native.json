@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "target": "ES2023", "lib": ["ES2023"], "module": "ESNext", "moduleResolution": "bundler", "customConditions": ["react-native"], "jsx": "react-jsx", "strict": true, "noUnusedLocals": true, "noUnusedParameters": true, "noEmit": true, "skipLibCheck": true, "verbatimModuleSyntax": true, "types": ["react-native"] },
+  "include": ["components/index.native.ts", "dist/*.native.ts", "demo/native"]
+}

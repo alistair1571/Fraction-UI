@@ -1,0 +1,33 @@
+.ds-carousel { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-group); width: 100%; min-width: 0; color: var(--color-ink); --ds-fit: 1.4; }
+.ds-carousel-head { display: flex; align-items: center; gap: var(--space-group); min-height: var(--size-control-md); }
+.ds-carousel-title { flex: 1; min-width: 0; font: var(--text-heading); letter-spacing: var(--text-heading-tracking); text-wrap: balance; }
+.ds-carousel-place { color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ds-carousel-place:first-child { margin-inline-end: auto; }
+.ds-carousel-arrows { display: none; }
+/* The browser's own scrolling, so it carries on at the speed of the finger. */
+.ds-carousel-row { display: flex; gap: var(--space-inset); margin: 0; padding: var(--space-pair); margin-inline: calc(-1 * var(--space-pair)); scroll-padding-inline: var(--space-pair); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; border-radius: var(--radius-card); }
+.ds-carousel-row:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }
+.ds-carousel-row > li { flex: 0 0 calc((100% - var(--ds-gaps, 1) * var(--space-inset)) / var(--ds-fit)); min-width: 0; scroll-snap-align: start; }
+.ds-carousel-row > li > div { height: 100%; }
+.ds-carousel-blank { min-height: 12rem; aspect-ratio: 4 / 5; border-radius: var(--radius-card); background-color: var(--color-sunken); animation: ds-pulse 1.6s ease-in-out infinite; }
+/* All of them fit, so it is an ordinary row. */
+.ds-carousel:not([data-more]) .ds-carousel-row { scroll-snap-type: none; }
+.ds-carousel[data-show='one'] .ds-carousel-row { padding-inline: 9%; scroll-padding-inline: 9%; }
+.ds-carousel[data-show='one'] .ds-carousel-row > li { flex-basis: 100%; scroll-snap-align: center; }
+.ds-carousel[data-show='one'] .ds-carousel-blank { aspect-ratio: 16 / 9; }
+@container (min-width: 30rem) { .ds-carousel-row { --ds-fit: 2.4; --ds-gaps: 2; } .ds-carousel-arrows { display: flex; gap: var(--space-pair); } }
+@container (min-width: 47.5rem) { .ds-carousel-row { --ds-fit: 3.4; --ds-gaps: 3; } }
+@container (min-width: 67.5rem) { .ds-carousel-row { --ds-fit: 4.4; --ds-gaps: 4; } }
+/* Covers turning past, with the one in the middle facing you. */
+.ds-covers { --ds-cover: 9.375rem; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-items: center; margin: 0; padding: var(--space-group) 0 var(--space-inset); overflow: clip; list-style: none; perspective: 56rem; cursor: grab; touch-action: pan-y; user-select: none; border-radius: var(--radius-card); }
+.ds-covers:active { cursor: grabbing; }
+.ds-covers:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-2 * var(--border-focus)); }
+.ds-covers > li { grid-area: 1 / 1; width: var(--ds-cover); overflow: clip; border-radius: var(--radius-tag); box-shadow: var(--shadow-card); }
+.ds-covers img { display: block; width: 100%; -webkit-user-drag: none; }
+.ds-covers :is(a, button):focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-2 * var(--border-focus)); }
+.ds-covers-blank { aspect-ratio: 1; background-color: var(--color-sunken); animation: ds-pulse 1.6s ease-in-out infinite; }
+.ds-covers-name { min-height: 1.25rem; font: var(--text-strong); letter-spacing: var(--text-strong-tracking); text-align: center; }
+.ds-covers-name > [data-came] { display: inline-block; animation: ds-fade var(--motion-effect-slow); }
+.ds-covers-foot { display: flex; align-items: center; justify-content: center; gap: var(--space-related); }
+.ds-covers-foot > .ds-carousel-place { min-width: 3.25rem; margin: 0; text-align: center; }
+@container (min-width: 31.25rem) { .ds-covers { --ds-cover: 13.125rem; } }

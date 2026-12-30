@@ -1,0 +1,22 @@
+.ds-spoiler { position: relative; border-radius: var(--radius-tag); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ds-spoiler:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }
+.ds-spoiler[data-hides] { background-color: color-mix(in srgb, var(--color-sunken) 60%, transparent); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* The words come as the dust goes. */
+.ds-spoiler-words { transition: opacity var(--motion-effect-slow); }
+.ds-spoiler[data-hides] > .ds-spoiler-words { opacity: 0; user-select: none; }
+.ds-spoiler:not([data-block]) > canvas { position: absolute; pointer-events: none; animation: ds-fade var(--motion-effect-fast); }
+.ds-spoiler[data-block] { display: grid; overflow: clip; border-radius: var(--radius-card); cursor: auto; }
+.ds-spoiler[data-block][data-hides] { background-color: var(--color-sunken); }
+.ds-spoiler[data-block] > * { grid-area: 1 / 1; min-width: 0; }
+.ds-spoiler[data-block] > .ds-spoiler-words > img { display: block; width: 100%; }
+.ds-spoiler[data-block] > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ds-spoiler-press { position: relative; display: grid; place-items: center; padding: var(--space-group); border: 0; border-radius: inherit; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ds-spoiler-press:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-2 * var(--border-focus)); }
+.ds-spoiler-about { max-width: 100%; padding: var(--space-tight) var(--space-group); border-radius: var(--radius-button); background-color: var(--color-surface); color: var(--color-ink); font: var(--text-button); letter-spacing: var(--text-button-tracking); overflow-wrap: anywhere; }
+@media (forced-colors: active) { .ds-spoiler[data-hides] { outline: var(--border-card) solid; } }
+/* On paper nobody can press it, so it says what is not there. */
+@media print {
+  .ds-spoiler > canvas, .ds-spoiler-press { display: none; }
+  .ds-spoiler[data-hides] > .ds-spoiler-words { display: none; }
+  .ds-spoiler[data-hides]::after { content: '[' attr(data-about) ', hidden]'; color: var(--color-ink-muted); }
+}

@@ -1,0 +1,83 @@
+.ds-slider { --ds-knob: calc(var(--size-icon-md) * 1.125); min-width: 10rem; color: var(--color-ink); }
+@media (pointer: coarse) { .ds-slider { --ds-knob: calc(var(--size-icon-md) * 1.375); } }
+.ds-slider-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-pair) var(--space-group); font: var(--text-strong); letter-spacing: var(--text-strong-tracking); text-transform: var(--text-strong-case); }
+.ds-slider-amount { font-variant-numeric: tabular-nums; }
+/* Taller than it looks, so a thumb can find it. A mostly vertical swipe still scrolls the page. */
+.ds-slider-area { display: flex; align-items: center; min-height: calc(var(--size-control-lg) + 2 * var(--space-pair)); margin-block: calc(-1 * var(--space-pair)); padding-inline: calc(var(--ds-knob) / 2); cursor: pointer; touch-action: pan-y; user-select: none; -webkit-tap-highlight-color: transparent; }
+.ds-slider-line { position: relative; flex: 1; height: calc(2 * var(--space-pair)); transition: height var(--motion-move-fast); }
+/* Pulled past its end it gets longer and thinner, and springs back. */
+.ds-slider-bar { position: absolute; inset: 0; border-radius: var(--radius-tag); transition: transform var(--motion-touch); }
+/* The line runs to the edges of the words above it. The middle of the handle stops half its own width before them. */
+.ds-slider-bar::before { content: ''; position: absolute; inset-block: 0; inset-inline: calc(var(--ds-knob) / -2); border-radius: inherit; background-color: var(--color-control-line); }
+.ds-slider-line:not(:has([data-which='low'])) .ds-slider-fill { inset-inline-start: calc(var(--ds-knob) / -2); }
+.ds-slider-fill { position: absolute; inset-block: 0; inset-inline: var(--ds-low) calc(100% - var(--ds-high)); border-radius: inherit; background-color: var(--color-action); transition: inset-inline var(--motion-move-fast); }
+.ds-slider-handle {
+  position: absolute; top: 50%; inset-inline-start: var(--ds-high); width: var(--ds-knob); height: var(--ds-knob); margin-block-start: calc(var(--ds-knob) / -2); margin-inline-start: calc(var(--ds-knob) / -2); border: var(--border-focus) solid var(--color-action); border-radius: 50%; background-color: var(--color-surface); box-shadow: var(--shadow-control); cursor: grab;
+  transition: inset-inline-start var(--motion-move-fast), transform var(--motion-touch), translate var(--motion-touch);
+}
+.ds-slider-handle[data-which='low'] { inset-inline-start: var(--ds-low); }
+/* The columns stand on the line, and a press on one moves the handle there. */
+.ds-slider-area[data-spread] { min-height: calc(2 * (var(--size-control-lg) + var(--space-pair))); padding-block-start: var(--size-control-lg); }
+.ds-slider-spread { position: absolute; inset-inline: 0; bottom: 100%; display: flex; align-items: flex-end; gap: calc(var(--space-pair) / 2); height: calc(var(--size-control-lg) * 1.2); margin-block-end: var(--space-pair); }
+.ds-slider-spread > i { flex: 1 1 0; min-width: 0; border-radius: var(--space-pair) var(--space-pair) 0 0; background-color: var(--color-data-rest); transition: height var(--motion-move), background-color var(--motion-effect-fast); }
+.ds-slider-spread > i[data-on] { background-color: var(--color-data1); }
+/* A finger is on it: no delay at all, a larger handle and a thicker line. */
+.ds-slider-area[data-held] { cursor: grabbing; }
+.ds-slider-area[data-held] .ds-slider-handle { cursor: grabbing; transition: transform var(--motion-touch); }
+.ds-slider-area[data-held] :is(.ds-slider-bar, .ds-slider-fill) { transition: none; }
+.ds-slider-area[data-held] > .ds-slider-line { height: calc(3 * var(--space-pair)); }
+.ds-slider-handle:active, .ds-slider-handle[data-held] { transform: scale(1.25); z-index: 1; }
+@media (hover: hover) { .ds-slider:not([data-off]) .ds-slider-area:hover .ds-slider-handle:not([data-held], :active) { transform: scale(1.1); } }
+.ds-slider-handle:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }
+.ds-slider-hint { color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-transform: var(--text-caption-case); }
+.ds-slider[data-off] :is(.ds-slider-area, .ds-slider-handle) { cursor: not-allowed; }
+.ds-slider[data-off] .ds-slider-label { color: var(--color-ink-muted); }
+.ds-slider[data-off] .ds-slider-fill { background-color: var(--color-ink-muted); }
+.ds-slider[data-off] .ds-slider-handle { border-color: var(--color-ink-muted); box-shadow: none; }
+/* A lens. The columns are placed one by one, so that those near the handle can take room from the rest. */
+.ds-slider-area[data-lens] .ds-slider-spread > i { position: absolute; bottom: 0; width: max(calc(var(--ds-wide) - var(--space-pair) / 2), calc(var(--ds-wide) * 0.7)); }
+.ds-slider-area[data-lens='open'] :is(.ds-slider-handle, .ds-slider-fill) { transition: transform var(--motion-touch), translate var(--motion-touch); }
+.ds-slider-marks { position: relative; container-type: inline-size; height: calc(var(--size-icon-md) * 1.5); margin-inline: calc(var(--ds-knob) / 2); color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); font-variant-numeric: tabular-nums; }
+/* The first starts at its place and the last ends there, so none hangs over the side. */
+.ds-slider-marks > span { position: absolute; top: 0; white-space: nowrap; transform: translateX(calc(var(--ds-at) * -100%)); transform-origin: 0 0; transition: color var(--motion-effect-fast); }
+.ds-slider-marks > span:dir(rtl) { transform: translateX(calc(var(--ds-at) * 100%)); transform-origin: 100% 0; }
+.ds-slider-marks > span[data-near] { color: var(--color-ink); }
+@container (max-width: 26rem) { .ds-slider-marks > span:nth-child(even) { display: none; } }
+/* A ruler. The mark stays and the scale moves. */
+.ds-slider[data-look='ruler'] { --ds-gap: calc(var(--size-icon-lg) * 5 / 12); display: grid; justify-items: center; gap: var(--space-pair); overflow: hidden; }
+[data-look='ruler'] > .ds-slider-label { font: var(--text-strong); letter-spacing: var(--text-strong-tracking); text-transform: var(--text-strong-case); }
+.ds-slider-figure { font: var(--text-figure-lg); letter-spacing: var(--text-figure-lg-tracking); font-variant-numeric: tabular-nums; }
+.ds-slider-ruler { position: relative; justify-self: stretch; height: calc(var(--size-row) + var(--space-inset)); overflow: hidden; border-radius: var(--radius-tag); cursor: grab; touch-action: pan-y; user-select: none; -webkit-tap-highlight-color: transparent; mask: linear-gradient(90deg, transparent, black 25% 75%, transparent); }
+.ds-slider-ruler[data-held], .ds-slider-ruler:active { cursor: grabbing; }
+.ds-slider-ruler:focus-visible { mask: none; outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+.ds-slider-strip { --ds-way: -1; position: absolute; inset-block: 0; inset-inline-start: 50%; transform: translateX(calc(var(--ds-at) * var(--ds-gap) * var(--ds-way))); }
+.ds-slider-strip:dir(rtl) { --ds-way: 1; }
+.ds-slider-strip > i { position: absolute; top: var(--space-related); inset-inline-start: calc(var(--ds-n) * var(--ds-gap)); width: 1px; height: var(--space-group); background-color: var(--color-data-rest); }
+.ds-slider-strip > [data-size='half'] { height: calc(var(--space-group) * 1.5); }
+.ds-slider-strip > [data-size='tall'] { height: calc(var(--space-group) * 2); background-color: var(--color-ink); }
+.ds-slider-strip b { position: absolute; top: calc(100% + var(--space-tight)); left: 0; translate: -50%; color: var(--color-ink-muted); font: var(--text-caption); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Where none is, on a scale that goes both ways. */
+.ds-slider-strip u { position: absolute; bottom: calc(100% + var(--space-pair)); left: calc(var(--space-pair) * -1); width: calc(2 * var(--space-pair)); height: calc(2 * var(--space-pair)); border-radius: 50%; background-color: var(--color-ink); }
+.ds-slider-needle { position: absolute; top: 0; left: 50%; width: calc(1.5 * var(--space-pair)); height: calc(var(--size-control-md)); margin-inline-start: calc(-0.75 * var(--space-pair)); border-radius: var(--space-pair); background-color: var(--color-data1); box-shadow: 0 0 0 var(--border-focus) var(--color-surface); pointer-events: none; }
+/* The whole range in a frame, which can be picked up. */
+.ds-slider-window { position: relative; height: var(--size-control-lg); margin: var(--space-related) calc(var(--space-tight) + var(--space-pair)); border-radius: var(--radius-button); background-color: var(--color-sunken); cursor: pointer; touch-action: pan-y; user-select: none; -webkit-tap-highlight-color: transparent; }
+.ds-slider-window[data-spread] { height: calc(3 * var(--size-control-lg)); padding-block-start: var(--space-related); margin-block-start: var(--space-group); background: none; }
+.ds-slider-window > .ds-slider-spread { position: static; height: 100%; margin: 0; }
+.ds-slider-frame { position: absolute; inset-block: 0; inset-inline: var(--ds-low) calc(100% - var(--ds-high)); border: var(--border-focus) solid var(--color-action); border-radius: var(--radius-button); transition: inset-inline var(--motion-move-fast); }
+.ds-slider-window[data-held] > .ds-slider-frame { transition: none; }
+.ds-slider-middle { position: absolute; inset: 0; border-radius: var(--radius-tag); background-color: transparent; cursor: grab; transition: background-color var(--motion-effect-fast); }
+@media (hover: hover) { .ds-slider-middle:hover { background-color: color-mix(in srgb, var(--color-data1) 7%, transparent); } }
+.ds-slider-window[data-held='1'] .ds-slider-middle { background-color: color-mix(in srgb, var(--color-data1) 14%, transparent); cursor: grabbing; }
+.ds-slider-grip { position: absolute; z-index: 1; inset-block-start: calc(50% - var(--size-control-sm) / 2); inset-inline-start: calc(-1 * var(--space-tight) - var(--border-focus) / 2); display: grid; place-items: center; width: var(--space-group); height: var(--size-control-sm); border-radius: var(--radius-button); background-color: var(--color-action); cursor: ew-resize; transition: transform var(--motion-touch); }
+.ds-slider-grip:last-child { inset-inline-start: auto; inset-inline-end: calc(-1 * var(--space-tight) - var(--border-focus) / 2); }
+/* The line on it, and room around it for a thumb. */
+.ds-slider-grip::before { content: ''; width: var(--space-pair); height: var(--space-group); border-radius: var(--space-pair); background-color: var(--color-on-action); }
+.ds-slider-grip::after { content: ''; position: absolute; inset: calc(-1 * var(--space-section)) calc(-1 * var(--space-related)); }
+.ds-slider-window:not([data-spread]) .ds-slider-grip::after { inset-block: calc(-1 * var(--space-related)); }
+.ds-slider-grip:active, .ds-slider-window[data-held='0'] .ds-slider-grip:first-child, .ds-slider-window[data-held='2'] .ds-slider-grip:last-child { transform: scale(1.15); }
+:is(.ds-slider-grip, .ds-slider-middle):focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }
+.ds-slider[data-off] :is(.ds-slider-ruler, .ds-slider-window, .ds-slider-middle, .ds-slider-grip) { cursor: not-allowed; }
+.ds-slider[data-off] :is(.ds-slider-figure, .ds-slider-strip) { color: var(--color-ink-muted); }
+.ds-slider[data-off] :is(.ds-slider-needle, .ds-slider-grip, .ds-slider-strip > [data-size='tall']) { background-color: var(--color-ink-muted); }
+.ds-slider[data-off] .ds-slider-frame { border-color: var(--color-ink-muted); }
+@media (forced-colors: active) { .ds-slider-spread > i { background-color: GrayText; } .ds-slider-spread > i[data-on] { background-color: Highlight; } .ds-slider-fill { background-color: Highlight; } .ds-slider-bar { outline: var(--border-control) solid CanvasText; } .ds-slider-needle { background-color: Highlight; } .ds-slider-strip > i { background-color: CanvasText; } }

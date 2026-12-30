@@ -1,0 +1,23 @@
+.ds-reactions { display: inline-flex; min-width: 0; }
+.ds-reactions-row { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-tight); min-width: 0; }
+.ds-reaction { position: relative; display: inline-flex; align-items: center; gap: var(--space-tight); height: 1.75rem; padding: 0 var(--space-related); color: var(--color-ink-muted); background: none; border: var(--border-control) solid var(--color-control-line); border-radius: 0.875rem; font: var(--text-caption); font-variant-numeric: tabular-nums; white-space: nowrap; transition: border-color var(--motion-effect-fast), background-color var(--motion-effect-fast), color var(--motion-effect-fast), transform var(--motion-touch); }
+button.ds-reaction { cursor: pointer; }
+.ds-reaction[aria-pressed='true'] { border-color: var(--color-ink); color: var(--color-ink); font: var(--text-micro); font-variant-numeric: tabular-nums; }
+.ds-reaction-face { font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; font-size: 0.875rem; line-height: 1; }
+@media (hover: hover) { button.ds-reaction:hover { background-color: var(--color-sunken); } }
+.ds-reaction:active { transform: scale(var(--motion-press-scale)); }
+.ds-reaction:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }
+.ds-reaction-who { position: absolute; z-index: 2; bottom: calc(100% + var(--space-tight)); inset-inline-start: 0; max-width: 15rem; padding: var(--space-pair) var(--space-related); overflow: hidden; text-overflow: ellipsis; color: var(--color-canvas); background-color: var(--color-ink); border-radius: var(--radius-button); font: var(--text-caption); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity var(--motion-effect-fast), visibility var(--motion-effect-fast); }
+@media (hover: hover) { .ds-reaction:hover > .ds-reaction-who { opacity: 1; visibility: visible; } }
+.ds-reaction:focus-visible > .ds-reaction-who { opacity: 1; visibility: visible; }
+.ds-reactions-add { color: var(--color-ink-muted); }
+.ds-reactions-add[aria-expanded='true'] { background-color: var(--color-sunken); color: var(--color-ink); }
+.ds-reaction-near { border-radius: 1.375rem; max-width: none; overflow: visible; }
+.ds-reaction-six { display: flex; padding: var(--space-pair); }
+.ds-reaction-six > button { display: grid; place-items: center; width: var(--size-control-md); height: var(--size-control-md); padding: 0; border: 0; background: none; color: var(--color-ink); cursor: pointer; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; font-size: 1.25rem; line-height: 1; border-radius: 50%; transition: scale var(--motion-touch), background-color var(--motion-effect-fast); }
+.ds-reaction-six > button > .ds-icon { color: var(--color-ink-muted); }
+@media (hover: hover) { .ds-reaction-six > button:hover { background-color: var(--color-sunken); scale: 1.15; } }
+.ds-reaction-six > button:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); background-color: var(--color-sunken); }
+.ds-reaction-all { padding: var(--space-group); }
+@media (pointer: coarse) { .ds-reaction-six > button { width: 2.75rem; height: 2.75rem; } }
+@media (prefers-reduced-motion: reduce) { .ds-reaction-six > button:hover { scale: none; } }

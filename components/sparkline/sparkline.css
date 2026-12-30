@@ -1,0 +1,7 @@
+/* As tall as a line of the text beside it, and four times as wide. */
+.ds-spark { display: inline-block; flex: none; width: 5em; height: 1.25em; vertical-align: -0.25em; overflow: visible; direction: ltr; font-size: max(1em, 0.875rem); }
+.ds-spark path { fill: none; stroke: var(--color-ink-muted); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.ds-spark circle { fill: var(--color-data1); stroke: var(--color-surface); stroke-width: 1.5; transition: transform var(--motion-move-fast); }
+.ds-spark rect { fill: var(--color-data-rest); transition: fill var(--motion-effect-fast); }
+.ds-spark rect[data-on] { fill: var(--color-data1); }
+@media (forced-colors: active) { .ds-spark path { stroke: CanvasText; } .ds-spark :is(circle, rect[data-on]) { fill: Highlight; } }

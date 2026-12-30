@@ -1,0 +1,13 @@
+.ds-icon { display: block; flex: none; }
+/* These tokens are in rem, so icons grow with the text beside them. */
+.ds-icon[data-size='sm'] { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.ds-icon[data-size='md'] { width: var(--size-icon-md); height: var(--size-icon-md); }
+.ds-icon[data-size='lg'] { width: var(--size-icon-lg); height: var(--size-icon-lg); }
+.ds-icon[data-tone='default'] { color: var(--color-ink); }
+.ds-icon[data-tone='muted'] { color: var(--color-ink-muted); }
+.ds-icon[data-tone='positive'] { color: var(--color-positive); }
+.ds-icon[data-tone='negative'] { color: var(--color-negative); }
+.ds-icon[data-tone='caution'] { color: var(--color-caution); }
+.ds-icon[data-tone='onAction'] { color: var(--color-on-action); }
+/* While it turns into another, only the copies that move are seen. */
+.ds-icon[data-turning] > :not([data-turn]) { visibility: hidden; }

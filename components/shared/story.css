@@ -1,0 +1,13 @@
+.ds-scene { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-group); container-type: inline-size; width: 100%; padding: var(--space-inset); border: var(--border-card) solid var(--color-line); border-radius: var(--radius-card); background-color: var(--color-surface); color: var(--color-ink); }
+.ds-scene-head { display: flex; align-items: center; gap: var(--space-group); min-height: var(--size-control-sm); }
+.ds-scene-name { flex: 1; min-width: 0; font: var(--text-strong); letter-spacing: var(--text-strong-tracking); text-transform: var(--text-strong-case); }
+/* As wide for Play as for Pause. */
+.ds-scene-play { flex: none; width: 6rem; }
+.ds-scene-said { display: grid; font: var(--text-small); letter-spacing: var(--text-small-tracking); color: var(--color-ink-muted); }
+.ds-scene-said > p { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity var(--motion-effect-fast), visibility var(--motion-effect-fast); }
+.ds-scene-said > p[data-on] { opacity: 1; visibility: visible; }
+.ds-scene-said[data-moved] > p[data-on] { animation: ds-scene-in var(--motion-effect-slow); }
+.ds-scene-said b { font-weight: inherit; color: var(--color-ink); }
+/* The old words have gone before the new ones come. */
+@keyframes ds-scene-in { from, 45% { opacity: 0; } }
+@media (max-width: 599px) { .ds-scene { padding: var(--space-group); } }

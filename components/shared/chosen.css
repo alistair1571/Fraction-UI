@@ -1,0 +1,2 @@
+.ds-chosen { display: inline-flex; gap: 0.3em; font: var(--text-strong); letter-spacing: var(--text-strong-tracking); text-transform: var(--text-strong-case); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ds-chosen-acts { display: flex; flex-wrap: wrap; gap: var(--space-tight); }

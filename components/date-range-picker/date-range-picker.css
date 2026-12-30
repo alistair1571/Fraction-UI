@@ -1,0 +1,19 @@
+/* The box comes from Input, so the two line up in a form. */
+.ds-range { min-width: 0; }
+.ds-range-box { position: relative; --ds-corner: var(--radius-button); padding-inline-start: var(--space-related); }
+.ds-range-half { display: flex; align-items: center; flex: 1; min-width: 0; padding: var(--space-pair) var(--space-tight); }
+.ds-range-half + .ds-range-half::before { content: '–'; flex: none; margin-inline-end: var(--space-related); color: var(--color-ink-muted); }
+.ds-range-box > .ds-icon-button { flex: none; }
+.ds-range-panel { min-width: 0; }
+.ds-range-in { display: flex; gap: var(--space-group); padding: var(--space-group); overflow: auto; }
+.ds-range-picks { position: relative; --ds-corner: var(--radius-button); display: grid; align-content: start; flex: none; gap: var(--space-pair); padding-inline-end: var(--space-group); border-inline-end: var(--border-divider) solid var(--color-line); }
+.ds-range-pick { padding: var(--space-related); border: 0; background: none; color: var(--color-ink-muted); cursor: pointer; text-align: start; white-space: nowrap; border-radius: var(--radius-button); font: var(--text-strong); letter-spacing: var(--text-strong-tracking); transition: color var(--motion-effect-fast); }
+.ds-range-pick[aria-pressed='true'] { color: var(--color-ink); }
+@media (hover: hover) { .ds-range-pick:hover { color: var(--color-ink); } }
+.ds-range-pick:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+.ds-range-foot { display: none; }
+@media (max-width: 599.98px) {
+  .ds-range-in { flex-direction: column; gap: var(--space-group); padding-block: var(--space-inset) var(--space-related); }
+  .ds-range-picks { grid-auto-flow: column; justify-content: start; overflow-x: auto; padding: 0; border: 0; }
+  .ds-range-foot { display: block; padding: var(--space-related) var(--space-group) var(--space-group); }
+}

@@ -1,0 +1,5 @@
+.ds-shown { position: relative; display: inline-grid; min-width: 0; max-width: 100%; vertical-align: top; }
+.ds-shown-words { grid-area: 1 / 1; min-width: 0; overflow-wrap: anywhere; }
+.ds-shown-words[data-new] { animation: ds-roll-up var(--motion-move-fast); }
+.ds-shown-words[data-leaving] { animation: ds-shown-out var(--motion-effect-fast) forwards; }
+@keyframes ds-shown-out { to { opacity: 0; transform: translateY(-70%); } }

@@ -1,0 +1,21 @@
+.ds-donut { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-inset); }
+.ds-donut-ring { position: relative; flex: 0 1 11.25rem; min-width: 8.75rem; border-radius: 50%; }
+.ds-donut-ring:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }
+.ds-donut-ring > svg { display: block; width: 100%; overflow: visible; }
+.ds-donut-ring path { fill: none; stroke: var(--ds-hue); stroke-width: 14; transition: stroke-width var(--motion-move-fast), opacity var(--motion-effect-fast); }
+.ds-donut-ring path[data-on] { stroke-width: 20; }
+.ds-donut-ring path[data-dim] { opacity: 0.3; }
+.ds-donut-middle { position: absolute; inset: 14%; display: grid; align-content: center; justify-items: center; gap: var(--space-pair); text-align: center; pointer-events: none; }
+.ds-donut-figure { font: var(--text-figure); letter-spacing: var(--text-figure-tracking); text-transform: var(--text-figure-case); font-variant-numeric: tabular-nums; }
+.ds-donut-of { color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-transform: var(--text-caption-case); text-wrap: balance; }
+.ds-donut-key { flex: 1 1 11rem; min-width: 0; list-style: none; padding: 0; }
+.ds-donut-one { display: flex; align-items: center; gap: var(--space-related); width: 100%; min-height: calc(var(--space-related) * 4); padding: 0; border: 0; border-radius: var(--radius-button); background: none; color: var(--color-ink); font: var(--text-strong); letter-spacing: var(--text-strong-tracking); text-transform: var(--text-strong-case); text-align: start; transition: color var(--motion-effect-fast); }
+.ds-donut-one > span { flex: 1; min-width: 0; font-weight: var(--weight-light); overflow-wrap: anywhere; }
+.ds-donut-one > b { font-weight: inherit; font-variant-numeric: tabular-nums; }
+.ds-donut-one > small { min-width: 2.75em; color: var(--color-ink-muted); font: var(--text-caption); font-variant-numeric: tabular-nums; text-align: end; }
+.ds-donut-one[data-dim] { color: var(--color-ink-muted); }
+.ds-donut-one[data-dim] > .ds-chart-mark { opacity: 0.35; }
+button.ds-donut-one { cursor: pointer; }
+button.ds-donut-one[aria-disabled] { cursor: default; }
+@media (hover: hover) { button.ds-donut-one:not([aria-disabled]):hover > span { text-decoration: underline; text-underline-offset: 0.2em; } }
+button.ds-donut-one:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }

@@ -1,0 +1,22 @@
+.ds-switch {
+  appearance: none; flex: none; display: inline-flex; align-items: center; cursor: pointer; --ds-knob: var(--size-icon-md); width: calc(2 * var(--ds-knob) + 2 * var(--space-pair)); height: calc(var(--ds-knob) + 2 * var(--space-pair));
+  padding-inline: calc(var(--space-pair) - var(--border-control)); border: var(--border-control) solid transparent; border-radius: var(--size-icon-lg); background-color: color-mix(in srgb, var(--color-ink-muted) 80%, var(--color-surface));
+  transition: background-color var(--motion-effect-fast), border-color var(--motion-effect-fast);
+}
+.ds-switch::before {
+  content: ''; flex: none; width: var(--ds-knob); height: var(--ds-knob); border-radius: 50%; background-color: var(--color-surface); box-shadow: var(--shadow-control);
+  transition: transform var(--motion-touch), width var(--motion-move-fast), background-color var(--motion-effect-fast);
+}
+.ds-switch:checked { background-color: var(--color-action); border-color: var(--color-action); }
+.ds-switch:checked::before { background-color: var(--color-on-action); transform: translateX(var(--ds-knob)); }
+.ds-switch:checked:dir(rtl)::before { transform: translateX(calc(-1 * var(--ds-knob))); }
+@media (pointer: coarse) { .ds-switch { --ds-knob: calc(var(--size-icon-md) * 1.25); position: relative; } .ds-switch::after { content: ''; position: absolute; inset: -0.75rem -0.25rem; } }
+/* Under a finger the knob stretches towards where it will go. */
+.ds-switch:not(:disabled, [aria-busy='true']):active::before { width: calc(var(--ds-knob) * 1.25); }
+.ds-switch:not(:disabled, [aria-busy='true']):active:checked::before { transform: translateX(calc(var(--ds-knob) * 0.75)); }
+@media (hover: hover) { .ds-switch:not(:checked, :disabled):hover { background-color: var(--color-ink-muted); } }
+.ds-switch:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }
+.ds-switch[aria-busy='true'] { cursor: progress; }
+.ds-switch:disabled { cursor: not-allowed; background-color: var(--color-sunken); border-color: var(--color-control-line); }
+.ds-switch:disabled::before { background-color: var(--color-ink-muted); }
+@media (forced-colors: active) { .ds-switch::before { background-color: ButtonText; } .ds-switch:checked::before { background-color: Highlight; } }

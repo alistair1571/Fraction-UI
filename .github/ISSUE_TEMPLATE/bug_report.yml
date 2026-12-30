@@ -1,0 +1,36 @@
+name: Something is wrong
+description: A component, a command or a page does not do what it says.
+labels: [bug]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Which component, command or page?
+      placeholder: Data Table
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+      description: A picture helps if it is something you can see.
+    validations: { required: true }
+  - type: textarea
+    id: repeat
+    attributes:
+      label: How can we see it too?
+      description: The smallest code that shows it, or the command and what it printed.
+      render: tsx
+    validations: { required: true }
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where?
+      multiple: true
+      options: [Web, iOS, Android, Command line or MCP server, fractionui.com]
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Fraction, React, and your browser or phone.
+      placeholder: Fraction 0.1.0, React 19.3, Safari 27

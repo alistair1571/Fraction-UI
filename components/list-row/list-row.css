@@ -1,0 +1,43 @@
+.ds-list { list-style: none; padding: 0; min-width: 0; }
+.ds-list[data-dividers] > .ds-list-item + .ds-list-item { border-top: var(--border-divider) solid var(--color-line); }
+.ds-row {
+  display: flex; align-items: center; gap: var(--space-group); width: 100%; min-height: var(--size-row); padding: var(--space-related) var(--space-inset);
+  border: 0; background-color: transparent; color: var(--color-ink); font: inherit; text-align: start; text-decoration: none; transition: background-color var(--motion-effect-fast);
+}
+:is(a, button).ds-row { cursor: pointer; }
+/* In a narrow row, measured against the text size, the value goes under the title. */
+.ds-row-body { container-type: inline-size; display: flex; flex: 1; align-items: center; justify-content: space-between; gap: var(--space-pair) var(--space-group); min-width: 0; }
+/* A control that leaves no room for the words goes under them. */
+.ds-row-body:has(> .ds-row-main) { flex-wrap: wrap; }
+.ds-row-body > .ds-row-main { flex-basis: min(6.5rem, 100%); }
+.ds-row-pair { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: var(--space-pair) var(--space-group); min-width: 0; }
+.ds-row-main { display: grid; flex: 1; gap: var(--space-pair); min-width: 0; overflow-wrap: anywhere; }
+.ds-row-end { display: grid; flex: 0 1 auto; gap: var(--space-pair); min-width: 0; max-width: 60%; overflow-wrap: anywhere; text-align: end; }
+@container (max-width: 16em) { .ds-row-pair { flex-direction: column; align-items: stretch; } .ds-row-end { max-width: none; text-align: start; } }
+.ds-row-title, .ds-row-value { font: var(--text-strong); letter-spacing: var(--text-strong-tracking); text-transform: var(--text-strong-case); }
+.ds-row-value { font-variant-numeric: tabular-nums; }
+.ds-row-detail { font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-transform: var(--text-caption-case); color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
+.ds-row-detail[data-tone='positive'] { color: var(--color-positive); }
+.ds-row-detail[data-tone='negative'] { color: var(--color-negative); }
+.ds-row-detail[data-tone='caution'] { color: var(--color-caution); }
+.ds-row > .ds-icon { color: var(--color-ink-muted); transition: transform var(--motion-move-fast), color var(--motion-effect-fast); }
+@media (hover: hover) { a.ds-row:hover > .ds-icon:last-child { color: var(--color-ink); transform: translateX(var(--space-pair)); } a.ds-row:hover:dir(rtl) > .ds-icon:last-child { transform: translateX(calc(-1 * var(--space-pair))); } }
+@media (hover: hover) { :is(a, button).ds-row:not([data-off]):hover { background-color: color-mix(in srgb, var(--color-sunken) 60%, transparent); } }
+:is(a, button).ds-row:not([data-off]):active { background-color: var(--color-sunken); }
+.ds-row:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+.ds-row[data-off] { color: var(--color-ink-muted); cursor: not-allowed; }
+/* Actions behind a row, and the menu that holds the same ones. */
+.ds-swipe { position: relative; overflow-x: clip; }
+.ds-swipe-face { position: relative; touch-action: pan-y; }
+.ds-swipe[data-moving] > .ds-swipe-face, .ds-swipe[data-open] > .ds-swipe-face { background-color: var(--color-surface); user-select: none; }
+.ds-swipe-behind { --ds-one: 4.75rem; position: absolute; inset-block: 0; inset-inline-end: 0; display: flex; width: 0; overflow: hidden; }
+.ds-swipe-behind > button { display: grid; flex: 1 1 0; place-items: center; place-content: center; gap: var(--space-pair); min-width: 0; padding: 0; overflow: hidden; border: 0; border-radius: 0; background-color: var(--color-sunken); color: var(--color-ink); font: var(--text-micro); letter-spacing: var(--text-micro-tracking); text-transform: var(--text-micro-case); transition: flex-grow var(--motion-move), background-color var(--motion-effect-fast); }
+.ds-swipe-behind > button[data-tone] { background-color: var(--color-negative); color: var(--color-canvas); }
+/* Far enough: the first one fills the space. */
+.ds-swipe[data-all] > .ds-swipe-behind > button:not(:first-child) { flex-grow: 0; }
+.ds-swipe[data-all] > .ds-swipe-behind > button:first-child { background-color: var(--color-line); }
+.ds-swipe-more { position: absolute; inset-block: 0; inset-inline-end: var(--space-related); display: flex; align-items: center; opacity: 0; transition: opacity var(--motion-effect-fast); }
+.ds-swipe-more:is(:focus-within, :has([data-open])) { opacity: 1; }
+@media (hover: hover) { .ds-swipe .ds-row { padding-inline-end: calc(var(--space-inset) + var(--size-control-sm)); } .ds-swipe:hover .ds-swipe-more { opacity: 1; } }
+/* Under a finger it is the swipe. A screen reader still finds the menu. */
+@media (hover: none) { .ds-swipe-more:not(:focus-within, :has([data-open])) { pointer-events: none; } }

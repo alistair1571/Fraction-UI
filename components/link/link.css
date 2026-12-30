@@ -1,0 +1,11 @@
+.ds-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; border-radius: var(--radius-tag); transition: opacity var(--motion-effect-fast); }
+.ds-link[data-tone='default'] { color: var(--color-ink); }
+.ds-link[data-tone='muted'] { color: var(--color-ink-muted); }
+.ds-link[data-standalone] { display: inline-flex; align-items: center; width: fit-content; min-height: 1.75rem; font: var(--text-strong); letter-spacing: var(--text-strong-tracking); text-transform: var(--text-strong-case); }
+@media (pointer: coarse) { .ds-link[data-standalone] { min-height: 2.75rem; } }
+.ds-link .ds-icon { display: inline-block; vertical-align: -0.1em; margin-inline-start: var(--space-pair); }
+/* Words that change sit in a box of their own, which a line under them does not reach by itself. */
+.ds-link :is(.ds-shown, .ds-shown-words) { text-decoration: inherit; }
+@media (hover: hover) { .ds-link:hover { text-decoration-thickness: 2px; } }
+.ds-link:active { opacity: 0.7; }
+.ds-link:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }

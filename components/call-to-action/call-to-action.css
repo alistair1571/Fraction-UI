@@ -1,0 +1,19 @@
+.ds-ask { container-type: inline-size; position: relative; width: 100%; }
+.ds-ask-in { position: relative; display: grid; align-items: center; gap: calc(2 * var(--space-inset)); }
+.ds-ask-next { margin: 0; padding: 0; list-style: none; counter-reset: ds-ask; color: var(--color-ink); font: var(--text-small); letter-spacing: var(--text-small-tracking); }
+.ds-ask-next > li { counter-increment: ds-ask; display: flex; align-items: center; gap: var(--space-group); padding-block: var(--space-group); }
+.ds-ask-next > li + li { border-top: var(--border-divider) solid var(--color-line); }
+.ds-ask-next > li::before { content: counter(ds-ask); display: grid; place-items: center; flex: none; width: var(--size-icon-lg); height: var(--size-icon-lg); border-radius: 50%; background-color: var(--color-sunken); font: var(--text-micro); }
+.ds-ask[data-panel] { overflow: clip; border: var(--border-card) solid var(--color-line); border-radius: var(--radius-tray); background-color: var(--color-canvas); }
+.ds-ask[data-panel] > .ds-ask-in { padding: calc(1.5 * var(--space-section)) var(--space-inset); }
+.ds-ask[data-panel] > .ds-ask-in:not([data-next]) > .ds-say { justify-items: center; text-align: center; }
+.ds-ask[data-panel] > .ds-ask-in:not([data-next]) .ds-say-do { justify-content: center; }
+.ds-ask[data-panel] .ds-say-title { max-width: 18ch; }
+.ds-ask[data-panel] :is(.ds-say-text, .ds-say-terms) { color: var(--color-ink); }
+.ds-ask[data-panel] .ds-ask-next > li::before { background-color: var(--color-surface); }
+/* It is larger than the panel, so its edge is never seen. */
+.ds-ask-light { position: absolute; inset: -12%; background: var(--backdrop); pointer-events: none; transform: translate(calc(var(--ds-x, 0) * 6%), calc(var(--ds-y, 0) * 12%)); transition: transform var(--motion-move-slow); }
+@container (min-width: 56rem) {
+  .ds-ask-in[data-next] { grid-template-columns: 1.2fr 1fr; gap: calc(var(--space-section) + var(--space-inset)); }
+  .ds-ask[data-panel] > .ds-ask-in[data-next] { padding-inline: var(--space-section); }
+}

@@ -1,0 +1,4 @@
+.ds-near { position: fixed; inset: auto; width: auto; height: auto; max-width: min(20rem, calc(100vw - 2 * var(--space-related))); max-height: 18rem; padding: 0; overflow: auto; overscroll-behavior: contain; color: var(--color-ink); text-align: start; white-space: normal; background-color: var(--color-surface); border: var(--border-card) solid var(--color-line); border-radius: var(--radius-card); box-shadow: var(--shadow-overlay); animation: ds-open var(--motion-enter-small); transition: left var(--motion-move-fast), top var(--motion-move-fast); }
+.ds-near[data-side='top'] { --ds-cut: 100% -3rem 0; box-shadow: var(--shadow-overlay); }
+.ds-near[data-leaving] { pointer-events: none; animation: ds-close var(--motion-leave-small) forwards; }
+@media (prefers-reduced-motion: reduce) { .ds-near { transition: none; } }

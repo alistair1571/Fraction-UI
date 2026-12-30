@@ -1,0 +1,10 @@
+.ds-glide {
+  position: absolute; z-index: 0; left: 0; top: 0; pointer-events: none; opacity: 0; border-radius: var(--ds-corner, 0);
+  transition: transform var(--motion-move-fast), width var(--motion-move-fast), height var(--motion-move-fast), opacity var(--motion-effect-fast);
+}
+.ds-glide[data-here] { opacity: 1; }
+.ds-glide[data-look='fill'] { background-color: var(--color-sunken); }
+.ds-glide[data-look='chosen'] { background-color: var(--color-action); }
+.ds-glide[data-look='ring'] { box-shadow: inset 0 0 0 var(--border-focus) var(--color-action); }
+/* What it passes behind stays readable. */
+.ds-glide ~ :not(.ds-glide) { position: relative; z-index: 1; }

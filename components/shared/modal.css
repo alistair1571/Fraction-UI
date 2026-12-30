@@ -1,0 +1,13 @@
+/* The dialog element covers the window and is its own veil. The panel sits inside it and moves by itself, so a sheet never fades on its way. Clipped and not only hidden, or focus on a field would scroll the panel in before it has slid. */
+.ds-modal { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; padding: 0 0 var(--ds-keyboard, 0rem); border: 0; overflow: clip; outline: 0; color: var(--color-ink); text-align: start; white-space: normal; background-color: color-mix(in srgb, var(--color-canvas) 70%, transparent); animation: ds-veil-in var(--motion-effect); }
+.ds-modal[open] { display: grid; }
+.ds-modal::backdrop { display: none; }
+.ds-modal[data-side='center'] { place-items: center; padding: var(--space-inset) var(--space-inset) calc(var(--space-inset) + var(--ds-keyboard, 0rem)); }
+.ds-modal[data-side='edge'] { place-items: end stretch; }
+.ds-modal[data-leaving] { animation: ds-veil-out var(--motion-leave) forwards; }
+@media (min-width: 600px) { .ds-modal[data-side='edge'] { place-items: stretch end; } .ds-modal[data-over] { background-color: transparent; } }
+/* The page behind does not scroll, and does not jump when its scrollbar goes. */
+html:has(dialog.ds-modal[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.ds-modal[data-side='top'] { place-items: start center; padding: 12vh var(--space-inset) calc(var(--space-inset) + var(--ds-keyboard, 0rem)); }
+.ds-modal[data-side='start'] { place-items: stretch start; }
+@media (max-width: 599.98px) { .ds-modal[data-side='top'] { place-items: stretch; padding: 0 0 var(--ds-keyboard, 0rem); } }

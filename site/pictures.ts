@@ -1,0 +1,3 @@
+// Drawn here so the page needs no network: a landscape for a chosen picture, and a mark for a logo.
+export const picture = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" fill="#cfdbe0"/><circle cx="56" cy="24" r="9" fill="#f3ead0"/><path d="M0 58 24 34l18 18 14-12 24 22v18H0z" fill="#6b8f9e"/><path d="M0 68 30 52l50 20v8H0z" fill="#3d5a66"/></svg>')}`;
+export const logo = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" fill="#fff"/><path d="M16 56V24h28a12 12 0 0 1 0 24H26" fill="none" stroke="#2a2a2e" stroke-width="7"/></svg>')}`;

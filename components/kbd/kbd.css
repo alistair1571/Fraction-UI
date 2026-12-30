@@ -1,0 +1,3 @@
+.ds-kbd { position: relative; display: inline-flex; flex: none; gap: var(--space-related); vertical-align: middle; white-space: nowrap; }
+.ds-kbd-turn { display: inline-flex; gap: var(--space-pair); }
+.ds-kbd-key { min-width: 1.375rem; padding: var(--space-pair) var(--space-tight); text-align: center; color: var(--color-ink-muted); background-color: var(--color-surface); border: var(--border-card) solid var(--color-line); border-radius: var(--radius-tag); font: var(--text-micro); letter-spacing: var(--text-micro-tracking); }

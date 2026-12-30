@@ -1,0 +1,56 @@
+.ds-chart { display: grid; align-content: start; gap: var(--space-group); min-width: 0; color: var(--color-ink); }
+.ds-chart-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-group); min-height: var(--size-control-sm); }
+.ds-chart-name { flex: 1; min-width: 0; font: var(--text-strong); letter-spacing: var(--text-strong-tracking); text-transform: var(--text-strong-case); }
+.ds-chart-head:has(> .ds-chart-control) { flex-wrap: wrap; }
+.ds-chart-head:has(> .ds-chart-control) > .ds-chart-name { flex: 1 0 min-content; }
+@media (max-width: 599.98px) { .ds-chart-control { order: 1; flex: 1 0 100%; min-width: 0; } }
+.ds-chart-body { position: relative; display: grid; gap: var(--space-group); min-width: 0; transition: opacity var(--motion-effect); }
+.ds-chart-body[data-muted] { opacity: 0.4; }
+.ds-chart-none { position: relative; }
+.ds-chart-none > .ds-chart-plot { position: absolute; inset: 0; }
+.ds-chart-none > .ds-chart-empty { position: relative; }
+/* Not on opening the page. Only when the drawing and the table change places. */
+.ds-chart-body[data-swapped] { animation: ds-fade var(--motion-effect); }
+.ds-chart-empty { display: grid; place-items: center; padding: var(--space-group); color: var(--color-ink-muted); font: var(--text-small); letter-spacing: var(--text-small-tracking); text-transform: var(--text-small-case); text-align: center; text-wrap: balance; }
+.ds-chart-wait :is(.ds-skeleton, .ds-skeleton-item, .ds-skeleton-blocks, .ds-skeleton-line) { height: 100%; }
+.ds-chart-wait .ds-skeleton-line::before { height: 100%; }
+/* Time runs from left to right in every language here, as the arrow keys do. */
+.ds-chart-plot { position: relative; min-width: 0; direction: ltr; touch-action: pan-y; border-radius: var(--radius-tag); font: var(--text-caption); }
+.ds-chart-plot:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--space-tight); }
+.ds-chart-plot > svg { display: block; width: 100%; overflow: visible; }
+.ds-chart-plot text { fill: var(--color-ink-muted); font: var(--text-caption); font-variant-numeric: tabular-nums; }
+.ds-chart-plot text[data-strong] { fill: var(--color-ink); }
+.ds-chart-grid { stroke: var(--color-line); stroke-width: var(--border-divider); shape-rendering: crispEdges; }
+.ds-chart-target { stroke: var(--color-ink-muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.ds-chart [data-hue='0'] { --ds-hue: var(--color-data-rest); }
+.ds-chart [data-hue='1'] { --ds-hue: var(--color-data1); }
+.ds-chart [data-hue='2'] { --ds-hue: var(--color-data2); }
+.ds-chart [data-hue='3'] { --ds-hue: var(--color-data3); }
+.ds-chart [data-hue='4'] { --ds-hue: var(--color-data4); }
+.ds-chart [data-hue='5'] { --ds-hue: var(--color-data5); }
+.ds-chart-key { display: flex; flex-wrap: wrap; gap: var(--space-pair) var(--space-group); list-style: none; padding: 0; }
+.ds-chart-key-one { display: inline-flex; align-items: center; gap: var(--space-tight); min-height: calc(var(--space-group) * 2); padding: 0; border: 0; background: none; color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-transform: var(--text-caption-case); font-variant-numeric: tabular-nums; transition: color var(--motion-effect-fast); }
+.ds-chart-key-one > b { color: var(--color-ink); font: var(--text-micro); transition: color var(--motion-effect-fast); }
+button.ds-chart-key-one { cursor: pointer; border-radius: var(--radius-tag); }
+@media (hover: hover) { button.ds-chart-key-one:hover { color: var(--color-ink); } }
+button.ds-chart-key-one:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }
+/* Only the mark fades. The words go muted, so they can still be read. */
+.ds-chart-key-one[aria-pressed='false'] { text-decoration: line-through; }
+.ds-chart-key-one[data-dim] > b { color: inherit; }
+.ds-chart-key-one:is([aria-pressed='false'], [data-dim]) > .ds-chart-mark { opacity: 0.35; }
+.ds-chart-mark { flex: none; width: var(--space-related); height: var(--space-related); border-radius: var(--space-pair); background-color: var(--ds-hue); transition: opacity var(--motion-effect-fast); }
+.ds-chart-mark[data-as='line'] { width: var(--space-group); height: var(--space-pair); }
+.ds-chart-mark[data-dash] { width: var(--space-inset); height: 0; border-top: var(--border-focus) dashed var(--ds-hue); border-radius: 0; background: none; }
+.ds-chart-tip { position: absolute; z-index: 3; left: 0; top: 0; display: grid; gap: var(--space-pair); width: max-content; max-width: 100%; padding: var(--space-related) var(--space-group); border: var(--border-divider) solid var(--color-line); border-radius: var(--radius-button); background-color: var(--color-surface); box-shadow: var(--shadow-overlay); color: var(--color-ink-muted); opacity: 0; pointer-events: none; transition: transform var(--motion-move-fast), opacity var(--motion-effect-fast); }
+.ds-chart-tip[data-on] { opacity: 1; }
+.ds-chart-tip > span { display: flex; align-items: center; gap: var(--space-tight); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-transform: var(--text-caption-case); }
+.ds-chart-tip b { color: var(--color-ink); font: var(--text-strong); font-variant-numeric: tabular-nums; }
+.ds-chart-table { overflow: auto; border-radius: var(--radius-tag); }
+.ds-chart-table:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }
+.ds-chart-table > table { width: 100%; border-collapse: collapse; font: var(--text-small); font-variant-numeric: tabular-nums; }
+.ds-chart-table :is(th, td) { padding: var(--space-tight) 0; text-align: end; font-weight: inherit; }
+.ds-chart-table :is(th, td):first-child { text-align: start; }
+.ds-chart-table :is(th, td) + :is(th, td) { padding-inline-start: var(--space-group); }
+.ds-chart-table thead th { position: sticky; top: 0; background-color: var(--color-surface); color: var(--color-ink-muted); font: var(--text-caption); }
+.ds-chart-table tbody > tr > * { border-top: var(--border-divider) solid var(--color-line); }
+@media (forced-colors: active) { .ds-chart [data-hue] { forced-color-adjust: none; } .ds-chart-tip { border-color: CanvasText; } }

@@ -1,0 +1,7 @@
+.ds-copy { position: relative; display: inline-flex; flex: none; align-items: center; gap: var(--space-tight); }
+.ds-copy-word { display: inline-flex; align-items: center; gap: var(--space-tight); opacity: 0; transform: translateY(60%); }
+.ds-copy-word[data-on] { opacity: 1; transform: none; }
+.ds-copy-word:first-child:not([data-on]) { transform: translateY(-60%); }
+.ds-copy[data-state='copied'] .ds-icon { stroke-dasharray: 24; animation: ds-draw var(--motion-move-fast); }
+.ds-copy-word[data-failed], .ds-copy-failed { color: var(--color-negative); }
+.ds-copy-failed { font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-transform: var(--text-caption-case); }

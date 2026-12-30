@@ -1,0 +1,28 @@
+.ds-emoji { display: grid; gap: var(--space-related); width: 20rem; max-width: 100%; }
+.ds-emoji-tabs { position: relative; display: flex; align-items: center; min-height: var(--size-control-sm); --ds-corner: var(--radius-button); }
+.ds-emoji-tabs > button { flex: 1; min-width: 0; height: var(--size-control-sm); padding: 0; border: 0; background: none; cursor: pointer; font-size: var(--size-icon-md); line-height: 1; border-radius: var(--radius-button); }
+.ds-emoji-tabs > button > span { display: block; filter: grayscale(1); opacity: 0.55; transition: opacity var(--motion-effect-fast), filter var(--motion-effect-fast); }
+.ds-emoji-tabs > button:is(:hover, [aria-current]) > span { filter: none; opacity: 1; }
+.ds-emoji-found { color: var(--color-ink-muted); font: var(--text-caption); font-variant-numeric: tabular-nums; }
+.ds-emoji-grid { position: relative; height: 15rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.ds-emoji-grid > [role='presentation'] { position: relative; }
+.ds-emoji-head { position: absolute; inset-inline: 0; height: 1.75rem; display: flex; align-items: center; color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); }
+.ds-emoji-row { position: absolute; inset-inline: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.ds-emoji-row > button { position: relative; display: grid; place-items: center; min-width: 0; padding: 0; border: 0; background: none; cursor: pointer; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; font-size: 1.375rem; line-height: 1; border-radius: var(--radius-button); transition: transform var(--motion-touch), background-color var(--motion-effect-fast); }
+@media (hover: hover) { .ds-emoji-row > button:hover { z-index: 1; background-color: var(--color-sunken); transform: scale(1.18); } }
+.ds-emoji-row > button:focus-visible { z-index: 1; outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); background-color: var(--color-sunken); transform: scale(1.18); }
+.ds-emoji-row > button:active { transform: scale(0.94); }
+.ds-emoji-wait { display: grid; grid-template-columns: repeat(8, 1fr); justify-items: center; gap: var(--space-group) 0; padding-top: 1.75rem; }
+.ds-emoji-wait > i { width: 1.375rem; aspect-ratio: 1; border-radius: 50%; background-color: var(--color-sunken); }
+.ds-emoji-none { padding: var(--space-section) 0; text-align: center; color: var(--color-ink-muted); font: var(--text-small); }
+.ds-emoji-none > button { padding: 0; border: 0; background: none; color: var(--color-ink); cursor: pointer; font: var(--text-strong); text-decoration: underline; text-underline-offset: 0.2em; }
+.ds-emoji-end { display: flex; align-items: center; justify-content: space-between; gap: var(--space-related); min-height: var(--size-control-md); padding-top: var(--space-related); border-top: var(--border-divider) solid var(--color-line); }
+.ds-emoji-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); }
+.ds-emoji-name::first-letter { text-transform: uppercase; }
+.ds-emoji-tones { display: flex; flex: none; gap: var(--space-pair); }
+.ds-emoji-tones > button { width: 1.5rem; height: 1.5rem; padding: 0; border: 0; background: none; cursor: pointer; font-size: 0.9375rem; line-height: 1; border-radius: var(--radius-tag); transition: transform var(--motion-touch); }
+.ds-emoji-tones > button[aria-checked='true'] { background-color: var(--color-sunken); box-shadow: inset 0 0 0 var(--border-control) var(--color-ink); }
+.ds-emoji-tones > button:active { transform: scale(0.9); }
+.ds-emoji :is(.ds-emoji-tabs, .ds-emoji-tones, .ds-emoji-none) > button:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+@media (max-width: 599.98px) { .ds-popup .ds-emoji { width: 100%; } .ds-popup .ds-emoji-grid { height: 18rem; } .ds-emoji-tones > button { width: 2rem; height: 2rem; } }
+@media (prefers-reduced-motion: reduce) { .ds-emoji-row > button:is(:hover, :focus-visible, :active) { transform: none; } }

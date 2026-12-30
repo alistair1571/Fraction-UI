@@ -1,0 +1,2 @@
+/* One line that says something did not come. What to press is beside it. */
+.ds-missed { margin: 0 0 var(--space-related); color: var(--color-ink-muted); font: var(--text-small); letter-spacing: var(--text-small-tracking); animation: ds-fade var(--motion-effect); }

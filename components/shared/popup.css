@@ -1,0 +1,34 @@
+.ds-popup { position: fixed; inset: auto; width: auto; height: auto; max-width: none; max-height: none; padding: 0; border: 0; overflow: visible; background: none; color: var(--color-ink); text-align: start; white-space: normal; }
+.ds-popup[data-leaving] { pointer-events: none; }
+.ds-popup-panel { display: flex; flex-direction: column; overflow: auto; overscroll-behavior: contain; background-color: var(--color-surface); border: var(--border-card) solid var(--color-line); box-shadow: var(--shadow-overlay); }
+/* It unrolls from the control it belongs to, and rolls back to it. */
+@media (min-width: 600px) {
+  .ds-popup > .ds-popup-panel { animation: ds-open var(--motion-enter-small); }
+  .ds-popup[data-side='top'] > .ds-popup-panel { --ds-cut: 100% -3rem 0; }
+  .ds-popup[data-leaving] > .ds-popup-panel { animation: ds-close var(--motion-leave-small) forwards; }
+  .ds-popup { left: var(--ds-x); max-width: 100vw; }
+  .ds-popup[data-side='bottom'] { top: var(--ds-y); padding-top: var(--space-tight); }
+  .ds-popup[data-side='top'] { bottom: var(--ds-y); padding-bottom: var(--space-tight); }
+  /* The deep shadow falls downwards, onto the control it opened from. */
+  .ds-popup[data-side='top'] > .ds-popup-panel { box-shadow: var(--shadow-overlay); }
+  .ds-popup-panel { min-width: var(--ds-width); max-height: min(24rem, var(--ds-room)); border-radius: var(--radius-card); }
+  /* The control itself grows into the list, and draws in again. While it leaves, the real control can be seen in its place. */
+  .ds-popup[data-over] { padding-block: 0; }
+  .ds-popup[data-over] > .ds-popup-panel { border-radius: var(--radius-control); box-shadow: var(--shadow-overlay); animation: ds-field-open var(--motion-enter); }
+  .ds-popup[data-over][data-leaving] > .ds-popup-panel { clip-path: inset(calc(var(--ds-tall) - var(--border-card)) -3rem -3rem); animation: ds-field-close var(--motion-leave) forwards; }
+  .ds-popup[data-over][data-leaving][data-side='top'] > .ds-popup-panel { clip-path: inset(-3rem -3rem calc(var(--ds-tall) - var(--border-card))); }
+}
+@media (max-width: 599.98px) {
+  .ds-popup { inset: 0; flex-direction: column; justify-content: flex-end; padding-top: var(--space-section); padding-bottom: var(--ds-keyboard); background-color: color-mix(in srgb, var(--color-canvas) 70%, transparent); }
+  .ds-popup:popover-open { display: flex; }
+  .ds-popup { animation: ds-veil-in var(--motion-effect); }
+  .ds-popup > .ds-popup-panel { animation: ds-popup-up var(--motion-enter); }
+  .ds-popup[data-leaving] { animation: ds-veil-out var(--motion-leave) forwards; }
+  .ds-popup[data-leaving] > .ds-popup-panel { animation: ds-popup-down var(--motion-leave) forwards; }
+  .ds-popup-panel { max-height: 100%; padding-bottom: env(safe-area-inset-bottom); border-width: var(--border-card) 0 0; border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; }
+}
+@keyframes ds-field-open { from { height: var(--ds-tall); overflow: hidden; } to { height: var(--ds-full); overflow: hidden; } }
+@keyframes ds-field-close { from { height: var(--ds-full); overflow: hidden; } to { height: var(--ds-tall); overflow: hidden; } }
+@keyframes ds-popup-up { from { transform: translateY(100%); } }
+@keyframes ds-popup-down { to { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { @keyframes ds-field-open { from { opacity: 0; } } @keyframes ds-field-close { to { opacity: 0; } } @keyframes ds-popup-up { from { opacity: 0; } } @keyframes ds-popup-down { to { opacity: 0; } } }

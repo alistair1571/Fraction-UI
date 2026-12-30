@@ -1,0 +1,70 @@
+/* The page's own links and headings stop below the bar. */
+html:has(.ds-site) { --ds-site-high: 3.5rem; scroll-padding-top: calc(var(--ds-site-high) + var(--space-block)); }
+/* 72 high at the top. It is held 16 too high, so 56 of it stay in view. */
+.ds-site { container-type: inline-size; position: sticky; z-index: 5; top: -1rem; height: 4.5rem; color: var(--color-ink-muted); font: var(--text-strong); letter-spacing: var(--text-strong-tracking); }
+.ds-site::before { content: ''; position: absolute; inset: 0; border-bottom: var(--border-divider) solid transparent; transition: background-color var(--motion-effect-fast), border-color var(--motion-effect-fast); }
+.ds-site:is([data-slim], [data-menu])::before { background-color: var(--color-canvas); border-color: var(--color-line); }
+.ds-site-bar { position: relative; display: flex; align-items: center; gap: var(--space-inset); height: 100%; padding-inline: max(var(--space-block), calc(50% - 35rem)); }
+/* The words sit in the middle of what can be seen. They come down by half of what the bar loses. */
+.ds-site-bar > * { transition: translate var(--motion-move-fast); }
+.ds-site[data-slim] > .ds-site-bar > :not(.ds-site-panel) { translate: 0 0.5rem; }
+@supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) {
+  .ds-site[class] > .ds-site-bar > :not(.ds-site-panel) { translate: none; animation: ds-site-sink linear both; animation-timeline: scroll(); animation-range: 0rem 1rem; }
+} }
+@keyframes ds-site-sink { to { translate: 0 0.5rem; } }
+.ds-site-skip { position: absolute; z-index: 2; top: 1.5rem; inset-inline-start: var(--space-block); padding: var(--space-related) var(--space-group); border-radius: var(--radius-button); background-color: var(--color-action); color: var(--color-on-action); text-decoration: none; white-space: nowrap; }
+.ds-site-skip:not(:focus) { opacity: 0; transform: translateY(-200%); pointer-events: none; }
+.ds-site-name { display: flex; align-items: center; flex: none; min-height: var(--size-control-md); color: var(--color-ink); text-decoration: none; font: var(--text-heading); letter-spacing: var(--text-heading-tracking); border-radius: var(--radius-tag); }
+.ds-site-links { position: relative; display: flex; --ds-corner: var(--radius-button); }
+.ds-site-link { display: flex; align-items: center; gap: var(--space-pair); min-height: var(--size-control-md); padding: 0 var(--space-group); border: 0; border-radius: var(--radius-button); background: none; color: inherit; font: inherit; letter-spacing: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; transition: color var(--motion-effect-fast); }
+.ds-site-link:is([data-here], [aria-expanded='true']), .ds-site-in[aria-current] { color: var(--color-ink); }
+.ds-site-link > .ds-icon { transition: transform var(--motion-move-fast); }
+.ds-site-link[aria-expanded='true'] > .ds-icon { transform: rotate(180deg); }
+@media (hover: hover) { :is(.ds-site-link, .ds-site-in):hover { color: var(--color-ink); } }
+.ds-site-end { display: flex; align-items: center; gap: var(--space-inset); margin-inline-start: auto; }
+.ds-site-end > .ds-button { flex: none; white-space: nowrap; }
+@container (max-width: 44rem) { .ds-site-link { padding-inline: var(--space-tight); } }
+.ds-site-in { padding-block: var(--space-tight); border-radius: var(--radius-tag); color: inherit; text-decoration: none; white-space: nowrap; transition: color var(--motion-effect-fast); }
+.ds-site :is(a, button):focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+/* One panel for all the links that have one. It unrolls down, and changes size and place from one link to the next. */
+.ds-site-panel {
+  position: absolute; top: calc(100% - var(--space-pair)); left: 0; width: 20rem; max-width: 100%; height: var(--ds-high, 0rem); overflow: hidden; transform: translateX(var(--ds-x, 0rem)); clip-path: inset(0 -3rem 100%); opacity: 0; visibility: hidden;
+  border: var(--border-divider) solid var(--color-line); border-radius: var(--radius-card); background-color: var(--color-surface); box-shadow: var(--shadow-overlay); box-sizing: content-box;
+  transition: clip-path var(--motion-move-fast), opacity var(--motion-effect-fast), visibility var(--motion-move-fast);
+}
+.ds-site-panel[data-open] { clip-path: inset(-3rem); opacity: 1; visibility: visible; transition: clip-path var(--motion-move-fast), opacity var(--motion-effect-fast), transform var(--motion-move-fast), height var(--motion-move-fast), visibility 0s; }
+.ds-site-panel > ul { position: absolute; inset: 0 0 auto; margin: 0; padding: var(--space-related); list-style: none; opacity: 0; visibility: hidden; transition: opacity var(--motion-effect-fast), visibility var(--motion-move-fast); }
+.ds-site-panel > ul[data-on] { opacity: 1; visibility: visible; transition: opacity var(--motion-effect), visibility 0s; }
+.ds-site-panel a { display: grid; gap: var(--space-pair); padding: var(--space-related) var(--space-group); border-radius: var(--radius-button); color: var(--color-ink); text-decoration: none; transition: background-color var(--motion-effect-fast); }
+.ds-site-panel b { font: inherit; }
+.ds-site-panel small { color: var(--color-ink-muted); font: var(--text-small); letter-spacing: var(--text-small-tracking); }
+.ds-site-panel a[aria-current] { background-color: var(--color-sunken); }
+@media (hover: hover) { .ds-site-panel a:hover { background-color: var(--color-sunken); } }
+@media (prefers-reduced-motion: reduce) { .ds-site-panel.ds-site-panel { clip-path: none; transition: opacity var(--motion-effect-fast), visibility var(--motion-effect); } }
+/* Two lines that turn into a cross. */
+.ds-site-burger { display: none; position: relative; flex: none; width: 2.75rem; height: 2.75rem; margin-inline-end: calc(-1 * var(--space-group)); padding: 0; border: 0; border-radius: var(--radius-button); background: none; color: var(--color-ink); cursor: pointer; }
+.ds-site-burger > span { position: absolute; top: calc(50% - 0.25rem); left: calc(50% - 0.5625rem); width: 1.125rem; height: 0.109rem; border-radius: var(--radius-tag); background-color: currentColor; transition: transform var(--motion-move-fast); }
+.ds-site-burger > span + span { top: calc(50% + 0.1875rem); }
+.ds-site-burger[aria-expanded='true'] > span { transform: translateY(0.21875rem) rotate(45deg); }
+.ds-site-burger[aria-expanded='true'] > span + span { transform: translateY(-0.21875rem) rotate(-45deg); }
+.ds-site-menu { display: none; position: absolute; top: 100%; inset-inline: 0; height: calc(100dvh - var(--ds-site-tall)); box-sizing: border-box; padding: 0 var(--space-block) var(--space-block); overflow-y: auto; background-color: var(--color-canvas); clip-path: inset(0 0 100%); opacity: 0; visibility: hidden; transition: clip-path var(--motion-move-fast), opacity var(--motion-effect), visibility var(--motion-move-fast); }
+.ds-site[data-menu] > .ds-site-menu { clip-path: inset(0); opacity: 1; visibility: visible; transition: clip-path var(--motion-move), opacity var(--motion-effect-fast), visibility 0s; }
+.ds-site-menu > nav { flex: 1; transform: translateY(calc(-1 * var(--space-inset))); transition: transform var(--motion-move-fast); }
+.ds-site[data-menu] > .ds-site-menu > nav { transform: none; transition: transform var(--motion-move); }
+.ds-site-menu > nav > a { display: flex; align-items: center; min-height: 3.5rem; border-bottom: var(--border-divider) solid var(--color-line); color: var(--color-ink); text-decoration: none; font: var(--text-title); letter-spacing: var(--text-title-tracking); }
+.ds-site-menu > div { padding-top: var(--space-block); }
+@media (max-width: 719.98px) {
+  .ds-site { --ds-site-tall: 4rem; top: -0.5rem; height: 4rem; }
+  .ds-site[data-slim] { --ds-site-tall: 3.5rem; }
+  .ds-site[data-slim] > .ds-site-bar > :not(.ds-site-panel) { translate: 0 0.25rem; }
+  @supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) { .ds-site[class] > .ds-site-bar > :not(.ds-site-panel) { translate: none; animation-name: ds-site-dip; animation-range: 0rem 0.5rem; } } }
+  .ds-site-links, .ds-site-in, .ds-site-panel { display: none; }
+  .ds-site-burger { display: block; }
+  .ds-site-menu { display: flex; flex-direction: column; }
+  /* The page behind stays where it is. */
+  html:has(.ds-site[data-menu]) { overflow: hidden; }
+}
+/* Very large text on a phone: the menu holds the same button, so the name keeps its room. */
+@container (max-width: 15rem) { .ds-site-end > .ds-button { display: none; } }
+@keyframes ds-site-dip { to { translate: 0 0.25rem; } }
+@media (forced-colors: active) { .ds-site-burger > span { background-color: ButtonText; } }

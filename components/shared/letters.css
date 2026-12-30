@@ -1,0 +1,8 @@
+/* While words change, letters that nobody hears move over the real ones, which are there all along. */
+.ds-words { position: relative; }
+.ds-words[data-changing] { color: transparent !important; }
+.ds-words-layer { position: absolute; inset: 0; pointer-events: none; color: var(--ds-words-ink); text-wrap: inherit; }
+.ds-words-one { position: absolute; display: block; white-space: pre; }
+.ds-words-line { position: absolute; overflow: hidden; white-space: pre; }
+.ds-words-line > span { display: block; }
+.ds-words-old { position: absolute; inset: 0; }

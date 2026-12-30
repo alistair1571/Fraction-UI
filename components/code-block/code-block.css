@@ -1,0 +1,29 @@
+.ds-snip { position: relative; min-width: 0; overflow: hidden; border-radius: var(--radius-card); background-color: var(--color-sunken); color: var(--color-ink); }
+.ds-snip-head { display: flex; align-items: center; gap: var(--space-group); min-height: calc(var(--size-control-sm) + 2 * var(--space-tight)); padding: var(--space-tight) var(--space-tight) var(--space-tight) var(--space-inset); border-bottom: var(--border-divider) solid var(--color-line); }
+.ds-snip-title { min-width: 0; overflow-wrap: anywhere; font: var(--text-button); letter-spacing: var(--text-button-tracking); text-transform: var(--text-button-case); }
+.ds-snip-copy { margin-inline-start: auto; }
+/* With nothing above it, the button sits in the corner, over the end of a long line. */
+.ds-snip[data-bare] > .ds-snip-copy { position: absolute; z-index: 1; top: var(--space-tight); inset-inline-end: var(--space-tight); border-radius: var(--radius-button); background-color: var(--color-sunken); }
+.ds-snip[data-bare] .ds-snip-line { padding-inline-end: calc(var(--size-control-sm) + var(--space-inset)); }
+.ds-snip-versions { position: relative; --ds-corner: var(--radius-button); display: flex; min-width: 0; margin-inline-start: calc(-1 * var(--space-related)); overflow-x: auto; scrollbar-width: none; }
+.ds-snip-versions > .ds-glide { background-color: var(--color-surface); }
+.ds-snip-version { flex: none; min-height: var(--size-control-sm); padding: 0 var(--space-group); border: 0; border-radius: var(--radius-button); background: none; color: var(--color-ink-muted); cursor: pointer; font: var(--text-button); letter-spacing: var(--text-button-tracking); text-transform: var(--text-button-case); transition: color var(--motion-effect-fast); }
+.ds-snip-version[aria-selected='true'] { color: var(--color-ink); }
+@media (hover: hover) { .ds-snip-version:hover { color: var(--color-ink); } }
+.ds-snip :is(.ds-snip-version, .ds-snip-pre, .ds-snip-all):focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+.ds-snip-pre { margin: 0; padding: var(--space-group) 0; overflow-x: auto; outline: 0; tab-size: 2; }
+.ds-snip-pre > code { display: grid; width: max-content; min-width: 100%; font: inherit; }
+.ds-snip-pre > code[data-new] { animation: ds-fade var(--motion-effect); }
+.ds-snip-line { display: flex; gap: var(--space-related); min-height: 1lh; padding-inline: var(--space-inset); transition: color var(--motion-effect-fast); }
+.ds-snip-line > span:last-child { white-space: pre; }
+.ds-snip-line b { font-weight: var(--weight-strong); }
+.ds-snip-line i { font-style: normal; color: var(--color-ink-muted); }
+/* Drawn by the style sheet, so they are never part of what is copied. */
+.ds-snip-number { flex: none; color: var(--color-ink-muted); text-align: end; user-select: none; }
+.ds-snip-number::before { content: attr(data-n); }
+.ds-snip-pre[data-picked] .ds-snip-line:not([data-on]) { color: var(--color-ink-muted); }
+.ds-snip-line[data-on] { background-color: var(--color-surface); box-shadow: inset var(--border-focus) 0 var(--color-ink); }
+.ds-snip-line[data-on]:dir(rtl) { box-shadow: inset calc(-1 * var(--border-focus)) 0 var(--color-ink); }
+.ds-snip-all { display: block; width: 100%; min-height: calc(var(--size-control-sm) + 2 * var(--space-tight)); padding: 0 var(--space-inset); border: 0; border-top: var(--border-divider) solid var(--color-line); background: none; color: var(--color-ink); text-align: start; cursor: pointer; font: var(--text-button); letter-spacing: var(--text-button-tracking); text-transform: var(--text-button-case); transition: background-color var(--motion-effect-fast); }
+@media (hover: hover) { .ds-snip-all:hover { background-color: color-mix(in srgb, var(--color-sunken) 94%, var(--color-ink)); } }
+@media (forced-colors: active) { .ds-snip { border: var(--border-divider) solid CanvasText; } }

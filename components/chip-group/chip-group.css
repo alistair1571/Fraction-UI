@@ -1,0 +1,15 @@
+.ds-chips { display: flex; flex-wrap: wrap; gap: var(--space-related); min-width: 0; position: relative; }
+/* Room inside the scrolling line for the focus ring, taken back outside it. */
+.ds-chips[data-scroll] { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: var(--space-tight); margin: calc(-1 * var(--space-tight)); scroll-padding-inline: var(--space-group); }
+.ds-chip {
+  display: inline-flex; align-items: center; flex: none; gap: var(--space-tight); min-height: var(--size-control-sm); padding-block: 0; padding-inline: var(--space-group); cursor: pointer; white-space: nowrap; border: var(--border-control) solid var(--color-control-line); border-radius: var(--radius-button);
+  background-color: var(--color-surface); color: var(--color-ink); font: var(--text-button); letter-spacing: var(--text-button-tracking); text-transform: var(--text-button-case);
+  transition: background-color var(--motion-effect-fast), border-color var(--motion-effect-fast), transform var(--motion-touch);
+}
+.ds-chip-count { color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
+.ds-chip[aria-pressed='true'] { background-color: var(--color-action); border-color: var(--color-action); color: var(--color-on-action); }
+.ds-chip[aria-pressed='true'] > .ds-chip-count { color: inherit; }
+@media (hover: hover) { .ds-chip[aria-pressed='false']:hover { border-color: var(--color-ink); } }
+.ds-chip:active { transform: scale(var(--motion-press-scale)); }
+.ds-chips[data-moved] > .ds-chip > .ds-icon { stroke-dasharray: 24; animation: ds-draw var(--motion-move-fast); }
+.ds-chip:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }

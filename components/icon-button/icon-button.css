@@ -1,0 +1,23 @@
+.ds-icon-button {
+  display: inline-grid; place-items: center; flex: none; padding: 0; border: 0; cursor: pointer; background-color: transparent; color: var(--color-ink); border-radius: var(--radius-button);
+  transition: background-color var(--motion-effect-fast), transform var(--motion-touch), opacity var(--motion-effect-fast);
+}
+.ds-icon-button[data-size='sm'] { width: var(--size-control-sm); height: var(--size-control-sm); }
+.ds-icon-button[data-size='md'] { width: var(--size-control-md); height: var(--size-control-md); }
+.ds-icon-button[data-size='lg'] { width: var(--size-control-lg); height: var(--size-control-lg); border-radius: var(--radius-button-lg); }
+.ds-icon-button[data-variant='filled'] { background-color: var(--color-soft); }
+.ds-icon-button:is([data-variant='primary'], [aria-pressed='true']) { background-color: var(--color-action); color: var(--color-on-action); }
+/* Where the icon itself says that it is on, the ground stays quiet. */
+.ds-icon-button[data-turns] { color: var(--color-ink-muted); }
+.ds-icon-button[data-turns][aria-pressed='true'] { background-color: var(--color-sunken); color: var(--color-ink); }
+@media (hover: hover) {
+  .ds-icon-button[data-variant='filled']:not([aria-pressed='true'], [data-off]):hover { background-color: color-mix(in srgb, var(--color-soft) 94%, var(--color-ink)); }
+  .ds-icon-button:not([data-variant='primary'], [data-variant='filled'], [aria-pressed='true'], [data-off]):hover { background-color: color-mix(in srgb, var(--color-sunken) 94%, var(--color-ink)); }
+  .ds-icon-button:is([data-variant='primary'], [aria-pressed='true']:not([data-turns])):hover { background-color: color-mix(in srgb, var(--color-action) 86%, var(--color-surface)); }
+}
+/* Small, so it gives a little more than Button. */
+.ds-icon-button:active { transform: scale(calc(var(--motion-press-scale) - 0.05)); opacity: 0.85; }
+.ds-icon-button:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }
+.ds-icon-button[data-off] { color: var(--color-ink-muted); cursor: not-allowed; transform: none; opacity: 0.6; }
+.ds-icon-button[data-off]:is([data-variant='primary'], [aria-pressed='true']) { background-color: var(--color-sunken); color: var(--color-ink-muted); }
+.ds-icon-button[data-turns][data-off] { background-color: transparent; }

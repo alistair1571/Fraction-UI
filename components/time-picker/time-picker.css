@@ -1,0 +1,34 @@
+.ds-time { min-width: 7rem; font-variant-numeric: tabular-nums; }
+/* A time and how long it makes, on one line. */
+.ds-time .ds-option-text { display: flex; flex: 1; align-items: baseline; justify-content: space-between; gap: var(--space-block); }
+/* The clock face. Places on it are shares of its width, so it can be any size. */
+.ds-time-open > .ds-icon-button { margin-inline-end: calc(-1 * var(--space-related)); }
+.ds-time-open .ds-icon { transition: transform var(--motion-move-fast); }
+.ds-time-open[data-open] .ds-icon { transform: rotate(180deg); }
+.ds-dial { display: grid; justify-items: center; gap: var(--space-group); padding: var(--space-group) var(--space-inset) var(--space-group); font-variant-numeric: tabular-nums; }
+.ds-dial-time { display: flex; align-items: center; gap: var(--space-pair); color: var(--color-ink); font: var(--text-figure-lg); letter-spacing: var(--text-figure-lg-tracking); }
+.ds-dial-figure { padding: 0 var(--space-related); border: 0; border-radius: var(--radius-control); background: none; color: var(--color-ink-muted); cursor: pointer; font: inherit; letter-spacing: inherit; transition: background-color var(--motion-effect-fast), color var(--motion-effect-fast); }
+.ds-dial-figure[aria-pressed='true'] { background-color: var(--color-sunken); color: var(--color-ink); }
+@media (hover: hover) { .ds-dial-figure:hover { color: var(--color-ink); } }
+.ds-dial-halves { display: grid; margin-inline-start: var(--space-tight); padding: var(--space-pair); border-radius: var(--radius-button); background-color: var(--color-sunken); }
+.ds-dial-halves > button { padding: 0 var(--space-related); border: 0; border-radius: var(--radius-tag); background: none; color: var(--color-ink-muted); cursor: pointer; font: var(--text-button); letter-spacing: var(--text-button-tracking); transition: background-color var(--motion-effect-fast), color var(--motion-effect-fast); }
+.ds-dial-halves > [aria-pressed='true'] { background-color: var(--color-action); color: var(--color-on-action); }
+.ds-dial-halves > :disabled { cursor: not-allowed; opacity: 0.5; }
+.ds-dial-face { position: relative; width: 15.5rem; max-width: 100%; aspect-ratio: 1; border-radius: 50%; background-color: var(--color-sunken); cursor: pointer; touch-action: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+:is(.ds-dial-face, .ds-dial-figure, .ds-dial-halves > button):focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }
+.ds-dial-numbers { position: absolute; inset: 0; border-radius: 50%; color: var(--color-ink); font: var(--text-small); letter-spacing: var(--text-small-tracking); }
+.ds-dial-numbers[data-knob] { background-color: var(--color-action); color: var(--color-on-action); pointer-events: none; }
+/* The hours draw back before the minutes come in. */
+.ds-dial-set { position: absolute; inset: 0; visibility: hidden; opacity: 0; transform: scale(0.85); transition: opacity var(--motion-effect-fast), transform var(--motion-move-fast), visibility var(--motion-effect-fast); }
+.ds-dial-set[data-part='minute'] { transform: scale(1.12); }
+.ds-dial-set[data-on] { visibility: visible; opacity: 1; transform: none; transition: opacity var(--motion-effect) 90ms, transform var(--motion-move-fast) 90ms, visibility 0s; }
+.ds-dial-set > i { position: absolute; translate: -50% -50%; font-style: normal; }
+.ds-dial-numbers:not([data-knob]) [data-small] { color: var(--color-ink-muted); }
+.ds-dial-set > [data-small] { font: var(--text-caption); letter-spacing: var(--text-caption-tracking); }
+.ds-dial-numbers:not([data-knob]) [data-off] { opacity: 0.35; }
+.ds-dial-hand { position: absolute; top: 50%; left: 50%; width: var(--ds-far); height: var(--border-focus); margin-top: calc(var(--border-focus) / -2); transform: rotate(var(--ds-turn)); transform-origin: 0 50%; background-color: var(--color-action); }
+.ds-dial-pin { position: absolute; top: 50%; left: 50%; width: var(--space-related); height: var(--space-related); translate: -50% -50%; border-radius: 50%; background-color: var(--color-action); }
+.ds-dial-end { justify-self: end; }
+@media (max-width: 599.98px) { .ds-dial { padding-block: var(--space-inset); } .ds-dial-face { width: min(17.5rem, 80vw); } .ds-dial-end { justify-self: stretch; display: grid; } .ds-dial-end > .ds-button { width: 100%; min-height: calc(var(--size-control-lg) + 2 * var(--space-pair)); } }
+@media (min-width: 600px) { .ds-dial-panel { max-height: var(--ds-room); } }
+@media (forced-colors: active) { .ds-dial-numbers[data-knob] { background-color: Highlight; color: HighlightText; forced-color-adjust: none; } .ds-dial-hand, .ds-dial-pin { background-color: Highlight; } .ds-dial-face { outline: var(--border-control) solid CanvasText; } }

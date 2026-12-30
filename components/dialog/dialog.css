@@ -1,0 +1,26 @@
+.ds-dialog { display: flex; flex-direction: column; width: 100%; max-width: 27.5rem; max-height: 100%; min-height: 0; overflow: hidden; background-color: var(--color-surface); border: var(--border-card) solid var(--color-line); border-radius: var(--radius-sheet); box-shadow: var(--shadow-overlay); --ds-cut: 0 -3rem 65%; animation: ds-open var(--motion-enter), ds-dialog-in var(--motion-enter); }
+.ds-modal[data-leaving] > .ds-dialog { animation: ds-close var(--motion-leave) forwards; }
+@keyframes ds-dialog-in { from { transform: translateY(calc(-1 * var(--space-block))); } }
+@media (prefers-reduced-motion: reduce) { @keyframes ds-dialog-in { from { transform: none; } } }
+/* If the words are too long for the window, only they scroll. */
+.ds-dialog-body { display: grid; gap: var(--space-block); min-height: 0; padding: var(--space-inset) var(--space-inset) var(--space-pair); overflow-y: auto; }
+.ds-dialog-words { display: grid; gap: var(--space-pair); overflow-wrap: anywhere; }
+.ds-dialog-foot { display: grid; flex: none; gap: var(--space-group); padding: var(--space-group) var(--space-inset) var(--space-inset); }
+.ds-dialog-error { animation: ds-rise var(--motion-enter-small); display: flex; align-items: flex-start; gap: var(--space-related); color: var(--color-negative); font: var(--text-small); letter-spacing: var(--text-small-tracking); text-transform: var(--text-small-case); }
+.ds-dialog-error > .ds-icon { height: 1lh; }
+.ds-dialog-end { display: flex; justify-content: flex-end; gap: var(--space-group); }
+.ds-dialog-end > * { display: flex; min-width: 0; }
+/* Elsewhere danger is a red word on a quiet button. Here it is the answer to the question, so it is filled. */
+.ds-dialog-action > .ds-button[data-variant='danger'] { background-color: var(--color-negative); color: var(--color-canvas); }
+@media (hover: hover) { .ds-dialog-action > .ds-button[data-variant='danger']:hover { background-color: color-mix(in srgb, var(--color-negative) 86%, var(--color-surface)); } }
+/* Muted until the name is there, and then it fills with its colour. */
+.ds-dialog-action[data-waits] > .ds-button[data-variant] { background-color: var(--color-sunken); color: var(--color-ink-muted); }
+@media (hover: hover) { .ds-dialog-action[data-waits] > .ds-button[data-variant]:hover { background-color: var(--color-sunken); } }
+.ds-dialog-typed { position: relative; }
+.ds-dialog-typed[data-right] .ds-input-control { padding-inline-end: calc(var(--size-icon-md) + var(--space-related)); }
+/* As high as the field, on its last line. */
+.ds-dialog-right { position: absolute; inset-inline-end: var(--space-group); bottom: 0; display: grid; place-items: center; height: var(--size-control-lg); color: var(--color-positive); pointer-events: none; animation: ds-pop var(--motion-touch); }
+@media (max-width: 599.98px) {
+  .ds-dialog-end { flex-direction: column-reverse; gap: var(--space-related); }
+  .ds-dialog-end > * > .ds-button { width: 100%; min-height: calc(var(--size-control-lg) + 2 * var(--space-pair)); }
+}

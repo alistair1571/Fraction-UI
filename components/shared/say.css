@@ -1,0 +1,7 @@
+.ds-say { display: grid; align-content: center; justify-items: start; gap: var(--space-inset); min-width: 0; color: var(--color-ink); }
+.ds-say-title { min-width: 0; max-width: 100%; font: var(--text-title); letter-spacing: var(--text-title-tracking); text-transform: var(--text-title-case); text-wrap: balance; overflow-wrap: break-word; }
+.ds-say-text { max-width: 46ch; color: var(--color-ink-muted); font: var(--text-lead); letter-spacing: var(--text-lead-tracking); text-wrap: pretty; }
+.ds-say-do { margin-top: var(--space-related); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-group) var(--space-inset); max-width: 100%; }
+.ds-say-terms { color: var(--color-ink-muted); font: var(--text-small); letter-spacing: var(--text-small-tracking); }
+/* On a phone the button is as wide as the words above it. */
+@container (max-width: 30rem) { .ds-say-do { width: 100%; } .ds-say-do > .ds-button { width: 100%; min-height: var(--size-row); } }

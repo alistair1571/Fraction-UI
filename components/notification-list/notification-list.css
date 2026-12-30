@@ -1,0 +1,52 @@
+.ds-newslist { position: relative; min-width: 0; outline: 0; color: var(--color-ink); }
+.ds-newslist[data-look='panel'] { width: 23.75rem; max-width: 100%; max-height: min(36rem, 100%); overflow-y: auto; overscroll-behavior: contain; }
+/* In a Popover it brings its own size and padding. */
+.ds-popover-panel:has(.ds-newslist) { max-width: none; }
+.ds-popover-in:has(> .ds-newslist) { padding: 0; min-height: 0; }
+.ds-newslist-head { position: sticky; z-index: 2; top: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--space-group); min-height: var(--size-row); padding: var(--space-group) var(--space-inset) var(--space-related); background-color: var(--color-surface); }
+.ds-newslist[data-look='page'] > .ds-newslist-head { position: static; background: none; }
+.ds-newslist-close { display: none; flex: none; margin-inline-end: calc(-1 * var(--space-related)); }
+/* The bell in the bar of an app. */
+.ds-bell { display: inline-flex; flex: none; }
+.ds-bell > .ds-icon-button { position: relative; }
+.ds-bell > .ds-icon-button[data-open] { background-color: var(--color-sunken); }
+.ds-bell .ds-count { position: absolute; bottom: 50%; inset-inline-start: 50%; min-width: 1rem; padding: 0 calc(2 * var(--space-pair)); pointer-events: none; box-shadow: 0 0 0 var(--border-focus) var(--color-surface); transform-origin: 0 100%; transition: transform var(--motion-touch), opacity var(--motion-effect); }
+.ds-bell .ds-count[data-none] { transform: scale(0); opacity: 0; }
+@media (min-width: 600px) { .ds-bell-panel { max-height: min(36rem, var(--ds-room)); } }
+/* On a phone it is a page of its own. */
+@media (max-width: 599.98px) { .ds-bell-panel { height: 100%; } .ds-newslist-close { display: block; } }
+.ds-newslist-act { flex: none; padding: var(--space-pair); margin: calc(-1 * var(--space-pair)); border: 0; border-radius: var(--radius-tag); background: none; color: var(--color-ink); cursor: pointer; text-decoration: none; font: var(--text-strong); letter-spacing: var(--text-strong-tracking); }
+@media (hover: hover) { .ds-newslist-act:hover { text-decoration: underline; text-underline-offset: 0.2em; } }
+.ds-newslist-act:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: 0; }
+.ds-newslist-wait { display: flex; justify-content: center; padding-block: var(--space-tight) var(--space-related); }
+.ds-newslist-all { position: relative; }
+.ds-newslist-part > ul { padding: 0; margin: 0; list-style: none; }
+.ds-newslist-day { margin: 0; padding: var(--space-group) var(--space-inset) var(--space-tight); color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); }
+.ds-news { --ds-wait: calc(var(--motion-step) * var(--ds-turn, 0)); }
+.ds-news-in { position: relative; display: flex; gap: var(--space-group); width: 100%; min-height: var(--size-row); padding: var(--space-group) calc(var(--space-inset) + var(--space-inset)) var(--space-group) var(--space-inset); border: 0; background: none; color: inherit; text-align: start; text-decoration: none; font: inherit; transition: background-color var(--motion-effect-fast); }
+.ds-news-in > .ds-avatar { flex: none; }
+:is(a, button).ds-news-in { cursor: pointer; }
+@media (hover: hover) { :is(a, button).ds-news-in:hover { background-color: color-mix(in srgb, var(--color-sunken) 60%, transparent); } }
+:is(a, button).ds-news-in:active { background-color: var(--color-sunken); }
+.ds-news-in:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+.ds-news-pip { position: absolute; top: calc(var(--space-group) + var(--space-tight)); inset-inline-end: var(--space-inset); width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background-color: var(--color-action); transform: scale(0); transition: transform var(--motion-move-fast) var(--ds-wait); }
+.ds-news[data-new] .ds-news-pip { transform: none; }
+.ds-news-words { display: grid; flex: 1; gap: var(--space-pair); min-width: 0; overflow-wrap: anywhere; }
+.ds-news-title { font: var(--text-small); letter-spacing: var(--text-small-tracking); transition: font-weight var(--motion-effect) var(--ds-wait); }
+.ds-news[data-new] .ds-news-title { font: var(--text-strong); letter-spacing: var(--text-strong-tracking); }
+.ds-news-detail { color: var(--color-ink-muted); font: var(--text-small); letter-spacing: var(--text-small-tracking); }
+.ds-news-time { color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); font-variant-numeric: tabular-nums; }
+.ds-news-acts { display: flex; flex-wrap: wrap; gap: var(--space-related); margin-top: calc(-1 * var(--space-tight)); padding: 0 var(--space-inset) var(--space-group); }
+.ds-news-acts[data-from] { padding-inline-start: calc(var(--space-inset) + var(--space-group) + 1.5rem); }
+.ds-news-answer { display: inline-flex; align-items: center; gap: var(--space-tight); min-height: var(--size-control-sm); outline: 0; color: var(--color-ink-muted); font: var(--text-strong); letter-spacing: var(--text-strong-tracking); animation: ds-fade var(--motion-effect); }
+.ds-news-answer > .ds-icon { stroke-dasharray: 24; animation: ds-draw var(--motion-move-fast); }
+.ds-newslist-none { padding: var(--space-related) var(--space-inset) var(--space-block); color: var(--color-ink-muted); font: var(--text-body); letter-spacing: var(--text-body-tracking); }
+.ds-newslist-load { padding: 0 var(--space-inset) var(--space-inset); }
+.ds-newslist-error { display: flex; align-items: flex-start; gap: var(--space-related); padding: var(--space-related) var(--space-inset) var(--space-block); font: var(--text-small); letter-spacing: var(--text-small-tracking); }
+.ds-newslist-error > .ds-icon { flex: none; height: 1lh; color: var(--color-negative); }
+.ds-newslist-error > span { flex: 1; min-width: 0; }
+.ds-newslist-more { display: flex; flex-direction: column; align-items: center; text-align: center; padding: var(--space-related); }
+.ds-newslist-foot { padding: var(--space-group) var(--space-inset); border-top: var(--border-divider) solid var(--color-line); }
+.ds-card[data-inset='none'] > .ds-card-body > .ds-newslist { border-radius: inherit; }
+@media (max-width: 599.98px) { .ds-newslist[data-look='panel'] { width: 100%; max-height: none; } .ds-news-acts > .ds-button { min-height: calc(var(--size-control-lg) + 2 * var(--space-pair)); } .ds-newslist-act { padding-block: var(--space-group); margin-block: calc(-1 * var(--space-group)); } }
+@media (forced-colors: active) { .ds-news-pip { background-color: Highlight; } }

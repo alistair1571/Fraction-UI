@@ -1,0 +1,3 @@
+.ds-tag-input { min-width: 0; }
+.ds-tag-words { display: flex; gap: var(--space-tight); padding-top: var(--space-tight); color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-transform: var(--text-caption-case); overflow-wrap: anywhere; animation: ds-fade var(--motion-effect); }
+.ds-tag-words[data-wrong] { color: var(--color-negative); }

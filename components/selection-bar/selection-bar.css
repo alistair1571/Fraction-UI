@@ -1,0 +1,42 @@
+/* The room it leaves under the list, so that the last row can be reached. The bar itself floats at the foot of the window. */
+.ds-selection { display: grid; grid-template-rows: 1fr; height: calc(var(--size-control-lg) + var(--space-block) + var(--space-group)); }
+.ds-selection-in { min-height: 0; min-width: 0; }
+.ds-selection-bar {
+  position: fixed; z-index: 4; inset-inline: var(--space-group); bottom: calc(var(--ds-tabbar, 0rem) + env(safe-area-inset-bottom) + var(--space-block)); box-sizing: border-box;
+  display: flex; align-items: center; gap: var(--space-tight); width: fit-content; min-width: min(36rem, 100% - 2 * var(--space-group)); max-width: calc(100% - 2 * var(--space-group)); margin-inline: auto; padding: var(--space-pair) var(--space-tight);
+  color: var(--color-ink); background-color: var(--color-surface); border: var(--border-card) solid var(--color-line); border-radius: var(--radius-card); box-shadow: var(--shadow-overlay);
+  animation: ds-selection-in var(--motion-enter);
+}
+.ds-selection[data-leaving] .ds-selection-bar { pointer-events: none; animation: ds-selection-out var(--motion-leave) forwards; }
+.ds-selection-gap { flex: 1; }
+.ds-selection-bar .ds-chosen-acts { flex-wrap: nowrap; }
+.ds-selection-bar .ds-chosen { margin-inline-start: var(--space-pair); }
+/* Quiet until they are pointed at. The bar is ground enough. */
+.ds-selection-bar .ds-button { background-color: transparent; white-space: nowrap; }
+@media (hover: hover) { .ds-selection-bar .ds-button:not([data-off]):hover { background-color: var(--color-sunken); } }
+/* In a card or a panel it stays at the foot of that, and the room for it opens as it comes. */
+.ds-selection[data-within] { position: sticky; z-index: 4; bottom: 0; height: auto; animation: ds-selection-open var(--motion-enter); }
+.ds-selection[data-within][data-leaving] { animation: ds-selection-shut var(--motion-leave) forwards; }
+.ds-selection[data-within] > .ds-selection-in { container-type: inline-size; overflow: clip; overflow-clip-margin: var(--space-tight); }
+.ds-selection[data-within] .ds-selection-bar { position: relative; inset: auto; width: 100%; min-width: 0; max-width: none; margin-block: var(--space-related) var(--space-pair); }
+@keyframes ds-selection-in { from { transform: translateY(calc(100% + 2 * var(--space-block))); } }
+@keyframes ds-selection-out { to { transform: translateY(calc(100% + 2 * var(--space-block))); } }
+@keyframes ds-selection-open { from { grid-template-rows: 0fr; } }
+@keyframes ds-selection-shut { to { grid-template-rows: 0fr; } }
+@media (prefers-reduced-motion: reduce) {
+  @keyframes ds-selection-in { from { opacity: 0; } }
+  @keyframes ds-selection-out { to { opacity: 0; } }
+  @keyframes ds-selection-open { from { opacity: 0; } }
+  @keyframes ds-selection-shut { to { opacity: 0; } }
+}
+/* On a phone there is room for the icons. Their words are still read aloud. */
+@media (max-width: 599.98px) {
+  .ds-selection:not([data-within]) .ds-selection-bar { width: calc(100% - 2 * var(--space-group)); }
+  .ds-selection:not([data-within]) .ds-chosen-acts .ds-button:has(> .ds-icon, > .ds-spinner) { width: var(--size-control-md); padding: 0; }
+  .ds-selection:not([data-within]) .ds-chosen-acts .ds-button:has(> .ds-icon, > .ds-spinner) > .ds-button-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@container (max-width: 30rem) {
+  .ds-chosen-acts .ds-button:has(> .ds-icon, > .ds-spinner) { width: var(--size-control-md); padding: 0; }
+  .ds-chosen-acts .ds-button:has(> .ds-icon, > .ds-spinner) > .ds-button-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (forced-colors: active) { .ds-selection-bar { border: var(--border-focus) solid CanvasText; } }

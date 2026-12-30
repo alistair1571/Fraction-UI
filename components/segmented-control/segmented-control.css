@@ -1,0 +1,37 @@
+.ds-segments { --ds-edge: calc(2 * var(--space-pair)); position: relative; display: inline-flex; flex: none; width: fit-content; max-width: 100%; box-sizing: border-box; padding: var(--ds-edge); border-radius: var(--radius-control); background-color: var(--color-canvas); box-shadow: inset 0 0 0 var(--border-card) var(--color-line-soft); isolation: isolate; }
+.ds-segments[data-size='md'] { min-height: var(--size-control-md); }
+.ds-segments[data-size='sm'] { min-height: var(--size-control-sm); }
+.ds-segments[data-full] { display: flex; width: 100%; }
+.ds-segment {
+  position: relative; display: grid; place-items: center; padding-inline: var(--space-group); cursor: pointer; white-space: nowrap; text-align: center; border: var(--border-card) solid transparent; border-radius: max(0rem, calc(var(--radius-control) - var(--ds-edge))); color: var(--color-ink-muted);
+  font: var(--text-button); letter-spacing: var(--text-button-tracking); text-transform: var(--text-button-case); transition: color var(--motion-effect-fast);
+}
+.ds-segments[data-full] > .ds-segment { flex: 1 1 0; min-width: 0; }
+/* Covers its part, so the whole of it can be pressed and focused, without being seen. */
+.ds-segment-input { appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; cursor: inherit; border-radius: inherit; }
+.ds-segment[data-on] { color: var(--color-ink); }
+.ds-segments:not([data-ready]) > .ds-segment[data-on], .ds-segments-tile { background-color: var(--color-surface); border-color: var(--color-line); box-shadow: var(--shadow-control); }
+.ds-segments-tile {
+  position: absolute; z-index: -1; left: 0; top: var(--ds-edge); bottom: var(--ds-edge); width: var(--ds-width); transform: translateX(var(--ds-x)); border: var(--border-card) solid var(--color-line); border-radius: max(0rem, calc(var(--radius-control) - var(--ds-edge)));
+  transition: transform var(--motion-move-fast), width var(--motion-move-fast);
+}
+@media (hover: hover) { .ds-segment:hover { color: var(--color-ink); } }
+.ds-segment-input:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: 0; }
+@media (forced-colors: active) { .ds-segment[data-on] { border-color: Highlight; } }
+/* A new appearance spreads from the control in a circle. See useAppearance. */
+:root[data-spreading]::view-transition-old(root), :root[data-spreading]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.ds-segment[data-icon] { display: flex; align-items: center; justify-content: center; gap: var(--space-tight); }
+/* An icon each, and the word on the chosen one. Its word is as wide as the widest, so the whole control keeps one width. */
+.ds-segments[data-few] { --ds-small: calc(var(--size-icon-md) + 2 * var(--space-related) + 2 * var(--border-card)); }
+.ds-segments[data-few] .ds-segment { gap: 0; padding-inline: var(--space-related); height: 100%; width: var(--ds-small); overflow: hidden; justify-content: flex-start; transition: color var(--motion-effect-fast), width var(--motion-move-fast); }
+.ds-segments[data-few] .ds-segment[data-on] { width: calc(var(--ds-small) + var(--ds-word, max-content) + var(--space-related) + var(--space-pair)); }
+.ds-segments[data-few]:not([data-ready]) .ds-segment[data-on] { width: auto; background-color: var(--color-surface); border-color: var(--color-line); box-shadow: var(--shadow-control); }
+/* Its word starts just past the edge of a small part, so none of it shows there. */
+.ds-segment-word { flex: none; padding-inline-start: var(--space-related); }
+.ds-segment-word > span { display: block; width: max-content; }
+/* The word is there or it is behind the edge. It does not fade. */
+.ds-segments[data-few]:not([data-ready]) .ds-segment:not([data-on]) > .ds-segment-word { visibility: hidden; }
+.ds-segments[data-few] > .ds-segments-tile { width: calc(var(--ds-small) + var(--ds-word) + var(--space-related) + var(--space-pair)); transform: translateX(calc(var(--ds-edge) + var(--ds-at) * var(--ds-small))); }
+.ds-segments[data-few][data-full] > .ds-tooltip-around:has([data-on]) { flex: 1; }
+.ds-segments[data-few][data-full] .ds-segment[data-on] { width: 100%; }
+.ds-segments[data-few][data-full] > .ds-segments-tile { width: calc(100% - 2 * var(--ds-edge) - var(--ds-others) * var(--ds-small)); }

@@ -1,0 +1,8 @@
+.ds-picture { position: relative; display: block; width: 100%; height: 100%; overflow: clip; background-color: var(--color-sunken); }
+.ds-picture[data-bare] { background: none; }
+.ds-picture > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.ds-picture[data-fit='contain'] > img { object-fit: contain; }
+/* Its place is kept, and it fades in once it is there. One that was there from the start does not perform. */
+.ds-picture > img[data-state='waiting'] { opacity: 0; }
+.ds-picture > img[data-state='came'] { animation: ds-fade var(--motion-effect); }
+.ds-picture-words { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--space-group); overflow: hidden; color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-align: center; }

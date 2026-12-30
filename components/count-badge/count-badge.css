@@ -1,0 +1,8 @@
+.ds-count { display: inline-block; box-sizing: border-box; min-width: 1.25rem; padding: var(--space-pair) var(--space-tight); text-align: center; white-space: nowrap; border-radius: 1rem; background-color: var(--color-action); color: var(--color-on-action); font: var(--text-micro); letter-spacing: var(--text-micro-tracking); font-variant-numeric: tabular-nums; }
+.ds-count[data-moved] { animation: ds-pop var(--motion-touch); }
+.ds-count[data-dot] { min-width: 0; width: 0.5rem; height: 0.5rem; padding: 0; }
+.ds-count-alone { position: relative; display: inline-flex; flex: none; align-items: center; }
+.ds-count-on { position: relative; display: inline-flex; flex: none; }
+/* Over the corner of the icon, with a ring so it stands clear of it. Presses go through to the control. */
+.ds-count-on > .ds-count { position: absolute; bottom: 58%; inset-inline-start: 58%; min-width: 1rem; padding: 0 calc(2 * var(--space-pair)); pointer-events: none; box-shadow: 0 0 0 var(--border-focus) var(--color-surface); }
+.ds-count-on > .ds-count[data-dot] { padding: 0; min-width: 0; }

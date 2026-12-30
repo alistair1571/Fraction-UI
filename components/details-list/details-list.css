@@ -1,0 +1,17 @@
+.ds-details { container-type: inline-size; min-width: 0; color: var(--color-ink); font: var(--text-small); letter-spacing: var(--text-small-tracking); text-transform: var(--text-small-case); }
+.ds-details-list { display: grid; grid-template-columns: fit-content(40%) minmax(0, 1fr); gap: var(--space-group) var(--space-block); margin: 0; }
+.ds-details-line { display: grid; grid-column: span 2; grid-template-columns: subgrid; align-items: start; min-width: 0; }
+.ds-details-line > dt { min-width: min(6rem, 100%); color: var(--color-ink-muted); overflow-wrap: anywhere; }
+.ds-details-line > dd { min-width: 0; margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.ds-details-list[data-columns='2'] { grid-template-columns: repeat(2, fit-content(20%) minmax(0, 1fr)); }
+.ds-details-none { color: var(--color-ink-muted); }
+/* Under a finger the link takes presses from the room above and below its line. */
+@media (pointer: coarse) { .ds-details .ds-link { position: relative; display: inline-block; } .ds-details .ds-link::after { content: ''; position: absolute; inset: -0.6875rem 0; } }
+/* As high as the line it sits on, so a value that can be copied takes no more room than one that cannot. */
+.ds-details-copy { display: inline-flex; align-items: center; height: 1lh; margin-inline-start: var(--space-pair); vertical-align: top; color: var(--color-ink-muted); transition: opacity var(--motion-effect-fast); }
+@media (hover: hover) { .ds-details-copy { opacity: 0; } .ds-details-line:hover .ds-details-copy, .ds-details-copy:focus-within, .ds-details-copy:has([data-state]) { opacity: 1; } }
+.ds-details-wait { display: flex; align-items: center; width: var(--ds-width); height: 1lh; animation: ds-fade var(--motion-effect) 300ms both; }
+.ds-details-wait::before { content: ''; flex: 1; height: 0.7em; border-radius: var(--radius-tag); background-color: var(--color-sunken); }
+@container (max-width: 40rem) { .ds-details-list[data-columns='2'] { grid-template-columns: fit-content(40%) minmax(0, 1fr); } }
+@container (max-width: 20rem) { .ds-details-list.ds-details-list { grid-template-columns: minmax(0, 1fr); } .ds-details-line { grid-column: auto; row-gap: var(--space-pair); } }
+@media (forced-colors: active) { .ds-details-wait::before { background-color: GrayText; } }

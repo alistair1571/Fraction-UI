@@ -1,0 +1,11 @@
+/* The copy behind the field has the same letters in the same places. Only its grounds are seen. */
+.ds-mention-field { position: relative; display: grid; flex: 1; min-width: 0; }
+.ds-mention-field > textarea { position: relative; grid-area: 1 / 1; }
+.ds-mention-back { grid-area: 1 / 1; min-width: 0; height: 100%; min-height: 0; contain: size; overflow: hidden; color: transparent; white-space: pre-wrap; overflow-wrap: break-word; user-select: none; pointer-events: none; }
+.ds-mention-back > mark, .ds-mention { color: inherit; background: linear-gradient(var(--color-sunken), var(--color-sunken)) no-repeat 0 / 100% 100%; border-radius: var(--radius-tag); box-shadow: 0 0 0 var(--space-pair) var(--color-sunken); }
+/* The ground grows under a name that has just been chosen. */
+.ds-mention-back > mark[data-fresh], .ds-mention[data-fresh] { animation: ds-mention var(--motion-move-fast), ds-mention-edge var(--motion-effect); }
+@keyframes ds-mention { from { background-size: 0 100%; } }
+@keyframes ds-mention-edge { from { box-shadow: 0 0 0 var(--space-pair) transparent; } }
+.ds-mention-list { width: 16rem; }
+@media (prefers-reduced-motion: reduce) { @keyframes ds-mention { from { background-color: transparent; } } }

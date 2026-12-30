@@ -1,0 +1,27 @@
+.ds-hero { container-type: inline-size; position: relative; width: 100%; }
+/* Behind the whole page, and still as it scrolls. It shows wherever nothing has its own background. */
+.ds-hero[data-wash]::before { content: ''; position: fixed; z-index: -1; inset: 0; background: var(--backdrop); pointer-events: none; }
+/* The light is behind every section and the header, where the usual muted colour is too faint to read. */
+body:has(.ds-hero[data-wash]) { --color-ink-muted: color-mix(in srgb, var(--color-ink) 68%, var(--color-canvas)); }
+.ds-hero[data-wash] :is(.ds-say-text, .ds-say-terms) { color: var(--color-ink); }
+.ds-hero-in { display: grid; align-items: center; gap: var(--space-section); padding-block: calc(var(--space-section) + var(--space-inset)); }
+.ds-hero-in > * { min-width: 0; }
+.ds-hero .ds-say-title { font: var(--text-display); letter-spacing: var(--text-display-tracking); text-transform: var(--text-display-case); }
+.ds-hero[data-look='above'] .ds-say-title { max-width: 18ch; }
+.ds-hero[data-look='words'] .ds-say-title { max-width: 14ch; }
+/* One deep shadow. What is too wide is cut at the right edge and not shrunk. */
+.ds-hero-picture { border-radius: var(--radius-card); box-shadow: var(--shadow-overlay); overflow: clip; }
+.ds-hero-picture > img { display: block; width: 100%; height: auto; }
+.ds-hero-picture > .ds-card { box-shadow: none; }
+/* A title that parts. The edges of the picture are the edges of the two lines, so all of it is one movement. */
+.ds-hero-parts { justify-items: center; text-align: center; }
+.ds-hero-parts > .ds-say-do { justify-content: center; }
+.ds-hero-halves { display: grid; justify-items: center; gap: var(--space-related); width: 100%; }
+.ds-hero-inside { position: relative; width: min(100%, 35rem); height: 0.625rem; overflow: clip; border-radius: var(--radius-tag); transition: height var(--motion-move-fast), border-radius var(--motion-move-fast); }
+.ds-hero-parts[data-open] .ds-hero-inside { height: 18.75rem; border-radius: var(--radius-card); transition: height var(--motion-move), border-radius var(--motion-move); }
+.ds-hero-inside > div { position: absolute; inset: 50% 0 auto; height: 18.75rem; translate: 0 -50%; }
+.ds-hero-inside > div > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { .ds-hero-parts[data-open] .ds-hero-inside > div { animation: ds-fade var(--motion-effect-slow); } }
+@container (max-width: 37.5rem) { .ds-hero-parts[data-open] .ds-hero-inside, .ds-hero-inside > div { height: 13.125rem; } .ds-say-do > .ds-hero-look, .ds-hero-look > .ds-button { width: 100%; min-height: var(--size-row); } }
+@container (min-width: 56rem) { .ds-hero[data-look='beside'] > .ds-hero-in { grid-template-columns: 1.1fr 1fr; gap: calc(var(--space-section) + var(--space-inset)); } }
+@container (max-width: 45rem) { .ds-hero-in { gap: calc(2 * var(--space-inset)); padding-block: calc(2 * var(--space-inset)); } }

@@ -1,0 +1,51 @@
+.ds-prompt-around { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; width: 100%; min-width: 0; }
+.ds-prompt { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding: var(--space-tight); cursor: text; color: var(--color-ink); background-color: var(--color-surface); border: var(--border-control) solid var(--color-control-line); border-radius: var(--radius-card); box-shadow: var(--shadow-card); outline: var(--border-focus) solid transparent; outline-offset: var(--border-focus); transition: border-color var(--motion-effect-fast), background-color var(--motion-effect-fast), outline-color var(--motion-effect-fast), outline-offset var(--motion-move-fast); }
+.ds-prompt[data-row]:not(:has(.ds-prompt-files)) { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+@media (hover: hover) { .ds-prompt:not([data-off]):hover { border-color: color-mix(in srgb, var(--color-ink-muted) 50%, var(--color-control-line)); } }
+.ds-prompt:has(textarea:focus) { outline-color: var(--color-focus); outline-offset: calc(-1 * var(--border-control)); }
+.ds-prompt[data-off] { cursor: not-allowed; background-color: var(--color-sunken); box-shadow: none; }
+.ds-prompt[data-over] { border-style: dashed; border-color: var(--color-ink); }
+.ds-prompt-words { font: var(--text-body); letter-spacing: var(--text-body-tracking); }
+.ds-prompt-words > textarea { display: block; width: 100%; min-width: 0; box-sizing: border-box; min-height: calc(1lh + 0.5rem); max-height: calc(8lh + 0.5rem); margin: 0; padding: 0.25rem var(--space-related); border: 0; outline: 0; resize: none; appearance: none; background: none; color: inherit; font: inherit; letter-spacing: inherit; field-sizing: content; overflow-y: auto; scrollbar-width: thin; }
+.ds-prompt-words > .ds-mention-back { box-sizing: border-box; padding: 0.25rem var(--space-related); }
+.ds-prompt-words > textarea::placeholder { color: var(--color-ink-muted); opacity: 1; }
+.ds-prompt-words > textarea:disabled { cursor: inherit; -webkit-text-fill-color: var(--color-ink-muted); }
+.ds-prompt-end { display: flex; align-items: center; gap: var(--space-pair); }
+.ds-prompt-end > .ds-icon-button { color: var(--color-ink-muted); }
+.ds-prompt-choice { display: inline-flex; align-items: center; gap: var(--space-pair); min-width: 0; height: var(--size-control-sm); padding: 0 var(--space-related); border: 0; border-radius: var(--radius-button); background: none; color: var(--color-ink-muted); cursor: pointer; font: var(--text-button); letter-spacing: var(--text-button-tracking); transition: background-color var(--motion-effect-fast), color var(--motion-effect-fast); }
+.ds-prompt-choice > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; animation: ds-fade var(--motion-effect); }
+.ds-prompt-choice[aria-expanded='true'] > .ds-icon { transform: rotate(180deg); }
+.ds-prompt-choice > .ds-icon { transition: transform var(--motion-move-fast); }
+@media (hover: hover) { .ds-prompt-choice:hover { background-color: var(--color-sunken); color: var(--color-ink); } }
+.ds-prompt-count { margin-inline-start: auto; padding-inline: var(--space-related); color: var(--color-ink-muted); font: var(--text-caption); font-variant-numeric: tabular-nums; }
+.ds-prompt-count[data-over] { color: var(--color-negative); }
+.ds-prompt-count + .ds-prompt-send { margin-inline-start: 0; }
+/* The arrow leaves upwards as the square comes in, inside the same button. */
+.ds-prompt-send { position: relative; display: grid; place-items: center; flex: none; overflow: hidden; width: var(--size-control-sm); height: var(--size-control-sm); margin-inline-start: auto; padding: 0; border: 0; border-radius: var(--radius-button); background-color: var(--color-sunken); color: var(--color-ink-muted); cursor: pointer; transition: background-color var(--motion-effect-fast), color var(--motion-effect-fast), transform var(--motion-touch); }
+.ds-prompt-send:is([data-ready], [data-stop]) { background-color: var(--color-action); color: var(--color-on-action); }
+.ds-prompt-send[aria-disabled] { cursor: default; }
+.ds-prompt-send:not([aria-disabled]):active { transform: scale(calc(var(--motion-press-scale) - 0.05)); }
+.ds-prompt-send > * { grid-area: 1 / 1; transition: transform var(--motion-move-fast), opacity var(--motion-effect-fast); }
+.ds-prompt-send > i { width: 0.625rem; height: 0.625rem; border-radius: var(--space-pair); background-color: currentColor; transform: translateY(200%); opacity: 0; }
+.ds-prompt-send[data-stop] > .ds-icon { transform: translateY(-140%); opacity: 0; }
+.ds-prompt-send[data-stop] > i { transform: none; opacity: 1; }
+@media (hover: hover) { .ds-prompt-send:is([data-ready], [data-stop]):hover { background-color: color-mix(in srgb, var(--color-action) 86%, var(--color-surface)); } }
+.ds-prompt :is(.ds-prompt-send, .ds-prompt-choice):focus-visible, .ds-prompt-starters > button:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }
+.ds-prompt-files { position: relative; display: flex; flex-wrap: wrap; gap: var(--space-tight); margin: 0 0 var(--space-tight); padding: 0; list-style: none; }
+.ds-prompt-file { position: relative; display: flex; align-items: center; gap: var(--space-related); max-width: 15rem; height: var(--size-control-lg); padding-inline: var(--space-related) var(--space-pair); overflow: hidden; border: var(--border-control) solid var(--color-line); border-radius: var(--radius-button); font: var(--text-caption); }
+.ds-prompt-file > .ds-icon { flex: none; color: var(--color-ink-muted); }
+.ds-prompt-file > img { flex: none; width: 1.75rem; height: 1.75rem; object-fit: cover; border-radius: var(--radius-tag); margin-inline-start: calc(-1 * var(--space-pair)); }
+.ds-prompt-file > span { display: grid; min-width: 0; }
+.ds-prompt-file > span > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: inherit; }
+.ds-prompt-file small, .ds-prompt-file[data-failed] > .ds-icon { color: var(--color-negative); }
+.ds-prompt-file > i { position: absolute; inset: auto 0 0; height: var(--border-focus); background-color: var(--color-ink); transform-origin: left; transition: transform var(--motion-move-slow), opacity var(--motion-effect-slow); }
+.ds-prompt-file > i[data-done] { opacity: 0; transition-delay: 0ms, 300ms; }
+.ds-prompt-drop { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; border-radius: inherit; background-color: color-mix(in srgb, var(--color-surface) 92%, transparent); font: var(--text-strong); animation: ds-fade var(--motion-effect-fast); pointer-events: none; }
+.ds-prompt-starters { display: flex; flex-wrap: wrap; gap: var(--space-related); padding: var(--space-pair) var(--space-pair) var(--space-group); }
+.ds-prompt-starters > button { padding: var(--space-tight) var(--space-group); text-align: start; color: var(--color-ink); background-color: var(--color-surface); border: var(--border-control) solid var(--color-control-line); border-radius: var(--radius-control); cursor: pointer; font: var(--text-small); letter-spacing: var(--text-small-tracking); transition: background-color var(--motion-effect-fast), transform var(--motion-touch); animation: ds-rise var(--motion-enter-small) backwards; }
+.ds-prompt-starters > button:nth-child(2) { animation-delay: var(--motion-step); }
+.ds-prompt-starters > button:nth-child(3) { animation-delay: calc(2 * var(--motion-step)); }
+.ds-prompt-starters > button:active { transform: scale(var(--motion-press-scale)); }
+@media (hover: hover) { .ds-prompt-starters > button:hover { background-color: var(--color-sunken); } }
+.ds-prompt-note { margin: 0; padding: var(--space-related) var(--space-related) 0; color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); }
+@media (pointer: coarse) { .ds-prompt-send, .ds-prompt-end > .ds-icon-button, .ds-prompt-choice { min-width: var(--size-control-lg); height: var(--size-control-lg); } }

@@ -1,0 +1,36 @@
+/* Nothing for the first 300 milliseconds, so a quick load never flickers. */
+.ds-skeleton { min-width: 0; animation: ds-skeleton-in var(--motion-effect) 300ms both; }
+.ds-skeleton-item { position: relative; }
+.ds-skeleton-blocks { display: flex; align-items: center; gap: var(--space-group); }
+.ds-skeleton[data-shape='rows'] > .ds-skeleton-item { padding: var(--space-related) var(--space-inset); }
+.ds-skeleton[data-shape='rows'] > .ds-skeleton-item + .ds-skeleton-item { border-top: var(--border-divider) solid var(--color-line); }
+/* In a narrow row the value goes under the title, at the same width as in ListRow. */
+.ds-skeleton-body { container-type: inline-size; flex: 1; min-width: 0; }
+.ds-skeleton-row { display: flex; align-items: center; gap: var(--space-group); }
+@container (max-width: 16em) { .ds-skeleton-row { flex-direction: column; align-items: stretch; gap: var(--space-pair); } }
+.ds-skeleton-pair { display: grid; flex: 1; gap: var(--space-pair); min-width: 0; }
+/* Each block sits in a line of the text it stands for, so the height is the same. */
+.ds-skeleton-line { display: flex; align-items: center; flex: none; width: var(--ds-width); max-width: 100%; height: 1lh; font: var(--text-strong); }
+.ds-skeleton-line::before { content: ''; flex: 1; height: 0.7em; border-radius: var(--radius-tag); background-color: var(--color-sunken); }
+.ds-skeleton-pair > :last-child { font: var(--text-caption); }
+.ds-skeleton[data-shape='text'] .ds-skeleton-line { font: var(--text-small); }
+.ds-skeleton[data-shape='figure'] .ds-skeleton-line { font: var(--text-figure); }
+.ds-skeleton-picture { flex: none; width: calc(var(--size-icon-lg) * 4 / 3); aspect-ratio: 1; border-radius: 50%; background-color: var(--color-sunken); }
+.ds-skeleton-label { position: absolute; inset: 0; display: flex; align-items: center; padding-inline: inherit; color: var(--color-ink-muted); font: var(--text-small); letter-spacing: var(--text-small-tracking); text-transform: var(--text-small-case); animation: ds-skeleton-in 0s 5s both; }
+.ds-skeleton[data-shape='rows'] .ds-skeleton-label { padding-inline: var(--space-inset); }
+.ds-skeleton-item:first-child > .ds-skeleton-blocks { animation: ds-skeleton-out 0s 5s both; }
+/* A slow, faint pulse that runs from the top left to the bottom right, so it is clear that something is on its way. */
+:is(.ds-skeleton-line::before, .ds-skeleton-picture) { animation: ds-skeleton-pulse 1.8s ease-in-out calc(var(--ds-nth, 0) * 120ms) infinite; }
+.ds-skeleton-pair > :last-child::before { animation-delay: calc(var(--ds-nth, 0) * 120ms + 80ms); }
+.ds-skeleton-row > .ds-skeleton-line::before { animation-delay: calc(var(--ds-nth, 0) * 120ms + 200ms); }
+@keyframes ds-skeleton-pulse { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { :is(.ds-skeleton-line::before, .ds-skeleton-picture) { animation: none; } }
+@keyframes ds-skeleton-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ds-skeleton-out { from { opacity: 1; } to { opacity: 0; } }
+@media (forced-colors: active) { .ds-skeleton-line::before, .ds-skeleton-picture { background-color: GrayText; } }
+/* With the content inside. The blocks lie over it while they take its shape. */
+.ds-skeleton-around { position: relative; min-width: 0; }
+.ds-skeleton-held[data-leaving] { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ds-skeleton-held[data-leaving] > .ds-skeleton { visibility: hidden; }
+.ds-skeleton-bone { position: absolute; border-radius: var(--radius-tag); background-color: var(--color-sunken); }
+.ds-skeleton-bone[data-round] { border-radius: 50%; }

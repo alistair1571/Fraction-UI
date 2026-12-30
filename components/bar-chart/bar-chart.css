@@ -1,0 +1,32 @@
+.ds-bar { transition: opacity var(--motion-effect-fast); }
+.ds-bar[data-dim] { opacity: 0.35; }
+.ds-bar > path { fill: var(--ds-hue); transition: fill var(--motion-effect-fast); }
+.ds-chart-grid[data-zero] { stroke: color-mix(in srgb, var(--color-ink-muted) 50%, var(--color-line)); }
+.ds-bar-around { min-width: 0; }
+.ds-bar-hit { position: absolute; inset-block: 0; padding: 0; border: 0; border-radius: var(--radius-tag); background: none; cursor: pointer; }
+.ds-bar-hit:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+.ds-bar-rows { container-type: inline-size; display: grid; gap: var(--space-related); }
+.ds-bar-row { display: grid; grid-template-columns: minmax(0, 6rem) minmax(0, 1fr); align-items: center; gap: var(--space-group); width: 100%; padding: 0; border: 0; border-radius: var(--radius-tag); background: none; color: var(--color-ink); font: var(--text-small); letter-spacing: var(--text-small-tracking); text-transform: var(--text-small-case); text-align: start; transition: color var(--motion-effect-fast); }
+button.ds-bar-row { cursor: pointer; }
+.ds-bar-row:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus); }
+.ds-bar-row[data-dim] { color: var(--color-ink-muted); }
+.ds-bar-row[data-dim] :is(.ds-bar-lying, .ds-bar-parts) { opacity: 0.35; }
+.ds-bar-name { overflow-wrap: anywhere; }
+@media (hover: hover) { button.ds-bar-row[data-on] > .ds-bar-name { text-decoration: underline; text-underline-offset: 0.2em; } }
+/* Room at the end for the amount of the longest bar. */
+.ds-bar-tracks { display: grid; gap: var(--space-pair); padding-inline-end: calc(var(--ds-end) + var(--space-related)); }
+.ds-bar-track { position: relative; height: calc(var(--space-pair) * 10); }
+.ds-bar-track > b { position: absolute; top: 50%; padding-inline-start: var(--space-related); z-index: 1; translate: 0 -50%; white-space: nowrap; background: linear-gradient(var(--color-surface) 0 0) content-box; font: var(--text-strong); font-variant-numeric: tabular-nums; transition: left var(--motion-move); }
+.ds-bar-lying { position: absolute; inset-block: 0; border-radius: 0 var(--radius-tag) var(--radius-tag) 0; background-color: var(--ds-hue); transition: opacity var(--motion-effect-fast), left var(--motion-move), width var(--motion-move), background-color var(--motion-effect-fast); }
+.ds-bar-lying[data-below] { border-radius: var(--radius-tag) 0 0 var(--radius-tag); }
+.ds-bar-parts { position: absolute; inset-block: 0; left: 0; display: flex; gap: var(--space-pair); overflow: clip; border-radius: 0 var(--radius-tag) var(--radius-tag) 0; transition: width var(--motion-move), opacity var(--motion-effect-fast); }
+.ds-bar-parts > i { flex: 1 1 0; min-width: 0; background-color: var(--ds-hue); transition: flex-grow var(--motion-move), background-color var(--motion-effect-fast); }
+/* A piece in every row, which together make one dashed line. */
+.ds-bar-goal-line { position: absolute; inset-block: calc(-1 * var(--space-tight)); border-inline-start: var(--border-focus) dashed var(--color-ink-muted); }
+.ds-bar-goal { color: var(--color-ink-muted); font: var(--text-caption); }
+@container (max-width: 22rem) { .ds-bar-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-pair); } }
+.ds-bar-in[data-hue='1'] { fill: var(--color-on-data1); }
+.ds-bar-in[data-hue='2'] { fill: var(--color-on-data2); }
+.ds-bar-in[data-hue='3'] { fill: var(--color-on-data3); }
+.ds-bar-in[data-hue='4'] { fill: var(--color-on-data4); }
+.ds-bar-in[data-hue='5'] { fill: var(--color-on-data5); }

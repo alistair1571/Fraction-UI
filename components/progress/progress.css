@@ -1,0 +1,22 @@
+.ds-progress { position: relative; display: grid; gap: var(--space-related); min-width: 0; color: var(--color-ink); }
+.ds-progress-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-pair) var(--space-group); }
+.ds-progress-label { font: var(--text-strong); letter-spacing: var(--text-strong-tracking); text-transform: var(--text-strong-case); }
+.ds-progress-amount, .ds-progress-detail { color: var(--color-ink-muted); font: var(--text-caption); letter-spacing: var(--text-caption-tracking); text-transform: var(--text-caption-case); font-variant-numeric: tabular-nums; }
+.ds-progress-line { height: calc(2 * var(--space-pair)); overflow: hidden; border-radius: var(--space-pair); background-color: var(--color-line); }
+.ds-progress-part { display: block; width: var(--ds-part); height: 100%; border-radius: inherit; background-color: var(--color-ink); transition: width var(--motion-move); }
+.ds-progress[data-tone='caution'] .ds-progress-part { background-color: var(--color-caution); }
+.ds-progress[data-tone='negative'] .ds-progress-part { background-color: var(--color-negative); }
+.ds-progress-part[data-unknown] { width: 30%; animation: ds-progress 1.6s ease-in-out infinite; }
+@keyframes ds-progress { from { transform: translateX(-100%); } to { transform: translateX(334%); } }
+/* Held still, a short piece would read as a real amount. A faint full line does not. */
+@media (prefers-reduced-motion: reduce) { .ds-progress-part[data-unknown] { width: 100%; opacity: 0.35; animation: none; } }
+@media (forced-colors: active) { .ds-progress-line { border: var(--border-control) solid CanvasText; } .ds-progress-part { background-color: Highlight; } }
+/* In one line: a ring before the words, or a light that passes through them. */
+.ds-progress-small { position: relative; display: flex; align-items: center; gap: var(--space-related); min-width: 0; color: var(--color-ink); font: var(--text-small); letter-spacing: var(--text-small-tracking); text-transform: var(--text-small-case); }
+.ds-progress-mark { flex: none; display: grid; place-items: center; height: 1lh; align-self: flex-start; }
+.ds-progress-words { min-width: 0; overflow-wrap: anywhere; }
+[data-look='words'] > .ds-progress-words { color: transparent; background: linear-gradient(100deg, var(--color-ink-muted) 40%, var(--color-ink) 50%, var(--color-ink-muted) 60%) 100% 0 / 300% 100%; background-clip: text; -webkit-background-clip: text; animation: ds-progress-light 2.6s linear infinite; }
+@keyframes ds-progress-light { from { background-position: 100% 0; } 77%, to { background-position: 0 0; } }
+/* The words say that it is working. */
+@media (prefers-reduced-motion: reduce) { [data-look='words'] > .ds-progress-words { color: var(--color-ink-muted); background: none; animation: none; } }
+@media (forced-colors: active) { [data-look='words'] > .ds-progress-words { color: CanvasText; background: none; animation: none; } }

@@ -1,0 +1,19 @@
+.ds-input[data-tags] { position: relative; flex-wrap: wrap; align-content: flex-start; max-height: calc(var(--ds-lines, 5) * (var(--size-control-sm) + var(--space-pair)) + 2 * var(--space-tight)); padding-block: calc(var(--space-tight) - var(--border-control)); overflow-y: auto; scrollbar-width: thin; }
+.ds-input[data-tags]:has(.ds-tag) { padding-inline-start: var(--space-tight); }
+.ds-input[data-tags] > .ds-input-control { flex: 1 1 4.5rem; width: 4.5rem; min-height: calc(var(--size-control-sm) - 2 * var(--space-pair)); }
+.ds-input[data-tags]:has(.ds-tag) > .ds-input-control { padding-inline-start: var(--space-tight); }
+.ds-tags { display: contents; list-style: none; }
+.ds-tag {
+  display: flex; align-items: center; min-width: 0; max-width: 100%; min-height: calc(var(--size-control-sm) - 2 * var(--space-pair)); padding-inline-start: var(--space-related); border-radius: var(--radius-tag); background-color: var(--color-soft); color: var(--color-ink); cursor: default;
+  font: var(--text-strong); letter-spacing: var(--text-strong-tracking); transition: background-color var(--motion-effect-fast), color var(--motion-effect-fast);
+}
+/* Backspace has reached it, and a second press takes it away. */
+.ds-tag[data-lit] { background-color: var(--color-action); color: var(--color-on-action); }
+.ds-tag[data-wrong] { color: var(--color-negative); }
+.ds-tag-fix { display: flex; align-items: center; gap: var(--space-tight); min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.ds-tag-remove { display: grid; place-items: center; flex: none; align-self: stretch; min-width: calc(var(--size-icon-lg) + var(--space-pair)); padding: 0; border: 0; background: none; color: var(--color-ink-muted); cursor: pointer; border-radius: var(--radius-tag); transition: color var(--motion-effect-fast); }
+.ds-tag-remove > .ds-icon { transition: transform var(--motion-touch); }
+.ds-tag:is([data-lit], [data-wrong]) > .ds-tag-remove { color: inherit; }
+@media (hover: hover) { .ds-tag:not([data-lit]) > .ds-tag-remove:hover { color: var(--color-ink); } .ds-tag-remove:hover > .ds-icon { transform: rotate(90deg); } }
+.ds-tag :is(.ds-tag-remove, .ds-tag-fix):focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+.ds-input[data-off] > .ds-tags > .ds-tag { padding-inline-end: var(--space-related); color: inherit; background-color: var(--color-surface); }

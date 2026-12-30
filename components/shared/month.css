@@ -1,0 +1,50 @@
+.ds-month { --ds-day: calc(var(--size-icon-lg) * 1.5); position: relative; flex: none; width: fit-content; margin-inline: auto; }
+.ds-month-ends { position: absolute; z-index: 2; top: 0; inset-inline-end: 0; display: flex; }
+.ds-month-name { display: flex; align-items: center; min-height: var(--size-control-sm); padding-inline-start: var(--space-related); margin-bottom: var(--space-pair); font: var(--text-strong); letter-spacing: var(--text-strong-tracking); text-transform: var(--text-strong-case); }
+.ds-month-view { position: relative; }
+.ds-month-page { position: relative; --ds-corner: var(--radius-button); display: flex; gap: var(--space-block); }
+.ds-month-one { flex: 1; min-width: 0; }
+.ds-month-grid { border-collapse: collapse; }
+.ds-month-weekday { width: var(--ds-day); height: var(--ds-day); padding: 0; color: var(--color-ink-muted); font: var(--text-micro); letter-spacing: var(--text-micro-tracking); text-align: center; }
+.ds-month-cell { position: relative; padding: 0; }
+.ds-day {
+  position: relative; display: grid; place-content: center; justify-items: center; width: var(--ds-day); height: var(--ds-day); padding: 0; border: 0; border-radius: var(--radius-button); background-color: transparent; color: var(--color-ink);
+  font: var(--text-button); letter-spacing: var(--text-button-tracking); font-variant-numeric: tabular-nums; transition: background-color var(--motion-effect-fast), color var(--motion-effect-fast), transform var(--motion-touch);
+}
+button.ds-day { cursor: pointer; }
+.ds-day[aria-current]::after { content: ''; position: absolute; bottom: var(--space-tight); width: var(--border-focus); height: var(--border-focus); border: var(--border-control) solid currentColor; border-radius: 50%; background-color: currentColor; }
+.ds-day-note { min-height: 1lh; font: var(--text-micro); letter-spacing: var(--text-micro-tracking); color: var(--color-ink-muted); transition: color var(--motion-effect-fast); }
+.ds-day:has(.ds-day-note) { height: calc(var(--ds-day) * 1.4); }
+/* Drawn here, because the name of the day already says it. */
+.ds-day-note::after { content: attr(data-note); }
+.ds-day[aria-current]:has(.ds-day-note)::after { bottom: var(--space-pair); }
+@media (hover: hover) { button.ds-day:not([aria-disabled], [data-on]):hover { background-color: var(--color-sunken); } }
+button.ds-day:not([aria-disabled]):active { transform: scale(0.9); }
+.ds-day[aria-disabled] { cursor: not-allowed; color: var(--color-ink-muted); font-weight: var(--weight-light); }
+.ds-day[aria-disabled] > .ds-day-number { text-decoration: line-through; }
+/* The fill is one mark that travels from day to day. See Glide. In a range each end has its own. */
+.ds-day[data-on] { color: var(--color-on-action); }
+.ds-day[data-on] > .ds-day-note { color: inherit; }
+.ds-month-page:not(:has(> .ds-glide)) .ds-day[data-on] { background-color: var(--color-action); animation: ds-grow var(--motion-enter-small); }
+.ds-day:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+.ds-day[data-on]:focus-visible { outline-offset: var(--border-control); }
+/* The days in a range sit on one band. */
+.ds-month-cell[data-range]::before { content: ''; position: absolute; inset: var(--space-pair) 0; background-color: var(--color-sunken); }
+.ds-month-cell[data-range='start']::before { inset-inline-start: 50%; }
+.ds-month-cell[data-range='end']::before { inset-inline-end: 50%; border-start-end-radius: var(--radius-button); border-end-end-radius: var(--radius-button); }
+.ds-month-cell[data-range='end']:has(.ds-day:not([data-on]))::before { inset-inline-end: 0; }
+.ds-month-cell[data-range]:first-child:not([data-range='start'])::before { border-start-start-radius: var(--radius-button); border-end-start-radius: var(--radius-button); }
+.ds-month-cell[data-range]:last-child::before { border-start-end-radius: var(--radius-button); border-end-end-radius: var(--radius-button); }
+.ds-month-cell[data-range] > .ds-day:not([data-on]):hover { background-color: transparent; }
+/* The days stay where they are until it is known which are free. */
+.ds-month[data-busy] .ds-day { cursor: progress; }
+.ds-month[data-busy] .ds-day > .ds-day-number { text-decoration: none; }
+.ds-month[data-busy] .ds-month-grid tbody { animation: ds-pulse 1.4s ease-in-out infinite; }
+.ds-month[data-wide] { width: 100%; max-width: 25rem; margin-inline: 0; }
+.ds-month[data-wide] .ds-month-grid { width: 100%; table-layout: fixed; }
+.ds-month[data-wide] .ds-month-weekday { width: auto; }
+.ds-month[data-wide] .ds-day { width: 100%; }
+/* Days are at least 44 square under a thumb. */
+@media (max-width: 599.98px) { .ds-month { --ds-day: calc(var(--size-icon-lg) * 11 / 6); } }
+@media (prefers-reduced-motion: reduce) { .ds-month[data-busy] .ds-month-grid tbody { animation: none; opacity: 0.6; } }
+@media (forced-colors: active) { .ds-day[data-on] { outline: var(--border-focus) solid Highlight; } }

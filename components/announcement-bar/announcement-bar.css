@@ -1,0 +1,16 @@
+.ds-announce { position: relative; color: var(--color-ink); }
+.ds-announce-in { position: relative; display: flex; align-items: center; justify-content: center; min-height: var(--size-control-lg); padding: var(--space-related) var(--space-inset); background-color: var(--color-sunken); }
+.ds-announce-in:has(> .ds-announce-close) { padding-inline: calc(var(--size-control-lg) + var(--space-related)); }
+.ds-announce-words { min-width: 0; text-align: center; font: var(--text-small); letter-spacing: var(--text-small-tracking); overflow-wrap: anywhere; }
+.ds-announce-words > b { font-weight: inherit; font: var(--text-strong); letter-spacing: var(--text-strong-tracking); }
+.ds-announce-words > .ds-icon { display: inline-block; margin-inline-end: var(--space-tight); vertical-align: -0.2em; color: var(--color-caution); }
+.ds-announce-act { padding: 0; border: 0; background: none; color: inherit; cursor: pointer; white-space: nowrap; font: var(--text-strong); letter-spacing: var(--text-strong-tracking); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; border-radius: var(--radius-tag); }
+@media (hover: hover) { .ds-announce-act:hover { text-decoration-thickness: 2px; } .ds-announce-close:hover > .ds-icon { transform: rotate(90deg); } }
+.ds-announce-close { position: absolute; inset-block: 0; inset-inline-end: var(--space-pair); display: grid; place-items: center; width: var(--size-control-lg); padding: 0; border: 0; background: none; color: var(--color-ink-muted); cursor: pointer; border-radius: var(--radius-tag); }
+.ds-announce-close > .ds-icon { transition: transform var(--motion-touch); }
+:is(.ds-announce-act, .ds-announce-close):focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--border-focus)); }
+.ds-announce-act:focus-visible { outline-offset: var(--border-focus); }
+/* How much of the trial is used. */
+.ds-announce-line { position: absolute; inset: auto 0 0; height: var(--border-focus); background-color: var(--color-action); transform: scaleX(var(--ds-part)); transform-origin: left; transition: transform var(--motion-move-fast); }
+.ds-announce-line:dir(rtl) { transform-origin: right; }
+@media (forced-colors: active) { .ds-announce-in { border-bottom: var(--border-control) solid CanvasText; } .ds-announce-line { background-color: Highlight; } }

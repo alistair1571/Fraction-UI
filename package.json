@@ -1,0 +1,56 @@
+{
+  "name": "fraction",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "homepage": "https://fractionui.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alistair1571/Fraction-UI.git"
+  },
+  "bugs": "https://github.com/alistair1571/Fraction-UI/issues",
+  "type": "module",
+  "description": "A design system AI agents build with: one style, one token contract, a spec per component.",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "check": "node scripts/check.ts",
+    "brand": "node scripts/brand.ts",
+    "lock": "node scripts/lock.ts",
+    "test": "npm run check && npm run build && npm run types && vitest run",
+    "types": "tsc -p . & a=$!; tsc -p tsconfig.web.json & b=$!; tsc -p tsconfig.native.json & c=$!; wait $a && wait $b && wait $c",
+    "package": "npm run -s build && rm -f dist/*.skill && cd dist/skill && for s in fraction*; do zip -qrX ../$s.skill $s; done"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.0.0",
+    "@testing-library/user-event": "^14.0.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "~19.3.0",
+    "@types/react-dom": "^19.0.0",
+    "axe-core": "^4.10.0",
+    "esbuild": "^0.28.0",
+    "jsdom": "^26.0.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-svg": "^15.16.0",
+    "react-native-web": "^0.21.4",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.0"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^6.5.438",
+    "prosemirror-commands": "^1.7.3",
+    "prosemirror-history": "^1.5.3",
+    "prosemirror-inputrules": "^1.7.0",
+    "prosemirror-keymap": "^1.2.3",
+    "prosemirror-markdown": "^1.14.3",
+    "prosemirror-model": "^1.26.0",
+    "prosemirror-schema-list": "^1.6.1",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-transform": "^1.13.1",
+    "prosemirror-view": "^1.45.0"
+  }
+}

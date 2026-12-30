@@ -1,0 +1,9 @@
+/* Things of the same rank sit side by side. The next one pushes the last one out, as one strip, and neither fades. */
+.ds-beside { position: relative; min-width: 0; }
+.ds-beside[data-way] { overflow-x: clip; --ds-side: 1; }
+.ds-beside[data-way='back'] { --ds-side: -1; }
+.ds-beside[data-way] > .ds-beside-one { animation: ds-beside-in var(--motion-move); }
+.ds-beside > .ds-beside-one[data-leaving] { position: absolute; inset: 0 0 auto; pointer-events: none; animation: ds-beside-out var(--motion-move) forwards; }
+@keyframes ds-beside-in { from { transform: translateX(calc(var(--ds-side) * 100%)); } }
+@keyframes ds-beside-out { to { transform: translateX(calc(var(--ds-side) * -100%)); } }
+@media (prefers-reduced-motion: reduce) { .ds-beside[data-way] > .ds-beside-one:not([data-leaving]) { animation: ds-fade var(--motion-effect); } .ds-beside > .ds-beside-one[data-leaving] { display: none; } }

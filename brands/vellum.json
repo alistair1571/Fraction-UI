@@ -1,0 +1,63 @@
+{
+  "name": "Vellum",
+  "colour": {
+    "page": "#FBFAF8",
+    "card": "#FFFFFF",
+    "ink": "#000000",
+    "main": "#000000",
+    "accent": "#BE8875",
+    "tint": "#ECE6DF",
+    "line": "#E7E5E4"
+  },
+  "dark": {
+    "page": "#000000",
+    "card": "#000000",
+    "ink": "#FAFAF9",
+    "main": "#FAFAF9",
+    "accent": "#D3A08E",
+    "tint": "#35302B",
+    "line": "#292524"
+  },
+  "corner": 8,
+  "fonts": {
+    "text": {
+      "family": "Geist",
+      "fallback": "\"Helvetica Neue\", Arial, sans-serif",
+      "file": "Geist-Variable.woff2",
+      "italic": "Geist-Italic-Variable.woff2",
+      "also": [
+        {
+          "file": "Geist-Ext-Variable.woff2",
+          "range": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"
+        },
+        {
+          "file": "Geist-ExtItalic-Variable.woff2",
+          "range": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF",
+          "italic": true
+        }
+      ],
+      "weights": {
+        "light": 400,
+        "regular": 500,
+        "strong": 560
+      },
+      "native": {
+        "400": "Geist_400Regular",
+        "500": "Geist_500Medium",
+        "560": "Geist_600SemiBold"
+      },
+      "nativeItalic": "Geist_400Regular_Italic"
+    },
+    "headline": {
+      "family": "Geist Serif",
+      "fallback": "Georgia, serif",
+      "file": "GeistSerif-Regular.woff2",
+      "weights": {
+        "regular": 400
+      },
+      "native": {
+        "400": "GeistSerif_400Regular"
+      }
+    }
+  }
+}

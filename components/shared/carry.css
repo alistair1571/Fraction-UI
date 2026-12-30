@@ -1,0 +1,10 @@
+/* A card that opens into its article. The browser moves what has the same name on both pages. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; types: ds-carry; } }
+/* On the page that opens. Not while a card on this page is the one that opens. */
+:root:not([data-ds-carrying]):active-view-transition-type(ds-carry) .ds-article-top > h1 { view-transition-name: ds-carry-title; }
+:root:not([data-ds-carrying]):active-view-transition-type(ds-carry) .ds-article-picture:nth-child(1 of .ds-article-picture) > button { view-transition-name: ds-carry-picture; }
+:root:not([data-ds-carrying]):active-view-transition-type(ds-carry) .ds-gallery-main { view-transition-name: ds-carry-picture; }
+::view-transition-group(ds-carry-picture) { z-index: 1; border-radius: var(--radius-card); overflow: clip; }
+::view-transition-group(ds-carry-title) { z-index: 2; }
+::view-transition-old(ds-carry-picture), ::view-transition-new(ds-carry-picture) { width: 100%; height: 100%; object-fit: cover; }
+::view-transition-old(ds-carry-title), ::view-transition-new(ds-carry-title) { width: auto; height: 100%; }
